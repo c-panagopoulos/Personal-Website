@@ -125,8 +125,9 @@ A public LLM endpoint attracts abuse, so the API has these protections:
 - **Docker / Docker Compose**: one command starts the whole stack
 
 ## Deployment
-Runs on a Hetzner VPS with Docker Compose, behind a Cloudflare Tunnel. The server has no public ports open,
-and TLS is handled by Cloudflare.
+Runs on my homelab, in an Incus container that is isolated from the rest of my network, behind a Cloudflare
+Tunnel. There, nginx serves the frontend and passes `/api` to Express, with PostgreSQL and Ollama in the same
+container. The server has no public ports open, and TLS is handled by Cloudflare.
 
 ## Author
 **Charalampos Panagopoulos**
