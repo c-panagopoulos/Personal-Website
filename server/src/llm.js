@@ -24,7 +24,9 @@ async function streamFromProvider(provider, messages, onToken) {
   });
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => "");
-    throw new Error(`${provider.name} chat request failed (${res.status}). ${detail}`.trim());
+    const err = new Error(`${provider.name} chat request failed (${res.status}). ${detail}`.trim());
+    err.status = res.status;
+    throw err;
   }
 
   const reader = res.body.getReader();
