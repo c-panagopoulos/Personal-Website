@@ -19,10 +19,13 @@ export default function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="contact__box">
-        <Title>There’s room for one more.</Title>
+        {/* The free place only shows on a wide screen, so a phone gets a title that needs no picture. */}
+        <Title className="wide">There’s room for one more.</Title>
+        <Title className="narrow">Let’s talk.</Title>
         <p className="wide">
           For an open role, a question about a project, or feedback on anything above. I usually reply within a day.
         </p>
+        <p className="narrow">About a role, a project, or anything you saw here. I usually reply within a day.</p>
         <div className="contact__links">
           <PillLink href={`mailto:${LINKS.email}`} tone="dark">
             {LINKS.email}

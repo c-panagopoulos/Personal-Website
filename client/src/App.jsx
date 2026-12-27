@@ -18,7 +18,10 @@ export default function App() {
       <Rail />
       <main id="main" tabIndex={-1}>
         <Story />
-        <Work />
+        {/* Gives the work section room to stay still for a moment when the story ends. */}
+        <div className="hold">
+          <Work />
+        </div>
         <Assistant />
         <Homelab />
         <Stack />

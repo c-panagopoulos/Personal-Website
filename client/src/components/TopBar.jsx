@@ -76,7 +76,7 @@ export default function TopBar() {
           </span>
         ))}
       </div>
-      <div id="topbar-list" className="topbar__list" hidden={!open}>
+      <div id="topbar-list" className="topbar__list" data-open={open}>
         {SECTIONS.map((section, i) => (
           <a
             key={section.id}

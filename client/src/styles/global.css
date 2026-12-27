@@ -289,15 +289,26 @@ main:focus {
   padding: 20px max(24px, calc((100% - 560px) / 2)) 28px;
   overflow-y: auto;
   background: var(--bg);
+  clip-path: inset(0);
+  transition: clip-path 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
 }
-.topbar__list[hidden] {
-  display: none;
+/* Closed, it rolls up under the bar first and only then leaves the page, also for the keyboard. */
+.topbar__list[data-open="false"] {
+  visibility: hidden;
+  clip-path: inset(0 0 100%);
+  pointer-events: none;
+  transition-delay: 0s, 0.35s;
 }
 .topbar__list a {
   padding: 4px 0;
   font: 500 clamp(30px, 6.4svh, 40px) / 1.35 var(--title);
   letter-spacing: -0.04em;
   text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s;
+}
+.topbar__list[data-open="false"] a {
+  opacity: 0;
+  transform: translateY(-16px);
 }
 .topbar__list a[aria-current] {
   color: var(--accent);
@@ -414,9 +425,19 @@ section {
   height: 380svh;
   margin-top: calc(-1 * var(--bar));
 }
-.story--moving + #work {
-  position: relative;
+.story--moving + .hold {
   margin-top: calc(var(--bar) - 100svh);
+}
+/* When the story ends, the card of Glint stays still for half a screen, so it can be seen complete
+   before the page moves on. */
+.story--moving + .hold > #work {
+  position: sticky;
+  top: var(--bar);
+}
+.story--moving + .hold::after {
+  content: "";
+  display: block;
+  height: 50svh;
 }
 .stage {
   position: sticky;
@@ -559,29 +580,6 @@ section {
 .project--glint :is(.project__name, .project__body, .project__stack) {
   color: inherit;
 }
-.hermes-chat {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px 14px;
-  border-radius: 10px;
-  background: #0a0c11;
-  color: #f2f4f8;
-  font-size: 15px;
-  line-height: 1.35;
-}
-.hermes-chat p {
-  max-width: 290px;
-  padding: 9px 13px;
-  border: 1px solid #26365a;
-  border-radius: 14px;
-  background: #12203c;
-}
-.hermes-chat p:first-child {
-  align-self: flex-end;
-  border-color: #8a7a45;
-  background: #1c2e4d;
-}
 
 /* --- Hackathon --- */
 
@@ -626,6 +624,7 @@ section {
   font-size: clamp(32px, 9.7vw, 38px);
 }
 .tabs {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 22px 0 14px;
@@ -633,21 +632,52 @@ section {
   border-radius: 999px;
   background: var(--surface);
 }
+/* The blue behind the chosen tab slides from one to the other. */
+.tabs::before {
+  content: "";
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--accent);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-tab="sources"] .tabs::before {
+  transform: translateX(100%);
+}
 .tabs button {
+  position: relative;
   height: 46px;
   border: 0;
   border-radius: 999px;
   background: none;
   font-weight: 600;
+  transition: color 0.2s;
 }
 .tabs button[aria-selected="true"] {
-  background: var(--accent);
   color: var(--on-accent);
 }
 @media (max-width: 899.98px) {
   [data-tab="chat"] .assistant__sources,
   [data-tab="sources"] .assistant__chat {
     display: none;
+  }
+}
+/* Each panel comes in from the side of its own tab. */
+@media (max-width: 899.98px) and (prefers-reduced-motion: no-preference) {
+  .assistant__chat,
+  .assistant__sources {
+    --from: -20px;
+    animation: panel 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .assistant__sources {
+    --from: 20px;
+  }
+}
+@keyframes panel {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
   }
 }
 .assistant__panels {
@@ -861,6 +891,9 @@ section {
 }
 .contact h2 {
   font-size: clamp(36px, 10.7vw, 42px);
+}
+.contact__box > p {
+  margin-top: 14px;
 }
 .contact__links {
   display: flex;

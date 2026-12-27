@@ -41,6 +41,7 @@ export function useStoryMotion(ref) {
     const story = ref.current;
     const stage = story.querySelector(".stage");
     const [hero, three, many] = story.querySelectorAll(".scene");
+    const moving = story.querySelector(".movers");
     const movers = [...story.querySelectorAll(".mover")];
     const work = document.getElementById("work");
     const card = work.querySelector(".project--glint");
@@ -100,6 +101,8 @@ export function useStoryMotion(ref) {
       show(three, during(p, 0.16, 0.26) * (1 - during(p, 0.42, 0.5)));
       show(many, during(p, 0.5, 0.61) * (1 - during(p, 0.78, 0.86)));
       work.classList.toggle("is-waiting", !done);
+      // The stage scrolls away behind the real card, which stays still for a moment.
+      moving.style.visibility = done ? "hidden" : "";
 
       movers.forEach((mover, i) => {
         const { x, y, w, h, radius, pad, font } = shapeAt(i, p);
