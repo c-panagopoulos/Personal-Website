@@ -27,8 +27,12 @@
 
 html {
   background: var(--bg);
-  scrollbar-color: var(--line) var(--bg);
+  scrollbar-width: none; /* the line of sections already shows how far you are */
   -webkit-text-size-adjust: 100%;
+}
+/* Safari before 18.2 */
+html::-webkit-scrollbar {
+  display: none;
 }
 html.is-locked {
   overflow: hidden;
