@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Title from "./Title.jsx";
 import { useChat } from "../hooks/useChat.js";
 import { fetchIndexInfo } from "../lib/api.js";
 import { handleAnchorClick } from "../lib/scroll.js";
@@ -129,7 +130,12 @@ function Sources({ chat, notes }) {
       {all.length > 0 && (
         <ul className="notes">
           {all.map((file) => (
-            <li key={file} className={used.has(file) ? "note note--used" : "note"}>
+            // The notes light up one after the other, the best match first.
+            <li
+              key={file}
+              className={used.has(file) ? "note note--used" : "note"}
+              style={{ transitionDelay: used.has(file) ? `${[...used].indexOf(file) * 0.16}s` : undefined }}
+            >
               {noteName(file)}
               {used.has(file) && <span className="sr-only">, used in this answer</span>}
             </li>
@@ -204,11 +210,7 @@ export default function Assistant() {
   return (
     <section id="assistant" className="block assistant" data-tab={tab}>
       <div className="split split--end">
-        <h2>
-          Skip the READMEs.
-          <br />
-          Just ask.
-        </h2>
+        <Title>{"Skip the READMEs.\nJust ask."}</Title>
         <p className="quiet wide">
           This assistant has read them all. It answers only from what they say, and shows you where it found it.
         </p>

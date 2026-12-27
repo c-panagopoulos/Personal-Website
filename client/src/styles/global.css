@@ -873,6 +873,90 @@ section {
   font-size: clamp(16px, 4.7vw, 18px);
 }
 
+/* --- Motion ---
+   One movement for each section. It plays once, and only when it says something about the content.
+   usePlay sets data-play, and leaves it out when the visitor asked for less motion. */
+
+.word {
+  display: inline-block;
+}
+li.word {
+  display: block;
+}
+/* Only the lower edge cuts, so no letter loses its top or its side. */
+[data-play="wait"] .word,
+[data-play="go"] .word {
+  clip-path: inset(-1em -1em -0.22em);
+}
+.word > span {
+  display: inline-block;
+}
+[data-play="wait"] .word > span {
+  transform: translateY(135%);
+}
+[data-play="go"] .word > span {
+  animation: rise 0.85s calc(var(--order) * 0.045s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(135%);
+  }
+}
+
+.project--rise[data-play="wait"] {
+  opacity: 0;
+}
+.project--rise[data-play="go"] {
+  animation: arrive 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+/* The containers drop into their rooms. They come from behind the upper edge, so they never cross text above. */
+.room {
+  overflow: hidden;
+}
+.server[data-play="wait"] .room__boxes span {
+  opacity: 0;
+}
+.server[data-play="go"] .room__boxes span {
+  animation: drop 0.95s calc(0.35s + var(--delay)) backwards;
+}
+@keyframes drop {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--from, -44px)) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  52% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  68% {
+    transform: translateY(-12px) rotate(calc(var(--tilt) / -5));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  84% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  92% {
+    transform: translateY(-4px);
+    animation-timing-function: ease-in;
+  }
+}
+
+.slot {
+  display: none;
+}
+
 /* =================== 900px and wider =================== */
 
 @media (min-width: 900px) {
@@ -1273,6 +1357,39 @@ section {
     margin-top: -8px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16' fill='none' stroke='%23b4bcc4' stroke-width='2'%3E%3Cpath d='M0 8h27M20 2l7 6-7 6'/%3E%3C/svg%3E");
   }
+  .flow {
+    position: relative;
+  }
+  .flow__step {
+    z-index: 1;
+    transition: box-shadow 0.25s, background-color 0.25s, color 0.25s;
+  }
+  .flow__step.is-active {
+    box-shadow: 0 0 0 3px var(--accent);
+    background: var(--line);
+    color: var(--text);
+  }
+  .flow__step--model.is-active {
+    box-shadow: 0 0 0 3px var(--text);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .flow__token {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0;
+  }
+  .flow__loop {
+    transition: color 0.25s;
+  }
+  .flow__loop.is-active {
+    color: var(--text);
+  }
   /* From under Verify back to Judge. The distance is one step and one gap. */
   .flow__loop {
     position: relative;
@@ -1411,6 +1528,7 @@ section {
     border-radius: 14px;
   }
   .room__boxes {
+    --from: -150px;
     order: 0;
     align-content: flex-start;
     gap: 8px;
@@ -1516,6 +1634,30 @@ section {
     color: inherit;
   }
 
+  /* The server comes first, and every layer lands on the one below it. */
+  .layers[data-play="wait"] .layer {
+    opacity: 0;
+  }
+  .layers[data-play="go"] .layer {
+    animation: land 0.6s calc(var(--order) * 0.14s) backwards;
+  }
+  @keyframes land {
+    0% {
+      opacity: 0;
+      transform: translateY(-90px);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+    }
+    60% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: ease-out;
+    }
+    78% {
+      transform: translateY(-5px);
+      animation-timing-function: ease-in;
+    }
+  }
+
   /* --- About --- */
 
   .about {
@@ -1582,6 +1724,43 @@ section {
     padding: 0 56px;
     font-size: 16px;
     color: var(--quiet);
+  }
+}
+
+@media (min-width: 1240px) {
+  .contact__box {
+    position: relative;
+  }
+  .slot {
+    position: absolute;
+    top: 50%;
+    right: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, 52px);
+    grid-auto-rows: 52px;
+    gap: 10px;
+    transform: translateY(-50%);
+  }
+  .slot span {
+    border-radius: 10px;
+    background: var(--line);
+  }
+  .slot .slot__free {
+    border: 2px dashed var(--on-accent);
+    background: none;
+  }
+  /* Half a box and half a gap: the two boxes of the last column touch before they part. */
+  .slot[data-play="wait"] :nth-child(3) {
+    transform: translateY(31px);
+  }
+  .slot[data-play="wait"] :nth-child(9) {
+    transform: translateY(-31px);
+  }
+  .slot[data-play="wait"] .slot__free {
+    opacity: 0;
+  }
+  .slot[data-play="go"] span {
+    transition: transform 0.8s 0.7s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.4s 1.2s;
   }
 }
 

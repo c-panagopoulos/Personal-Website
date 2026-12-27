@@ -1,3 +1,6 @@
+import Title from "./Title.jsx";
+import { usePlay } from "../hooks/usePlay.js";
+
 const LAYERS = [
   {
     name: "Frontend",
@@ -28,12 +31,15 @@ const LAYERS = [
 
 /** A literal stack. The server at the bottom carries the rest. A phone shows only the main names. */
 export default function Stack() {
+  const [layers, playLayers] = usePlay();
+  const [names, playNames] = usePlay();
   return (
     <section id="stack" className="block stack">
-      <h2>What I build with<span className="wide">.</span></h2>
-      <div className="layers wide">
-        {LAYERS.map((layer) => (
-          <div key={layer.name} className="layer">
+      <Title className="wide">What I build with.</Title>
+      <h2 className="narrow">What I build with</h2>
+      <div className="layers wide" ref={layers} data-play={playLayers}>
+        {LAYERS.map((layer, i) => (
+          <div key={layer.name} className="layer" style={{ "--order": LAYERS.length - 1 - i }}>
             <h3>{layer.name}</h3>
             <div>
               <ul>
@@ -48,11 +54,12 @@ export default function Stack() {
         ))}
       </div>
       <div className="stack__short narrow">
-        <ul>
-          <li>TypeScript</li>
-          <li>React</li>
-          <li>Node.js</li>
-          <li>PostgreSQL</li>
+        <ul ref={names} data-play={playNames}>
+          {["TypeScript", "React", "Node.js", "PostgreSQL"].map((name, i) => (
+            <li key={name} className="word">
+              <span style={{ "--order": i * 2 }}>{name}</span>
+            </li>
+          ))}
         </ul>
         <p className="quiet">Also JavaScript, Express, RAG, local LLMs, Linux and Docker.</p>
       </div>

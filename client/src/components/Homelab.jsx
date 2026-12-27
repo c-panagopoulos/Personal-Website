@@ -1,4 +1,6 @@
 import { PillLink, TextLink } from "./Actions.jsx";
+import Title from "./Title.jsx";
+import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
 const CHECK = [
@@ -9,17 +11,20 @@ const CHECK = [
   ["Upgrade", "Backup first. If it fails, the old version and data come back."],
 ];
 
+/** Every box falls a little differently, but the same way on every visit. */
+const fall = (i) => ({ "--delay": `${((i * 37) % 60) / 100}s`, "--tilt": `${((i * 53) % 40) - 20}deg` });
+
 function Room({ name, via, children, boxes = 0, apps = [] }) {
   return (
     <div className="room">
       <div className={apps.length ? "room__boxes" : "room__boxes wide"} aria-hidden="true">
-        {apps.map((app) => (
-          <span key={app} className={app === "This site" ? "room__app wide" : "room__app"}>
+        {apps.map((app, i) => (
+          <span key={app} className={app === "This site" ? "room__app wide" : "room__app"} style={fall(i)}>
             {app}
           </span>
         ))}
         {Array.from({ length: boxes }, (_, i) => (
-          <span key={i} />
+          <span key={i} style={fall(i)} />
         ))}
       </div>
       <h3>{name}</h3>
@@ -30,17 +35,18 @@ function Room({ name, via, children, boxes = 0, apps = [] }) {
 }
 
 export default function Homelab() {
+  const [server, play] = usePlay();
   return (
     <section id="homelab" className="block homelab">
       <div className="split split--end">
-        <h2>One small server that runs my projects.</h2>
+        <Title>One small server that runs my projects.</Title>
         <p className="quiet wide">
           A Dell OptiPlex Micro with 16 GB of memory, behind a UPS. My previous mini PC froze six times and left nothing
           in the logs, so I moved everything here.
         </p>
       </div>
 
-      <div className="server">
+      <div className="server" ref={server} data-play={play}>
         <div className="server__rooms">
           <Room name="Public projects" via="Visitors, through Cloudflare Tunnel" apps={["Glint", "Hermes", "TapStudy", "This site"]}>
             Their own container and network, with no port open on my router.

@@ -1,5 +1,6 @@
 import { ArrowOut, PillLink, TextLink } from "./Actions.jsx";
 import Hackathon from "./Hackathon.jsx";
+import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
 function Point({ title, children }) {
@@ -75,8 +76,9 @@ function Glint() {
 }
 
 function TapStudy() {
+  const [ref, play] = usePlay();
   return (
-    <article className="project">
+    <article className="project project--rise" ref={ref} data-play={play}>
       <div className="project__media">
         <picture>
           <source media="(max-width: 899px)" srcSet="/images/tapstudy-chart.webp" width="470" height="274" />
@@ -103,8 +105,9 @@ function TapStudy() {
 }
 
 function Hermes() {
+  const [ref, play] = usePlay();
   return (
-    <article className="project">
+    <article className="project project--rise" ref={ref} data-play={play}>
       <div className="project__media">
         <img className="wide" src="/images/hermes.webp" width="867" height="569" loading="lazy" alt="Hermes refusing a customer who claims to be a supervisor" />
         <div className="hermes-chat narrow">

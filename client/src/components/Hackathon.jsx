@@ -1,31 +1,8 @@
 import { PillLink, TextLink } from "./Actions.jsx";
+import Flow from "./Flow.jsx";
+import Rank from "./Rank.jsx";
+import Title from "./Title.jsx";
 import { LINKS } from "../lib/links.js";
-
-const STEPS = [
-  { name: "Request", text: "A client’s budget" },
-  { name: "Calculate", text: "Code does the numbers" },
-  { name: "Judge", text: "The model picks what to fund", model: true },
-  { name: "Verify", text: "Code checks every rule" },
-  { name: "Plan", text: "Or no spend, if nothing is safe" },
-];
-
-function Flow() {
-  return (
-    <div className="flow wide">
-      <ol>
-        {STEPS.map((step) => (
-          <li key={step.name} className={step.model ? "flow__step flow__step--model" : "flow__step"}>
-            <strong>{step.name}</strong>
-            {step.text}
-          </li>
-        ))}
-      </ol>
-      <p className="flow__loop">
-        <span className="sr-only">From Verify back to Judge: </span>Rule broken? Fix it.
-      </p>
-    </div>
-  );
-}
 
 export default function Hackathon() {
   return (
@@ -33,7 +10,7 @@ export default function Hackathon() {
       <div className="split">
         <div>
           <p className="eyebrow">HackerRank Orchestrate, December 2026</p>
-          <h2>An agent that decides where the next ad dollar goes.</h2>
+          <Title>An agent that decides where the next ad dollar goes.</Title>
         </div>
         <div className="hackathon__text wide">
           <p>
@@ -49,7 +26,7 @@ export default function Hackathon() {
 
       <div className="stats">
         <p>
-          <strong className="result">Top 12%</strong>
+          <Rank top={12} />
           #534 of 4,459, and a <b className="result">Bronze</b> achievement on HackerRank
         </p>
         <p className="wide">
