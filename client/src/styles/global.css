@@ -1340,6 +1340,32 @@ li.word {
     font: 500 19px/1.25 var(--title);
   }
 
+  /* TapStudy and Hermes stand side by side, so they stay short: the stack is one line and not four boxes. */
+  .project--rise {
+    padding: 32px;
+  }
+  .project--rise .project__text {
+    margin-top: 24px;
+  }
+  .project--rise h3 {
+    margin-top: 4px;
+    font-size: clamp(26px, 2.3vw, 30px);
+  }
+  .project--rise .project__body {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  .project--rise .points {
+    gap: 24px;
+    margin: 22px 0;
+  }
+  .project--rise .points h4 {
+    font-size: 20px;
+  }
+  .project--rise .project__stack {
+    margin-top: auto;
+  }
+
   .project--glint {
     grid-column: 1 / -1;
     padding: 56px;
@@ -1405,107 +1431,37 @@ li.word {
     margin-bottom: 10px;
     font-size: 56px;
   }
-  .flow ol {
+  .roles {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 42px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
   }
-  .flow__step {
+  .roles li {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 136px;
-    padding: 12px;
-    border-radius: 12px;
-    background: var(--surface);
-    font-size: 16px;
-    line-height: 1.35;
-    text-align: center;
-    color: var(--quiet);
+    padding-top: 22px;
   }
-  .flow__step strong {
-    font: 500 23px/1.3 var(--title);
-    color: var(--text);
-  }
-  .flow__step--model,
-  .flow__step--model strong {
-    color: var(--on-accent);
-  }
-  .flow__step--model {
-    background: var(--accent);
-  }
-  .flow__step + .flow__step::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: -36px;
-    width: 30px;
-    height: 16px;
-    margin-top: -8px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16' fill='none' stroke='%23b4bcc4' stroke-width='2'%3E%3Cpath d='M0 8h27M20 2l7 6-7 6'/%3E%3C/svg%3E");
-  }
-  .flow {
-    position: relative;
-  }
-  .flow__step {
-    z-index: 1;
-    transition: box-shadow 0.25s, background-color 0.25s, color 0.25s;
-  }
-  .flow__step.is-active {
-    box-shadow: 0 0 0 3px var(--accent);
-    background: var(--line);
-    color: var(--text);
-  }
-  .flow__step--model.is-active {
-    box-shadow: 0 0 0 3px var(--text);
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .flow__token {
-    position: absolute;
-    top: -9px;
-    left: -9px;
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    background: var(--accent);
-    opacity: 0;
-  }
-  .flow__loop {
-    transition: color 0.25s;
-  }
-  .flow__loop.is-active {
-    color: var(--text);
-  }
-  /* From under Verify back to Judge. The distance is one step and one gap. */
-  .flow__loop {
-    position: relative;
-    width: calc((100% + 42px) / 5);
-    margin: 10px 0 0 50%;
-    padding-top: 32px;
-    text-align: center;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--quiet);
-  }
-  .flow__loop::before {
+  .roles li::before {
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 26px;
-    border: 2px solid var(--quiet);
-    border-top: 0;
-    border-radius: 0 0 10px 10px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .flow__loop::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: -6px;
-    width: 14px;
-    height: 12px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none' stroke='%23b4bcc4' stroke-width='2'%3E%3Cpath d='M1 10l6-7 6 7'/%3E%3C/svg%3E");
+  .roles li:nth-child(2)::before {
+    transition-delay: 0.12s;
+  }
+  .roles li:nth-child(3)::before {
+    transition-delay: 0.24s;
+  }
+  .roles[data-play="wait"] li::before {
+    transform: scaleX(0);
+  }
+  .roles p {
+    margin-top: 8px;
+    font-size: 18px;
+    color: var(--quiet);
   }
   .ghost {
     gap: 48px;
@@ -1852,24 +1808,28 @@ li.word {
   }
 }
 
-/* The names fit beside the cards only on a wide window. Below that they appear in a small panel. */
-@media (min-width: 900px) and (max-width: 1439.98px) {
+/* The names show when the mouse comes near the line, or when the keyboard reaches it. */
+@media (min-width: 900px) {
   .rail__link span {
     opacity: 0;
     transition: opacity 0.15s;
   }
-  .rail:is(:hover, :focus-within) {
+  .rail:is(:hover, :has(:focus-visible)) .rail__link span {
+    opacity: 1;
+  }
+}
+/* Here they lie over the cards, so they need a background. */
+@media (min-width: 900px) and (max-width: 1439.98px) {
+  .rail:is(:hover, :has(:focus-visible)) {
     padding-left: 24px;
     border-color: var(--line);
     background: var(--bg);
   }
-  .rail:is(:hover, :focus-within) .rail__inner {
+  .rail:is(:hover, :has(:focus-visible)) .rail__inner {
     width: 104px;
   }
-  .rail:is(:hover, :focus-within) .rail__link span {
-    opacity: 1;
-  }
 }
+/* Here there is room beside the cards, and the full width reacts to the mouse. */
 @media (min-width: 1440px) {
   .rail__inner {
     width: 90px;

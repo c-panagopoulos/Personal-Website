@@ -90,15 +90,14 @@ function TapStudy() {
           An NFC tag on my desk starts and stops each session, and the dashboard shows how I’m doing.
         </p>
         <p className="project__body narrow">A local LLM turns my study stats into insights. Code does the maths.</p>
-        <p className="project__stack narrow">React, Express, PostgreSQL, Ollama</p>
       </div>
       <div className="points wide">
         <Point title="Local AI insights">
-          A local LLM turns my study stats into insights. Code does the maths, and drops answers that fail its checks.
+          A local LLM writes them. Code does the maths, and drops answers that fail its checks.
         </Point>
         <Point title="Readable by all">Screen readers get a written description of the chart.</Point>
       </div>
-      <Parts parts={{ Frontend: "React 19", Backend: "Express", Database: "PostgreSQL", AI: "Local LLM, Ollama" }} />
+      <p className="project__stack">React, Express, PostgreSQL, Ollama</p>
     </article>
   );
 }
@@ -118,15 +117,14 @@ function Hermes() {
           It uses RAG: it finds the right passages in a shop’s documents and answers from those.
         </p>
         <p className="project__body narrow">RAG over a shop’s documents, with an admin panel to upload them.</p>
-        <p className="project__stack narrow">React, Express, pgvector, Groq</p>
       </div>
       <div className="points wide">
         <Point title="Admin panel">
-          Upload a PDF or text file and it joins the bot’s knowledge. Live stats show how the chats go.
+          Upload a PDF or text file and the bot can answer from it.
         </Point>
         <Point title="Knows its limits">Resists prompt injection, and hands complaints over to a human.</Point>
       </div>
-      <Parts parts={{ Frontend: "React", Backend: "Express, SSE", Database: "PostgreSQL, pgvector", AI: "RAG, Groq" }} />
+      <p className="project__stack">React, Express, pgvector, Groq</p>
     </article>
   );
 }

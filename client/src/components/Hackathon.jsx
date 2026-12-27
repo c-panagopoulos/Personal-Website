@@ -1,8 +1,29 @@
 import { PillLink, TextLink } from "./Actions.jsx";
-import Flow from "./Flow.jsx";
 import Rank from "./Rank.jsx";
 import Title from "./Title.jsx";
+import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
+
+/** Who does what inside the agent. The text is there from the start, and only the lines above it are drawn. */
+function Roles() {
+  const [ref, play] = usePlay();
+  return (
+    <ul className="roles wide" ref={ref} data-play={play}>
+      <li>
+        <h3>Code calculates.</h3>
+        <p>Every metric comes from code, because language models make arithmetic mistakes.</p>
+      </li>
+      <li>
+        <h3>The model judges.</h3>
+        <p>It reads the request, weighs the evidence and picks which ads to fund.</p>
+      </li>
+      <li>
+        <h3>Code has the last word.</h3>
+        <p>A plan that breaks a rule goes back to the model. If it is still wrong, code removes the bad part.</p>
+      </li>
+    </ul>
+  );
+}
 
 export default function Hackathon() {
   return (
@@ -43,7 +64,7 @@ export default function Hackathon() {
         Code calculates, the model judges, and code checks every rule. Built with Claude Code in under 7 of the 24 hours.
       </p>
 
-      <Flow />
+      <Roles />
 
       <div className="actions">
         <PillLink href={LINKS.budgetAgent.repo} of="the ad budget agent">
