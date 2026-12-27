@@ -14,7 +14,7 @@ Q: Why did you replace the old mini PC? A: The previous mini PC of my homelab fr
 
 Q: Is the homelab open to the internet? A: No port is open on my router. Visitors reach my public projects through a Cloudflare Tunnel, which connects outwards, and I reach my personal services through Tailscale.
 
-Q: What happens if a public project on the homelab is hacked? A: The attacker should reach nothing else. The public projects live in their own unprivileged Incus container, on their own network, and firewall rules on the server stop that container from seeing my home network, my personal services or the other containers.
+Q: What happens if a public project on the homelab is hacked? A: The attacker should reach nothing else. All the public projects share one unprivileged Incus container, separate from everything else and on its own network. Firewall rules on the server stop that container from seeing my home network, my personal services or the other containers.
 
 Q: What is the password manager and what is Mealie on the homelab? A: I run my own password manager instead of trusting a third-party company with my passwords. Mealie is a recipe and meal-planning app, also self-hosted. Both are open-source software that I host, not something I built.
 

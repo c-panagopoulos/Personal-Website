@@ -34,8 +34,8 @@ to Gemini if Groq's daily quota is exhausted, and streamed back token by token o
 it appears in the chat as it's written instead of all at once. The notes that light up next to
 an answer are exactly the files that context came from, and you can read each passage in full.
 
-Q: What's the weakest part of this architecture, this specific retrieval assistant's architecture?
-A: Retrieval only embeds the current question's text when picking chunks, not the full back-and-forth, so a
+Q: What's the weakest part of this architecture, the architecture of this assistant?
+A: The weakest part of this architecture is that retrieval only embeds the current question's text when picking chunks, not the full back-and-forth, so a
 follow-up that leans heavily on earlier context can occasionally pull weaker matches than a fully
 self-contained question would. This assistant also has no automated test suite covering it, unlike the
 fact-check pass TapStudy runs on its own AI-generated insights, I've relied on manually re-testing each

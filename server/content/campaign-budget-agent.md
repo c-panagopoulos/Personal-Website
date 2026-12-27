@@ -18,6 +18,8 @@ Q: Is there a live demo of the ad budget agent? A: No. It needs the dataset of t
 
 Q: What is the weakest part of the ad budget agent? A: The ad budget agent is sometimes too cautious and leaves money unallocated while an option still had room. No rule was broken in the 500 cases, but that does not prove that every choice was the best one.
 
+Q: How did you do in the HackerRank hackathons? A: My best result is from December 2026, when the Campaign Budget Agent finished #534 of 4,459, in the top 12%, with a Bronze achievement. That ranking is only for the Campaign Budget Agent. For Ghost Data, from October 2026, the result I share is its score of 25.2 out of 30 for the output, not a ranking.
+
 Q: How many hackathons have you done? A: Two, both HackerRank Orchestrate. In October 2026 I built Ghost Data, a deletion-audit agent, and in December 2026 the Campaign Budget Agent, which finished in the top 12%.
 
 ## How the ad budget agent works
