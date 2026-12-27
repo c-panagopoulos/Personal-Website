@@ -10,17 +10,17 @@ export default function About() {
   return (
     <section id="about" className="block about">
       <div className="about__text">
-        <Title>I’m changing careers.</Title>
+        <Title>I’m looking for my first developer role.</Title>
         <p className="quiet wide">
           I work full-time in customer and technical support, and in my free time I build projects like these.
         </p>
         <p className="wide">
-          I’m looking for my first role as a junior full-stack web developer. I’m based in Athens and open to remote,
+          Now I want to do it full-time, as a junior full-stack web developer. I’m based in Athens and open to remote,
           hybrid or on-site work.
         </p>
         <p className="narrow">
-          I work in customer and technical support, and I’m looking for my first role as a junior full-stack web
-          developer. Athens, remote, hybrid or on-site.
+          I work in customer and technical support, and build projects like these in my free time. Now I want to do it
+          full-time, as a junior full-stack web developer. Athens, remote, hybrid or on-site.
         </p>
       </div>
       <div className="lessons">

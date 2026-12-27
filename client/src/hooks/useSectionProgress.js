@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { chosenSection } from "../lib/scroll.js";
 
 /**
  * Tells which section the visitor is reading. `onProgress(index, part)` runs on every
@@ -25,6 +26,9 @@ export function useSectionProgress(ids, onProgress) {
 
       let index = 0;
       while (index < ids.length - 1 && line >= tops[index + 1]) index++;
+      // Two short sections can share the end of the page. Then the one that was chosen counts.
+      const target = ids.indexOf(chosenSection());
+      if (left < 2 && target >= 0 && tops[target] >= window.scrollY) index = target;
       const from = index === 0 ? view * 0.35 : tops[index];
       const to = tops[index + 1] ?? end;
       const part = Math.min(1, Math.max(0, (line - from) / (to - from)));
