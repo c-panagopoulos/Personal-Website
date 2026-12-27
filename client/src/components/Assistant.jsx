@@ -19,7 +19,7 @@ const ORDER = Object.keys(NOTE_NAMES);
 const noteName = (file) => NOTE_NAMES[file] ?? file.replace(/\.md$/, "");
 const place = (file) => (ORDER.includes(file) ? ORDER.indexOf(file) : ORDER.length);
 
-const QUESTIONS = ["How does Hermes use RAG?", "What runs on the homelab?"];
+const QUESTIONS = ["What kind of role is Charalampos looking for?", "How does Hermes use RAG?", "What runs on the homelab?"];
 
 function Turn({ turn }) {
   const waiting = turn.isRetrieving ? "Looking through the notes…" : turn.isThinking ? "Writing the answer…" : null;

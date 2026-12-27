@@ -96,7 +96,9 @@ function TapStudy() {
         <p className="project__stack narrow">React, Express, PostgreSQL, Ollama</p>
       </div>
       <div className="points wide">
-        <Point title="Local AI insights">A local LLM turns my study stats into insights. Code does the maths.</Point>
+        <Point title="Local AI insights">
+          A local LLM turns my study stats into insights. Code does the maths, and drops answers that fail its checks.
+        </Point>
         <Point title="Readable by all">Screen readers get a written description of the chart.</Point>
       </div>
       <Parts parts={{ Frontend: "React 19", Backend: "Express", Database: "PostgreSQL", AI: "Local LLM, Ollama" }} />
