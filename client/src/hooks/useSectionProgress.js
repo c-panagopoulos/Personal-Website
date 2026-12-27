@@ -28,7 +28,8 @@ export function useSectionProgress(ids, onProgress) {
       while (index < ids.length - 1 && line >= tops[index + 1]) index++;
       // Two short sections can share the end of the page. Then the one that was chosen counts.
       const target = ids.indexOf(chosenSection());
-      if (left < 2 && target >= 0 && tops[target] >= window.scrollY) index = target;
+      const offset = tops[target] - window.scrollY; // NaN without a choice, so the test below fails
+      if (offset > -3 && offset < view * 0.35) index = target;
       const from = index === 0 ? view * 0.35 : tops[index];
       const to = tops[index + 1] ?? end;
       const part = Math.min(1, Math.max(0, (line - from) / (to - from)));
