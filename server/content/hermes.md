@@ -5,8 +5,15 @@ polished React frontend with a custom Node.js backend that implements Retrieval-
 token streaming over SSE, session tracking, and automatic human-handoff escalation. The backend is private;
 the frontend repo's README covers the full architecture.
 
-Live demo: https://hermes.cpanagopoulos.dev — deployed on Vercel with a custom Cloudflare domain, connecting
-to the private Hermes backend running on Railway.
+Live demo: https://hermes.cpanagopoulos.dev. Hermes is self-hosted on my homelab, in an isolated Incus container
+behind a Cloudflare Tunnel. nginx serves the frontend and passes the API calls to the private backend, which runs
+in the same container with its PostgreSQL database.
+
+Q: How does Hermes use RAG? A: Hermes splits a shop's documents into chunks, embeds them with a local multilingual
+model and stores them in PostgreSQL with pgvector. For each question it finds the most similar chunks and the model
+answers from those.
+
+Q: Where is Hermes hosted? A: Hermes runs on my own homelab, behind a Cloudflare Tunnel.
 
 ## Features
 
@@ -34,8 +41,9 @@ messages (role, content, session_id), and documents (content, embedding, source)
 ## Backend deep dive
 
 RAG pipeline: documents (PDF or plain text) are chunked using a sentence-aware algorithm with configurable
-size and overlap to avoid cutting mid-sentence. Each chunk is embedded with `text-embedding-3-small` and
-stored in PostgreSQL via pgvector. At query time the user message is embedded and the top-k most similar
+size and overlap to avoid cutting mid-sentence. Each chunk is embedded in-process with
+`multilingual-e5-small`, with no external API, and stored in PostgreSQL via pgvector, so English and Greek questions
+match documents in either language. If vector search is unavailable, Hermes falls back to full-text search. At query time the user message is embedded and the top-k most similar
 chunks (above a cosine similarity threshold) are injected into the system prompt as context. The knowledge
 base for this instance is two FAQ files covering Lumio's policies, shipping, returns, and account
 management, in both English and Greek.
@@ -52,8 +60,9 @@ time, message count, and escalation status, feeding the admin stats dashboard.
 
 Escalation & webhook: a regex runs on every completed LLM response. If it matches escalation keywords
 (`lawyer`, `complaint`, `human agent`, etc.), the backend sets `escalate: true` in the SSE done event. The
-frontend then POSTs the full conversation history to a configurable webhook URL (e.g. an n8n or Zapier
-automation).
+frontend then POSTs the full conversation history to a configurable webhook URL (for example an n8n
+automation). That webhook call is switched off for now, while I move n8n to a new server. Escalations are still
+detected and recorded.
 
 Rate limiting: two layers via `express-rate-limit` — a general 50 req / 15 min limit on all `/api` routes,
 and a stricter 10 req / 1 min limit on `/api/chat` specifically.
@@ -64,10 +73,10 @@ with bcrypt. The frontend stores the token in `localStorage` and sends it as a `
 ## Tech stack
 
 Frontend — React 19, Vite 8, Tailwind CSS v4 + shadcn/ui, GSAP 3 + Motion (Framer Motion) + animate-ui, OGL
-for the WebGL stars background, react-markdown, deployed on Vercel.
+for the WebGL stars background, react-markdown, served by nginx on my homelab.
 
-Backend — Node.js (ESM), Express 5, PostgreSQL + pgvector, OpenAI text-embedding-3-small for embeddings,
-Groq (llama-3.1-8b-instant) as the production LLM, Ollama (local GGUF) for development, JWT + bcrypt for
+Backend — Node.js (ESM), Express 5, PostgreSQL + pgvector, multilingual-e5-small for
+local embeddings, Groq (gpt-oss-20b) as the production LLM, Ollama (local GGUF) for development, JWT + bcrypt for
 auth, pdfjs-dist for PDF parsing, express-rate-limit, n8n for the escalation webhook.
 
 ## Project structure

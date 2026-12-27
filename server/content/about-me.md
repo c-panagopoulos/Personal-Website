@@ -23,17 +23,15 @@ and start manually, just an NFC tag on my desk. Tap to start, tap to stop. Herme
 built for a fictional e-commerce brand that only ever
 answers from what it can cite, with retrieval over PostgreSQL and pgvector and a real escalation path to a
 human for anything it can't confidently answer. tapstudy runs self-hosted, on my own hardware, not on
-someone else's cloud. Hermes runs on Railway instead. Ghost Data is a deletion-audit agent I built solo for
-HackerRank Orchestrate, in about 8 to 9 hours of work during the 24-hour hackathon, which checks whether a customer's data is really gone across replicas,
-search indexes, backups and sync jobs.
+someone else's cloud. Hermes runs there too. Glint picks the few emails that matter and shows them on my smart
+glasses, with a model on my own server. For HackerRank Orchestrate I built two agents: Ghost Data in October 2026,
+which checks whether a customer's data is really gone, and the Campaign Budget Agent in December 2026, which decides
+where an ad budget should go and finished in the top 12%.
 
-That hardware is a single Intel N100 mini PC running my own homelab: Nextcloud, n8n automations, and a
-handful of Dockerized side projects, all reachable only over a Tailscale mesh with no ports open to the
-public internet. Two of those automations do real work every day, one drafts my daily schedule from a
-sleep score and my calendar, staying inside strict rules so it never overlaps anything I've already
-committed to; the other turns photos of handwritten study notes into structured, searchable cards using
-GPT-4o Vision. Running my own infrastructure is where I actually learned what "production" costs: backups,
-monitoring, and being the only person who fixes things when something breaks.
+That hardware is a Dell OptiPlex Micro with Debian, my homelab. It hosts my public projects in an isolated
+container behind a Cloudflare Tunnel, and my personal services, such as Nextcloud and n8n, which I open only
+through Tailscale. No port is open on my router. Running my own infrastructure is where I actually learned what
+"production" costs: backups, monitoring, and being the only person who fixes things when something breaks.
 
 I use React and Vite on the frontend because the projects are React apps that need a fast dev loop. 
 
@@ -60,10 +58,15 @@ internet. I chose Tailscale specifically because its ACL tags let me restrict wh
 reach which service, which matters to me since Nextcloud, holding my real files, lives on the same box as
 everything else. Tailscale gives me real security, not just convenience.
 
-I use Ollama for local inference because keeping a model on my own hardware means no per-request bill and
-nothing leaving the box for the parts that don't need to scale. That's why I chose Ollama over a hosted API
-for those cases. I still reach for a hosted API like Groq when a project genuinely needs speed a home server
-can't give it.
+I run language models locally, with Ollama or llama.cpp, because keeping a model on my own hardware means no
+per-request bill and no private data leaving home. That's why Glint reads my email with a local Gemma 4 model. I
+still use a hosted API like Groq or Claude when a project needs speed or a stronger model.
+
+I use TypeScript in Glint, my newest project, where the server, the website and the glasses share the same types.
+My other projects are in JavaScript.
+
+I built both of my HackerRank Orchestrate agents with Claude Code. I decided the architecture and the design, and
+Claude Code implemented and tested them under my direction. The decision records in those repositories explain each choice.
 
 RAG, retrieval-augmented generation, is the pattern I chose for anything that answers questions. I chose RAG
 because I'd rather a system say "that's not in what I've indexed" than confidently make something up. RAG
@@ -73,16 +76,19 @@ On the AI side specifically, I care a lot about not letting a model get away wit
 computing numbers in code and letting the model only phrase them, validating output before anything gets
 written or shown, and being upfront about what a system can't answer instead of letting it guess. That
 discipline shows up in tapstudy's AI insights, in Hermes' citation-only answers, in Ghost Data's rule that
-the model proposes and the code decides, and in this site's own
+the model proposes and the code decides, in the Campaign Budget Agent's verifier, and in this site's own
 assistant, which is the same retrieval pattern pointed at my own about-me notes and project notes.
 
 I'm not chasing polish for its own sake. I'd rather ship something that solves a real problem for me first,
 then make it good enough that a stranger can use it too.
 
-Q: What projects have you built? A: Three main projects. tapstudy, a self-hosted study tracker you start by
-tapping an NFC tag. Hermes, a support chatbot that only answers from what it can cite. Ghost Data, a
-deletion-audit agent I built for HackerRank Orchestrate in about 8 to 9 hours of work during the 24-hour hackathon. Alongside those, this portfolio with its
-own retrieval assistant, and the homelab everything self-hosted runs on.
+Q: What projects have you built? A: Glint shows the emails that matter on my smart glasses. TapStudy is a study
+tracker you start by tapping an NFC tag. Hermes is a support chatbot that only answers what it can cite. For
+HackerRank Orchestrate I built the Campaign Budget Agent, which finished in the top 12%, and Ghost Data. I also
+built this portfolio with its own assistant, and the homelab that runs everything.
+
+Q: What kind of role is Charalampos looking for? A: I'm looking for my first role as a junior full-stack web
+developer. I'm based in Athens, Greece, and open to remote, hybrid or on-site work.
 
 Q: How did you get into programming? A: Through self-hosting. I started with Nextcloud to get my files off
 Google Drive, one Docker container became two, then three, and I ended up with a homelab. The open source

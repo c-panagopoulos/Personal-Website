@@ -13,8 +13,9 @@ const CONTENT_DIR = path.join(__dirname, "..", "..", "content");
 // off disk): splits on sentence boundaries so a chunk never gets cut
 // mid-sentence, and overlap is measured in words carried from the tail of
 // one chunk into the start of the next, not raw characters.
-function chunkText(text, chunkSize = 500, overlap = 50) {
-  const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+// Text after the last full stop is kept too, so a list without full stops isn't lost.
+function chunkSection(text, chunkSize = 500, overlap = 50) {
+  const sentences = text.match(/[^.!?]+(?:[.!?]+|$)/g) || [text];
   const chunks = [];
   let current = "";
 
@@ -30,6 +31,11 @@ function chunkText(text, chunkSize = 500, overlap = 50) {
 
   if (current.trim()) chunks.push(current.trim());
   return chunks;
+}
+
+// A markdown heading always starts a new chunk, so two unrelated sections never share one.
+function chunkText(text) {
+  return text.split(/\n(?=#{1,6} )/).flatMap((section) => chunkSection(section));
 }
 
 async function main() {

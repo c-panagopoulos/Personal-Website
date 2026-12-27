@@ -82,11 +82,14 @@ instead, so a description is always present either way.
 
 ## Read-only demo mode
 
-The live demo runs with `READ_ONLY=true`, which runs the same image as a public, look-but-don't-touch
-instance — every mutating route (`/api/scan`, session edit/delete, settings) is blocked with a 403 at the
+The live demo comes from an instance of TapStudy that stays private on my homelab. Visitors get the frontend and a
+regularly exported copy of its data, so they never reach the backend, the database or the model. The insights in the
+demo are written by Gemma 4 E4B instead of the default model.
+
+With `READ_ONLY=true` the same image runs as a look-but-don't-touch instance — every mutating route (`/api/scan`, session edit/delete, settings) is blocked with a 403 at the
 backend, not just hidden in the UI, so it's safe to expose even if someone calls the API directly.
 
-Two more layers built in for exposing this on the public internet: per-IP rate limiting (a general limit
+Two more layers are built in for exposing this on the public internet: per-IP rate limiting (a general limit
 across `/api/`, a stricter one on the LLM-backed routes, since even a cache hit costs a DB round trip and a
 miss triggers a real Ollama call — prefers Cloudflare's `CF-Connecting-IP` header when present so limits
 key on the real visitor, not Cloudflare's edge IP), and per-container memory/CPU caps so a spike can't take
@@ -108,8 +111,8 @@ bypassing Cloudflare entirely" gap that plain proxying leaves open.
 - Backend — Express 5, `pg` (raw SQL, no ORM), Postgres
 - AI — Ollama running `qwen2.5:1.5b` locally by default, kept small on purpose so this runs on modest
   self-hosted hardware out of the box
-- Deployment — single Docker image (Postgres + Express + nginx), running read-only on a Hetzner VPS behind
-  Cloudflare for the public demo, and read-write on a homelab server for daily use
+- Deployment — single Docker image (Postgres + Express + nginx), on my homelab. The public demo is a static copy of the
+  read-only app, behind a Cloudflare Tunnel
 
 ## Running with Docker
 
