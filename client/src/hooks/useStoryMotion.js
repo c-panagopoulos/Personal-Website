@@ -4,6 +4,9 @@ const clamp = (value) => Math.min(1, Math.max(0, value));
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const mix = (a, b, t) => a + (b - a) * t;
 
+/** The part of the scroll that belongs to the introduction. The story of the containers has the rest. */
+const INTRO = 0.25;
+
 /** 0 before `from`, 1 after `to`, and a soft start and end in between. */
 const during = (p, from, to) => ease(clamp((p - from) / (to - from)));
 
@@ -31,16 +34,17 @@ function between(a, b, t) {
 }
 
 /**
- * Plays the story with the scroll position. One box shrinks and becomes three, the three become
- * many, and the box of Glint opens into the first project card. All numbers from 0 to 1 below are
- * parts of the way through the story.
+ * Plays the story with the scroll position. A box looks in from the lower edge while I introduce
+ * myself, and then rises to its place. It shrinks and becomes three, the three become many, and the
+ * box of Glint opens into the first project card. In the numbers from 0 to 1 below, `intro` is the
+ * way through the introduction and `p` the way through the story after it.
  */
 export function useStoryMotion(ref) {
   // Before the first paint, so the scenes never show on top of each other.
   useLayoutEffect(() => {
     const story = ref.current;
     const stage = story.querySelector(".stage");
-    const [hero, three, many] = story.querySelectorAll(".scene");
+    const [hero, first, three, many] = story.querySelectorAll(".scene");
     const moving = story.querySelector(".movers");
     const movers = [...story.querySelectorAll(".mover")];
     const work = document.getElementById("work");
@@ -60,16 +64,19 @@ export function useStoryMotion(ref) {
       const open = at(card);
       // Where the card will be on the screen when the story ends.
       open.y = card.getBoundingClientRect().top - workTop + bar;
+      const one = at(first.querySelector(".one__box"));
+      const peek = parseFloat(getComputedStyle(stage).getPropertyValue("--peek"));
       shapes = {
-        one: at(hero.querySelector(".hero__box")),
+        peek: { ...one, y: stage.offsetHeight - peek },
+        one,
         three: [...three.querySelectorAll(".box")].map(at),
         many: [...many.querySelectorAll(".box")].map(at),
         open,
       };
     }
 
-    function shapeAt(i, p) {
-      const { one, three: trio, many: grid, open } = shapes;
+    function shapeAt(i, intro, p) {
+      const { peek, one, three: trio, many: grid, open } = shapes;
       // Every later box starts under one of the three, so the three seem to split.
       const parent = trio[i % 3];
       const wait = i < 3 ? 0 : 0.05 * (i / last);
@@ -78,8 +85,9 @@ export function useStoryMotion(ref) {
         const placed = between(parent, grid[i], split);
         return "open" in movers[i].dataset ? between(placed, open, during(p, 0.8, 0.97)) : placed;
       }
-      const first = between(one, trio[0], during(p, 0.05, 0.25));
-      return i === 0 ? first : between(first, trio[i], during(p, 0.21, 0.33));
+      const risen = between(peek, one, during(intro, 0.05, 0.65));
+      const leader = between(risen, trio[0], during(p, 0.05, 0.25));
+      return i === 0 ? leader : between(leader, trio[i], during(p, 0.21, 0.33));
     }
 
     /** How much of the light blue shows. The first box goes dark when the projects light up. */
@@ -90,14 +98,17 @@ export function useStoryMotion(ref) {
     function draw() {
       frame = 0;
       const travel = story.offsetHeight - stage.offsetHeight;
-      const p = clamp(-story.getBoundingClientRect().top / travel);
+      const way = clamp(-story.getBoundingClientRect().top / travel);
+      const intro = clamp(way / INTRO);
+      const p = clamp((way - INTRO) / (1 - INTRO));
       const done = p > 0.9995;
 
       const show = (scene, amount) => {
         scene.style.opacity = amount;
         scene.style.pointerEvents = amount > 0.5 ? "" : "none";
       };
-      show(hero, 1 - during(p, 0.03, 0.13));
+      show(hero, 1 - during(intro, 0.05, 0.35));
+      show(first, during(intro, 0.28, 0.5) * (1 - during(p, 0.03, 0.13)));
       show(three, during(p, 0.16, 0.26) * (1 - during(p, 0.42, 0.5)));
       show(many, during(p, 0.5, 0.61) * (1 - during(p, 0.78, 0.86)));
       work.classList.toggle("is-waiting", !done);
@@ -105,7 +116,7 @@ export function useStoryMotion(ref) {
       moving.style.visibility = done ? "hidden" : "";
 
       movers.forEach((mover, i) => {
-        const { x, y, w, h, radius, pad, font } = shapeAt(i, p);
+        const { x, y, w, h, radius, pad, font } = shapeAt(i, intro, p);
         const opens = "open" in mover.dataset;
         const light = lits[i] ? lightAt(i, p) : 0;
         const born = i === 0 || p > (i < 3 ? 0.21 : 0.45);
@@ -142,7 +153,7 @@ export function useStoryMotion(ref) {
     draw();
     // Fonts and images change the sizes after the first render.
     const observer = new ResizeObserver(refresh);
-    [stage, card, ...story.querySelectorAll(".hero__text, .story__title, .boxes")].forEach((el) => observer.observe(el));
+    [stage, card, ...story.querySelectorAll(".one__text, .story__title, .boxes")].forEach((el) => observer.observe(el));
     document.fonts?.ready.then(refresh);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", refresh);

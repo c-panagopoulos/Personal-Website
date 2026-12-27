@@ -365,7 +365,15 @@ section {
   padding: 0;
   font-size: clamp(15px, 4.7vw, 18px);
 }
-.hero__box {
+.hero h1 {
+  font-size: clamp(38px, 11.3vw, 44px);
+  line-height: 1.06;
+}
+.one__text p {
+  margin-top: 14px;
+  color: var(--quiet);
+}
+.one__box {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -377,7 +385,7 @@ section {
   color: var(--on-accent);
   line-height: 1.35;
 }
-.hero__box strong {
+.one__box strong {
   font: 500 28px/1.2 var(--title);
 }
 .story__title {
@@ -426,7 +434,7 @@ section {
 /* The stage stays on the screen while the story moves. The work section slides under its last screen,
    so that the box of Glint and the real card are at the same place when the story ends. */
 .story--moving {
-  height: 380svh;
+  height: 470svh;
   margin-top: calc(-1 * var(--bar));
 }
 .story--moving + .hold {
@@ -444,6 +452,7 @@ section {
   height: 50svh;
 }
 .stage {
+  --peek: 64px; /* how much of the first box shows under the introduction */
   position: sticky;
   top: 0;
   height: 100svh;
@@ -457,14 +466,14 @@ section {
   min-height: 0;
   padding-top: calc(var(--bar) + 32px);
 }
-.stage .hero__box {
+.stage .one__box {
   flex: 1;
   height: auto;
   min-height: 90px;
   max-height: 260px;
   margin-top: 32px;
 }
-.stage :is(.hero__box, .box) {
+.stage :is(.one__box, .box) {
   visibility: hidden;
 }
 .movers {
@@ -940,14 +949,12 @@ li.word {
   }
 }
 
-/* The first screen: the title rises, the rest follows, and the container lands. On a phone it comes from
-   below, because the text is above it. */
+/* The first screen: the title rises, the rest follows, and the first box looks in from below. */
 @media (prefers-reduced-motion: no-preference) {
   .hero__who,
   .hero__intro,
   .hero__actions,
-  .movers,
-  .story:not(.story--moving) .hero__box {
+  .movers {
     animation: arrive 0.8s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
   .hero__intro {
@@ -956,41 +963,8 @@ li.word {
   .hero__actions {
     animation-delay: 0.65s;
   }
-  .movers,
-  .story:not(.story--moving) .hero__box {
-    animation-delay: 0.75s;
-  }
-  @media (min-width: 900px) {
-    .movers,
-    .story:not(.story--moving) .hero__box {
-      animation: settle 1s 0.3s backwards;
-    }
-  }
-}
-@keyframes settle {
-  0% {
-    opacity: 0;
-    transform: translateY(-140px);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.6);
-  }
-  25% {
-    opacity: 1;
-  }
-  52% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
-  }
-  70% {
-    transform: translateY(-14px);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
-  }
-  86% {
-    transform: none;
-    animation-timing-function: ease-out;
-  }
-  93% {
-    transform: translateY(-3px);
-    animation-timing-function: ease-in;
+  .movers {
+    animation-delay: 0.7s;
   }
 }
 
@@ -1165,15 +1139,27 @@ li.word {
     min-height: max(620px, min(100svh, 860px));
     padding: 64px var(--gutter);
   }
-  .hero {
+  .hero h1 {
+    max-width: 14em; /* breaks the second sentence in the middle */
+    font-size: clamp(50px, 5.6vw, 72px);
+    line-height: 1.03;
+  }
+  .one {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 64px;
   }
-  .hero__text {
+  .one__text {
     flex: 1;
     min-width: 0;
+  }
+  .one__text p {
+    max-width: 520px;
+    margin-top: 24px;
+    font-size: 21px;
+    line-height: 1.55;
+    text-wrap: balance;
   }
   .hero__who {
     font-size: clamp(22px, 2.2vw, 28px);
@@ -1198,7 +1184,7 @@ li.word {
     padding: 0 28px;
     font-size: 18px;
   }
-  .hero__box {
+  .one__box {
     flex: none;
     width: clamp(280px, 28.2vw, 360px);
     height: auto;
@@ -1208,19 +1194,25 @@ li.word {
     border-radius: 16px;
     font-size: 22px;
   }
-  .hero__box strong {
+  .one__box strong {
     font-size: 36px;
   }
   .story--moving {
-    height: 420svh;
+    height: 530svh;
+  }
+  .stage {
+    --peek: 96px;
   }
   .stage .scene {
     padding-top: 64px;
   }
   .stage .hero {
+    padding-bottom: 150px;
+  }
+  .stage .one {
     flex-direction: row;
   }
-  .stage .hero__box {
+  .stage .one__box {
     flex: none;
     max-height: none;
     margin: 0;

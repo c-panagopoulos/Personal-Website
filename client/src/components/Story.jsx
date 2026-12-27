@@ -41,18 +41,18 @@ function Movers({ count, lit }) {
   );
 }
 
+/** Who I am comes first, and the story of the containers after it. */
 function Hero() {
   return (
     <div className="scene hero">
       <div className="hero__text">
-        <Title as="h1">It started with one container.</Title>
+        <Title as="h1">{"Hi, I’m Haris.\nI build web apps and run them on my own server."}</Title>
         <p className="hero__who">
           <span className="hero__name">Charalampos (Haris) Panagopoulos</span>
           Junior full-stack web developer<span className="wide"> in Athens</span>
         </p>
         <p className="hero__intro wide">
-          I started self-hosting with one container, a box that runs a single app. That’s what made me want to learn
-          programming.
+          I came to programming from customer and technical support, and I’m looking for my first developer role.
         </p>
         <div className="hero__actions">
           <PillLink href="#work">See my projects</PillLink>
@@ -67,7 +67,21 @@ function Hero() {
           </TextLink>
         </div>
       </div>
-      <div className="hero__box">
+    </div>
+  );
+}
+
+function One() {
+  return (
+    <div className="scene one">
+      <div className="one__text">
+        <h2 className="story__title">It started with one container.</h2>
+        <p>
+          I started self-hosting with one container, a box that runs a single app. That’s what made me want to learn
+          programming.
+        </p>
+      </div>
+      <div className="one__box">
         <strong>Nextcloud</strong>
         The first container I hosted
       </div>
@@ -89,10 +103,7 @@ function Three() {
         </div>
         <div className="box" aria-hidden="true" />
         <div className="box" aria-hidden="true" />
-        <p className="wide">Someone had to keep them all running. That was me, and I wanted to know how they worked.</p>
-        <p className="narrow">
-          A container is a box that runs one app. Running my own is what made me want to learn programming.
-        </p>
+        <p>Someone had to keep them all running. That was me, and I wanted to know how they worked.</p>
       </div>
     </div>
   );
@@ -118,6 +129,7 @@ function MovingStory({ boxes }) {
     <section id="start" className="story story--moving" ref={story}>
       <div className="stage">
         <Hero />
+        <One />
         <Three />
         <Many boxes={boxes} />
         <Movers {...boxes} />
@@ -134,6 +146,7 @@ export default function Story() {
   return (
     <section id="start" className="story">
       <Hero />
+      <One />
       <Three />
       <Many boxes={boxes} />
     </section>
