@@ -365,7 +365,24 @@ section {
 .hero__box strong {
   font: 500 28px/1.2 var(--title);
 }
-.story__note {
+.story__title {
+  font-size: clamp(32px, 9.7vw, 38px);
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.three .box {
+  height: auto;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: clamp(14px, 4.3vw, 17px);
+}
+.three p {
+  grid-column: 1 / -1;
   margin-top: 10px;
   color: var(--quiet);
 }
@@ -389,6 +406,97 @@ section {
 .box--lit {
   background: var(--accent);
   color: var(--on-accent);
+}
+
+/* The stage stays on the screen while the story moves. The work section slides under its last screen,
+   so that the box of Glint and the real card are at the same place when the story ends. */
+.story--moving {
+  height: 380svh;
+  margin-top: calc(-1 * var(--bar));
+}
+.story--moving + #work {
+  position: relative;
+  margin-top: calc(var(--bar) - 100svh);
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.stage .scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: calc(var(--bar) + 32px);
+}
+.stage .hero__box {
+  flex: 1;
+  height: auto;
+  min-height: 90px;
+  max-height: 260px;
+  margin-top: 32px;
+}
+.stage :is(.hero__box, .box) {
+  visibility: hidden;
+}
+.movers {
+  pointer-events: none;
+}
+.mover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: var(--empty);
+  box-shadow: 0 0 0 3px var(--bg); /* keeps the boxes apart while they split */
+  will-change: transform;
+}
+/* The first three stay above the boxes that come out of them, and the box that opens covers all. */
+.mover:nth-child(-n + 3) {
+  z-index: 1;
+}
+.mover:first-child,
+.mover[data-open] {
+  z-index: 2;
+}
+.mover__lit {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.mover__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  white-space: nowrap;
+}
+.mover__label strong {
+  display: block;
+  font: 500 1em/1.15 var(--title);
+  letter-spacing: -0.01em;
+}
+.mover__label span {
+  display: block;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+#work .project--glint > *,
+#work .project:not(.project--glint),
+#work .hackathon {
+  transition: opacity 0.35s;
+}
+#work.is-waiting {
+  opacity: 0;
+  pointer-events: none;
+}
+#work.is-waiting :is(.project--glint > *, .project:not(.project--glint), .hackathon) {
+  opacity: 0;
+  transition: none;
 }
 
 /* --- Projects --- */
@@ -927,6 +1035,23 @@ section {
   .hero__box strong {
     font-size: 36px;
   }
+  .story--moving {
+    height: 420svh;
+  }
+  .stage .scene {
+    padding-top: 64px;
+  }
+  .stage .hero {
+    flex-direction: row;
+  }
+  .stage .hero__box {
+    flex: none;
+    max-height: none;
+    margin: 0;
+  }
+  .mover__label span {
+    font-size: 22px;
+  }
   .story__title {
     font-size: clamp(54px, 5.7vw, 72px);
     line-height: 1.02;
@@ -947,7 +1072,8 @@ section {
     letter-spacing: 0;
   }
   .three p {
-    margin-left: 40px;
+    grid-column: auto;
+    margin: 0 0 0 40px;
     font-size: 21px;
     line-height: 1.55;
     color: var(--quiet);
