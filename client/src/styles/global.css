@@ -386,7 +386,7 @@ section {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
   margin-top: 2.25rem;
-  font: 500 clamp(0.9375rem, 4.3vw, 1.125rem) / 1 var(--title);
+  font: 500 min(1.125rem, 4.2vw) / 1 var(--title); /* one line in half the width, also with large letters */
   letter-spacing: -0.02em;
   color: var(--quiet);
 }
@@ -425,7 +425,7 @@ section {
   font: 500 1.75rem/1.2 var(--title);
 }
 .story__title {
-  font-size: clamp(2rem, 9.7vw, 2.375rem);
+  font-size: min(2.375rem, 9.7vw);
 }
 .three {
   display: grid;
@@ -436,9 +436,9 @@ section {
 .three .box {
   height: auto;
   aspect-ratio: 1;
-  padding: 0.625rem;
+  padding: min(0.625rem, 2.8vw);
   border-radius: 0.625rem;
-  font-size: clamp(0.875rem, 4.3vw, 1.0625rem);
+  font-size: min(1.0625rem, 4.1vw);
 }
 .three p {
   grid-column: 1 / -1;
@@ -455,10 +455,10 @@ section {
   display: flex;
   align-items: flex-end;
   height: 3.25rem;
-  padding: 0.4375rem;
+  padding: min(0.4375rem, 1.9vw);
   border-radius: 0.5rem;
   background: var(--empty);
-  font: 500 clamp(0.8125rem, 3.85vw, 0.9375rem) / 1.1 var(--title);
+  font: 500 min(0.9375rem, 3.5vw) / 1.1 var(--title); /* the names fit, also with large letters */
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -599,6 +599,7 @@ body {
 }
 .project__actions {
   display: flex;
+  flex-wrap: wrap; /* only with large letters */
   gap: 0.625rem;
   margin-top: 1rem;
 }
@@ -682,7 +683,7 @@ body {
   margin-top: 0.75rem;
 }
 .assistant h2 {
-  font-size: clamp(2rem, 9.7vw, 2.375rem);
+  font-size: min(2.375rem, 9.7vw);
 }
 .tabs {
   position: relative;
@@ -975,24 +976,49 @@ body {
   color: var(--on-accent);
 }
 .contact h2 {
-  font-size: clamp(2.25rem, 10.7vw, 2.625rem);
+  font-size: clamp(2.75rem, 14vw, 3.5rem);
 }
 .contact__box > p {
-  margin-top: 0.875rem;
-  text-wrap: pretty;
+  margin-top: 0.75rem;
+  text-wrap: balance;
 }
 .contact__box b {
   font-weight: 600;
 }
-/* On a phone the email has a line of its own, and the two profiles share the next one. */
+/* On a phone the address is the button, and the two profiles share the next line. */
 .contact__links {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.625rem;
-  margin-top: 1.375rem;
+  margin-top: 1.75rem;
 }
-.contact__links .pill:first-child {
-  grid-column: 1 / -1;
+@media (max-width: 899.98px) {
+  .contact__links .pill {
+    padding: 0 0.5rem;
+  }
+  .contact__links .pill:first-child {
+    grid-column: 1 / -1;
+    height: 3.5rem;
+    font-size: min(1.1875rem, 5.4vw); /* the whole address, also with large letters */
+  }
+  .contact__links .pill--light {
+    border: 1.5px solid var(--on-accent);
+    background: none;
+    color: var(--on-accent);
+  }
+}
+/* An open foldable or a small tablet has room for one line. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .contact__box {
+    padding: 2.5rem 2rem 2rem;
+  }
+  .contact__links {
+    grid-template-columns: 2.6fr 1fr 1fr;
+  }
+  .contact__links .pill:first-child {
+    grid-column: auto;
+    height: 3.25rem;
+  }
 }
 
 /* --- Motion ---

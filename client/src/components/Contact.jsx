@@ -22,14 +22,16 @@ export default function Contact() {
         <h2 className="wide">There’s room for one more.</h2>
         <h2 className="narrow">Let’s talk.</h2>
         <p className="wide">For an open role, a question about a project, or feedback on anything above.</p>
-        <p className="narrow">About a role, a project, or anything you saw here.</p>
-        {/* The address is also text, because the button does nothing on a computer without a mail app. */}
-        <p>
+        <p className="narrow">About a role, a project, or anything you saw here. I&nbsp;usually reply within a day.</p>
+        {/* The address is also text, because the button does nothing on a computer without a mail app.
+            On a phone the button itself shows it. */}
+        <p className="wide">
           Write to <b>{LINKS.email}</b>. I usually reply within a day.
         </p>
         <div className="contact__links">
           <PillLink href={`mailto:${LINKS.email}`} tone="dark">
-            Email me
+            <span className="wide">Email me</span>
+            <span className="narrow">{LINKS.email}</span>
           </PillLink>
           <PillLink href={LINKS.linkedin}>LinkedIn</PillLink>
           <PillLink href={LINKS.github}>GitHub</PillLink>
