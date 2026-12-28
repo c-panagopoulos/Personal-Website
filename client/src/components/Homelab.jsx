@@ -1,5 +1,5 @@
 import { PillLink, TextLink } from "./Actions.jsx";
-import Title from "./Title.jsx";
+import { useGravity } from "../hooks/useGravity.js";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
@@ -36,17 +36,18 @@ function Room({ name, via, children, boxes = 0, apps = [] }) {
 
 export default function Homelab() {
   const [server, play] = usePlay();
+  const gravity = useGravity(server, play);
   return (
     <section id="homelab" className="block homelab">
       <div className="split split--end">
-        <Title>One small server that runs my projects.</Title>
+        <h2>One small server that runs my projects.</h2>
         <p className="quiet wide">
           A Dell OptiPlex Micro with 16 GB of memory, behind a UPS. My previous mini PC froze six times and left nothing
           in the logs, so I moved everything here.
         </p>
       </div>
 
-      <div className="server" ref={server} data-play={play}>
+      <div className="server" ref={server} data-play={play} data-gravity={gravity}>
         <div className="server__rooms">
           <Room name="Public projects" via="Visitors, through Cloudflare Tunnel" apps={["Glint", "Hermes", "TapStudy", "This site"]}>
             Their own container and network, with no port open on my router.
@@ -59,7 +60,10 @@ export default function Homelab() {
           </Room>
         </div>
         <div className="server__foot quiet">
-          <span>If a public project is hacked, the attacker reaches nothing else.</span>
+          <span>
+            If a public project is hacked, the attacker reaches nothing else.
+            {gravity === "on" && <span className="server__dare"> Try to throw a box out.</span>}
+          </span>
           <span className="wide">Debian 13, Incus, Docker</span>
         </div>
       </div>

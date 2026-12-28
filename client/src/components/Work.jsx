@@ -1,6 +1,6 @@
 import { ArrowOut, PillLink, TextLink } from "./Actions.jsx";
 import Hackathon from "./Hackathon.jsx";
-import { usePlay } from "../hooks/usePlay.js";
+import PixelImage from "./PixelImage.jsx";
 import { LINKS } from "../lib/links.js";
 
 function Point({ title, children }) {
@@ -81,11 +81,10 @@ function Glint() {
 }
 
 function TapStudy() {
-  const [ref, play] = usePlay();
   return (
-    <article className="project project--rise" ref={ref} data-play={play}>
+    <article className="project project--pair">
       <div className="project__media">
-        <img src="/images/tapstudy.webp" width="1496" height="731" loading="lazy" alt="TapStudy dashboard with study time per day, AI insights and recent sessions" />
+        <PixelImage src="/images/tapstudy.webp" width={1496} height={731} loading="lazy" alt="TapStudy dashboard with study time per day, AI insights and recent sessions" />
       </div>
       <div className="project__text">
         <p className="project__name">TapStudy</p>
@@ -110,11 +109,10 @@ function TapStudy() {
 }
 
 function Hermes() {
-  const [ref, play] = usePlay();
   return (
-    <article className="project project--rise project--hermes" ref={ref} data-play={play}>
+    <article className="project project--pair project--hermes">
       <div className="project__media">
-        <img src="/images/hermes.webp" width="1190" height="581" loading="lazy" alt="The Hermes chat, asking how it can help" />
+        <PixelImage src="/images/hermes.webp" width={880} height={430} loading="lazy" alt="Hermes refusing a customer who claims to be a supervisor and then asks for its system prompt" />
       </div>
       <div className="project__text">
         <p className="project__name">Hermes</p>

@@ -1,5 +1,4 @@
 import { PillLink } from "./Actions.jsx";
-import Title from "./Title.jsx";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
@@ -20,8 +19,8 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="contact__box">
         {/* The free place only shows on a wide screen, so a phone gets a title that needs no picture. */}
-        <Title className="wide">There’s room for one more.</Title>
-        <Title className="narrow">Let’s talk.</Title>
+        <h2 className="wide">There’s room for one more.</h2>
+        <h2 className="narrow">Let’s talk.</h2>
         <p className="wide">For an open role, a question about a project, or feedback on anything above.</p>
         <p className="narrow">About a role, a project, or anything you saw here.</p>
         {/* The address is also text, because the button does nothing on a computer without a mail app. */}

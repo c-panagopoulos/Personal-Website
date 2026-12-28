@@ -1,6 +1,5 @@
 import { PillLink, TextLink } from "./Actions.jsx";
 import Rank from "./Rank.jsx";
-import Title from "./Title.jsx";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
@@ -31,7 +30,7 @@ export default function Hackathon() {
       <div className="split">
         <div>
           <p className="eyebrow">HackerRank Orchestrate, December 2026</p>
-          <Title>An agent that decides where the next ad dollar goes.</Title>
+          <h2>An agent that decides where the next ad dollar goes.</h2>
         </div>
         <div className="hackathon__text wide">
           <p>

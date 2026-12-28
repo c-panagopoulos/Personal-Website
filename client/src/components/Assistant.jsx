@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import Title from "./Title.jsx";
 import { useChat } from "../hooks/useChat.js";
 import { fetchIndexInfo } from "../lib/api.js";
 import { handleAnchorClick } from "../lib/scroll.js";
@@ -295,7 +294,11 @@ export default function Assistant() {
   return (
     <section id="assistant" className="block assistant" data-tab={tab} {...swipe}>
       <div className="split split--end">
-        <Title>{"Skip the READMEs.\nJust ask."}</Title>
+        <h2>
+          Skip the READMEs.
+          <br />
+          Just ask.
+        </h2>
         <p className="quiet wide">
           This assistant has read them all. It answers only from what they say, and shows you where it found it.
         </p>

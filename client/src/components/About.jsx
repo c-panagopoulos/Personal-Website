@@ -1,4 +1,3 @@
-import Title from "./Title.jsx";
 
 const LESSONS = [
   ["Listen first", "Until I understand what someone actually needs."],
@@ -10,7 +9,7 @@ export default function About() {
   return (
     <section id="about" className="block about">
       <div className="about__text">
-        <Title>I’m looking for my first developer role.</Title>
+        <h2>I’m looking for my first developer role.</h2>
         <p className="quiet wide">
           I work full-time in customer and technical support, and in my free time I build projects like these.
         </p>
