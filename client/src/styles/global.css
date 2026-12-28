@@ -714,6 +714,11 @@ body {
   color: var(--on-accent);
 }
 @media (max-width: 899.98px) {
+  /* A sideways swipe changes the tab, so the browser only takes the vertical ones. */
+  .assistant,
+  .assistant * {
+    touch-action: pan-y pinch-zoom;
+  }
   [data-tab="chat"] .assistant__sources,
   [data-tab="sources"] .assistant__chat {
     display: none;
@@ -1658,9 +1663,14 @@ li.word {
   }
   .chunks {
     min-height: 0;
-    padding-right: 12px;
+    padding-bottom: 40px;
     overflow-y: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    /* The text fades out where there is more, in place of a scrollbar. */
+    mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  }
+  .chunks::-webkit-scrollbar {
+    display: none;
   }
 
   /* --- Homelab --- */

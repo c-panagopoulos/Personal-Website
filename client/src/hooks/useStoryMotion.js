@@ -7,6 +7,10 @@ const mix = (a, b, t) => a + (b - a) * t;
 /** The part of the scroll that belongs to the introduction. The story of the containers has the rest. */
 const INTRO = 0.25;
 
+/** Where each scene is complete and nothing moves, as parts of the whole scroll. A swipe stops only here. */
+const storyAt = (p) => INTRO + (1 - INTRO) * p;
+export const STORY_STOPS = [0, storyAt(0), storyAt(0.36), storyAt(0.74), 1];
+
 /** 0 before `from`, 1 after `to`, and a soft start and end in between. */
 const during = (p, from, to) => ease(clamp((p - from) / (to - from)));
 

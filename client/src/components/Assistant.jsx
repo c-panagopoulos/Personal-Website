@@ -193,11 +193,33 @@ function Tabs({ tab, setTab, count }) {
   );
 }
 
+const SWIPE = 36; // px
+
+/** Swipe left for the sources and right for the chat. It changes under the finger, not when it lifts. */
+function useTabSwipe(setTab) {
+  const start = useRef(null);
+  return {
+    onTouchStart(event) {
+      const inField = event.target.closest("input");
+      start.current = event.touches.length === 1 && !inField ? event.touches[0] : null;
+    },
+    onTouchMove(event) {
+      if (!start.current) return;
+      const dx = event.touches[0].clientX - start.current.clientX;
+      const dy = event.touches[0].clientY - start.current.clientY;
+      if (Math.abs(dx) < SWIPE || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      start.current = null;
+      setTab(dx < 0 ? "sources" : "chat");
+    },
+  };
+}
+
 /** On a wide screen the chat and its sources stand side by side. On a phone, two tabs switch between them. */
 export default function Assistant() {
   const chat = useChat();
   const [tab, setTab] = useState("chat");
   const [notes, setNotes] = useState([]);
+  const swipe = useTabSwipe(setTab);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -208,7 +230,7 @@ export default function Assistant() {
   }, []);
 
   return (
-    <section id="assistant" className="block assistant" data-tab={tab}>
+    <section id="assistant" className="block assistant" data-tab={tab} {...swipe}>
       <div className="split split--end">
         <Title>{"Skip the READMEs.\nJust ask."}</Title>
         <p className="quiet wide">

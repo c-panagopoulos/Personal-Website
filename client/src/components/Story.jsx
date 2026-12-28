@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { PillLink } from "./Actions.jsx";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
+import { useStorySwipe } from "../hooks/useStorySwipe.js";
 import { useWideEnough } from "../hooks/useWideEnough.js";
 
 // The first three boxes are the ones of "one became two, two became three", so they stay unlit.
@@ -116,6 +117,7 @@ function Many({ boxes }) {
 function MovingStory({ boxes }) {
   const story = useRef(null);
   useStoryMotion(story);
+  useStorySwipe(story);
   return (
     <section id="start" className="story story--moving" ref={story}>
       <div className="stage">
