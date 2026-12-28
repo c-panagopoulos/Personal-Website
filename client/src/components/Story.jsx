@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { PillLink, TextLink } from "./Actions.jsx";
+import { ArrowDown, ArrowOut, PillLink } from "./Actions.jsx";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
 import { useWideEnough } from "../hooks/useWideEnough.js";
@@ -41,31 +41,31 @@ function Movers({ count, lit }) {
   );
 }
 
-/** Who I am comes first, and the story of the containers after it. */
+/** Who I am comes first. The full stop after my name is the first container of the story. */
 function Hero() {
   return (
     <div className="scene hero">
-      <div className="hero__text">
-        <Title as="h1">{"Hi, I’m Haris.\nI build web apps and run them on my own server."}</Title>
-        <p className="hero__who">
-          <span className="hero__name">Charalampos (Haris) Panagopoulos</span>
-          Junior full-stack web developer<span className="wide"> in Athens</span>
-        </p>
-        <p className="hero__intro wide">
-          I came to programming from customer and technical support, and I’m looking for my first developer role.
-        </p>
-        <div className="hero__actions">
-          <PillLink href="#work">See my projects</PillLink>
-          <PillLink href="#assistant" tone="outline" className="narrow">
-            Ask the assistant
-          </PillLink>
-          <TextLink href="#assistant" className="wide">
-            Ask the assistant
-          </TextLink>
-          <TextLink href={LINKS.github} className="wide">
-            GitHub
-          </TextLink>
-        </div>
+      <p className="hero__name">Charalampos (Haris) Panagopoulos</p>
+      <Title as="h1" end={<span className="hero__dot" aria-hidden="true" />}>
+        Hi, I’m Haris
+      </Title>
+      <p className="hero__who">
+        <span>Junior full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
+        looking for my first developer role.
+      </p>
+      <div className="hero__actions">
+        <PillLink href="#work">
+          See my projects
+          <ArrowDown />
+        </PillLink>
+        <PillLink href="#assistant" tone="outline">
+          Ask the assistant
+          <ArrowDown />
+        </PillLink>
+        <PillLink href={LINKS.github} tone="outline" className="wide">
+          GitHub
+          <ArrowOut />
+        </PillLink>
       </div>
     </div>
   );

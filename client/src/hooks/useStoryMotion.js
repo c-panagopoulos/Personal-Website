@@ -34,8 +34,8 @@ function between(a, b, t) {
 }
 
 /**
- * Plays the story with the scroll position. A box looks in from the lower edge while I introduce
- * myself, and then rises to its place. It shrinks and becomes three, the three become many, and the
+ * Plays the story with the scroll position. The full stop after my name grows and becomes the
+ * first container. It shrinks and becomes three, the three become many, and the
  * box of Glint opens into the first project card. In the numbers from 0 to 1 below, `intro` is the
  * way through the introduction and `p` the way through the story after it.
  */
@@ -65,9 +65,9 @@ export function useStoryMotion(ref) {
       // Where the card will be on the screen when the story ends.
       open.y = card.getBoundingClientRect().top - workTop + bar;
       const one = at(first.querySelector(".one__box"));
-      const peek = parseFloat(getComputedStyle(stage).getPropertyValue("--peek"));
+      const dot = at(hero.querySelector(".hero__dot"));
       shapes = {
-        peek: { ...one, y: stage.offsetHeight - peek },
+        dot: { ...dot, pad: one.pad, font: one.font },
         one,
         three: [...three.querySelectorAll(".box")].map(at),
         many: [...many.querySelectorAll(".box")].map(at),
@@ -76,7 +76,7 @@ export function useStoryMotion(ref) {
     }
 
     function shapeAt(i, intro, p) {
-      const { peek, one, three: trio, many: grid, open } = shapes;
+      const { dot, one, three: trio, many: grid, open } = shapes;
       // Every later box starts under one of the three, so the three seem to split.
       const parent = trio[i % 3];
       const wait = i < 3 ? 0 : 0.05 * (i / last);
@@ -85,8 +85,8 @@ export function useStoryMotion(ref) {
         const placed = between(parent, grid[i], split);
         return "open" in movers[i].dataset ? between(placed, open, during(p, 0.8, 0.97)) : placed;
       }
-      const risen = between(peek, one, during(intro, 0.05, 0.65));
-      const leader = between(risen, trio[0], during(p, 0.05, 0.25));
+      const grown = between(dot, one, during(intro, 0.05, 0.65));
+      const leader = between(grown, trio[0], during(p, 0.05, 0.25));
       return i === 0 ? leader : between(leader, trio[i], during(p, 0.21, 0.33));
     }
 
@@ -107,8 +107,8 @@ export function useStoryMotion(ref) {
         scene.style.opacity = amount;
         scene.style.pointerEvents = amount > 0.5 ? "" : "none";
       };
-      show(hero, 1 - during(intro, 0.05, 0.35));
-      show(first, during(intro, 0.28, 0.5) * (1 - during(p, 0.03, 0.13)));
+      show(hero, 1 - during(intro, 0.05, 0.32));
+      show(first, during(intro, 0.36, 0.58) * (1 - during(p, 0.03, 0.13)));
       show(three, during(p, 0.16, 0.26) * (1 - during(p, 0.42, 0.5)));
       show(many, during(p, 0.5, 0.61) * (1 - during(p, 0.78, 0.86)));
       work.classList.toggle("is-waiting", !done);
@@ -131,6 +131,7 @@ export function useStoryMotion(ref) {
         lits[i].style.opacity = light;
         labels[i].style.padding = `${pad}px`;
         labels[i].style.fontSize = `${font}px`;
+        if (i === 0) labels[i].style.opacity = during(intro, 0.42, 0.62); // the full stop has no room for it
         if (opens) labels[i].style.opacity = 1 - during(p, 0.79, 0.84);
       });
       note.style.opacity = 1 - during(p, 0.03, 0.1);
@@ -153,7 +154,7 @@ export function useStoryMotion(ref) {
     draw();
     // Fonts and images change the sizes after the first render.
     const observer = new ResizeObserver(refresh);
-    [stage, card, ...story.querySelectorAll(".one__text, .story__title, .boxes")].forEach((el) => observer.observe(el));
+    [stage, card, ...story.querySelectorAll(".hero h1, .one__text, .story__title, .boxes")].forEach((el) => observer.observe(el));
     document.fonts?.ready.then(refresh);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", refresh);
