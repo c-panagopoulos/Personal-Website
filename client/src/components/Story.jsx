@@ -1,9 +1,8 @@
 import { useRef } from "react";
-import { PillLink, TextLink } from "./Actions.jsx";
+import { PillLink } from "./Actions.jsx";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
 import { useWideEnough } from "../hooks/useWideEnough.js";
-import { LINKS } from "../lib/links.js";
 
 // The first three boxes are the ones of "one became two, two became three", so they stay unlit.
 const WIDE = { count: 32, lit: { 10: "Glint", 13: "Hermes", 19: "TapStudy", 22: "This site" } };
@@ -31,7 +30,6 @@ function Movers({ count, lit }) {
             <div className="mover__lit">
               <div className="mover__label">
                 <strong>{i === 0 ? "Nextcloud" : lit[i]}</strong>
-                {i === 0 && <span>The first container I hosted</span>}
               </div>
             </div>
           )}
@@ -41,33 +39,40 @@ function Movers({ count, lit }) {
   );
 }
 
+/** Who I am comes first. The full stop after my name is the first container of the story. */
 function Hero() {
   return (
     <div className="scene hero">
-      <div className="hero__text">
-        <Title as="h1">It started with one container.</Title>
-        <p className="hero__who">
-          <span className="hero__name">Charalampos (Haris) Panagopoulos</span>
-          Junior full-stack web developer<span className="wide"> in Athens</span>
-        </p>
-        <p className="hero__intro wide">
+      <p className="hero__name">Charalampos (Haris) Panagopoulos</p>
+      <Title as="h1" end={<span className="hero__dot" aria-hidden="true" />}>
+        Hi, I’m Haris
+      </Title>
+      <p className="hero__who">
+        <span>Junior full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
+        looking for my first developer role.
+      </p>
+      {/* The buttons go on with the sentence, in the same large type, and say what they do. */}
+      <p className="hero__actions">
+        <PillLink href="#work">See my projects</PillLink> or{" "}
+        <PillLink href="#assistant" tone="outline">
+          ask my assistant
+        </PillLink>
+      </p>
+    </div>
+  );
+}
+
+function One() {
+  return (
+    <div className="scene one">
+      <div className="one__text">
+        <h2 className="story__title">It started with one container.</h2>
+        <p>
           I started self-hosting with one container, a box that runs a single app. That’s what made me want to learn
           programming.
         </p>
-        <div className="hero__actions">
-          <PillLink href="#work">See my projects</PillLink>
-          <PillLink href="#assistant" tone="outline" className="narrow">
-            Ask the assistant
-          </PillLink>
-          <TextLink href="#assistant" className="wide">
-            Ask the assistant
-          </TextLink>
-          <TextLink href={LINKS.github} className="wide">
-            GitHub
-          </TextLink>
-        </div>
       </div>
-      <div className="hero__box">
+      <div className="one__box">
         <strong>Nextcloud</strong>
         The first container I hosted
       </div>
@@ -89,10 +94,7 @@ function Three() {
         </div>
         <div className="box" aria-hidden="true" />
         <div className="box" aria-hidden="true" />
-        <p className="wide">Someone had to keep them all running. That was me, and I wanted to know how they worked.</p>
-        <p className="narrow">
-          A container is a box that runs one app. Running my own is what made me want to learn programming.
-        </p>
+        <p>Someone had to keep them all running. That was me, and I wanted to know how they worked.</p>
       </div>
     </div>
   );
@@ -118,6 +120,7 @@ function MovingStory({ boxes }) {
     <section id="start" className="story story--moving" ref={story}>
       <div className="stage">
         <Hero />
+        <One />
         <Three />
         <Many boxes={boxes} />
         <Movers {...boxes} />
@@ -134,6 +137,7 @@ export default function Story() {
   return (
     <section id="start" className="story">
       <Hero />
+      <One />
       <Three />
       <Many boxes={boxes} />
     </section>

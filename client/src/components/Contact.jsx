@@ -1,4 +1,4 @@
-import { PillLink, TextLink } from "./Actions.jsx";
+import { PillLink } from "./Actions.jsx";
 import Title from "./Title.jsx";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
@@ -22,16 +22,18 @@ export default function Contact() {
         {/* The free place only shows on a wide screen, so a phone gets a title that needs no picture. */}
         <Title className="wide">There’s room for one more.</Title>
         <Title className="narrow">Let’s talk.</Title>
-        <p className="wide">
-          For an open role, a question about a project, or feedback on anything above. I usually reply within a day.
+        <p className="wide">For an open role, a question about a project, or feedback on anything above.</p>
+        <p className="narrow">About a role, a project, or anything you saw here.</p>
+        {/* The address is also text, because the button does nothing on a computer without a mail app. */}
+        <p>
+          Write to <b>{LINKS.email}</b>. I usually reply within a day.
         </p>
-        <p className="narrow">About a role, a project, or anything you saw here. I usually reply within a day.</p>
         <div className="contact__links">
           <PillLink href={`mailto:${LINKS.email}`} tone="dark">
-            {LINKS.email}
+            Email me
           </PillLink>
-          <TextLink href={LINKS.github}>GitHub</TextLink>
-          <TextLink href={LINKS.linkedin}>LinkedIn</TextLink>
+          <PillLink href={LINKS.linkedin}>LinkedIn</PillLink>
+          <PillLink href={LINKS.github}>GitHub</PillLink>
         </div>
         <Slot />
       </div>

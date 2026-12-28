@@ -200,7 +200,7 @@ main:focus {
     background: var(--accent);
     color: var(--on-accent);
   }
-  .project--glint .pill--light:hover {
+  :is(.project--glint, .contact__box) .pill--light:hover {
     background: var(--on-accent);
     color: var(--text);
   }
@@ -212,6 +212,11 @@ main:focus {
   }
   .pill--outline:hover {
     border-color: var(--accent);
+  }
+  .hero__actions .pill:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .pill:hover svg {
     transform: translate(2px, -2px);
@@ -345,27 +350,61 @@ section {
 .scene {
   padding: 44px 24px 36px;
 }
+.hero__name {
+  font: 500 clamp(16px, 4.8vw, 18px) / 1.4 var(--title);
+  letter-spacing: -0.01em;
+  color: var(--quiet);
+}
+.hero h1 {
+  margin: 14px 0 0 -0.045em; /* the H has space on its left that shows at this size */
+  font-size: clamp(84px, 28vw, 132px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.word-end {
+  white-space: nowrap;
+}
+.hero__dot {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  margin-left: 0.07em;
+  border-radius: 0.03em;
+  background: var(--accent);
+}
 .hero__who {
   margin-top: 28px;
-  font: 500 clamp(15.5px, 5.1vw, 20px) / 1.4 var(--title);
-  letter-spacing: -0.02em;
+  font: 500 clamp(18px, 5.4vw, 24px) / 1.28 var(--title);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+.hero__who span {
   color: var(--accent);
 }
-.hero__name {
-  display: block;
-  color: var(--text);
-}
 .hero__actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 28px;
+  margin-top: 26px;
+  font: 500 clamp(18px, 5.4vw, 24px) / 1 var(--title);
+  letter-spacing: -0.025em;
+  color: var(--quiet);
 }
 .hero__actions .pill {
-  padding: 0;
-  font-size: clamp(15px, 4.7vw, 18px);
+  height: 2.4em;
+  margin: 0 0.15em 0.4em 0;
+  padding: 0 1em;
+  font: inherit;
+  color: var(--text);
 }
-.hero__box {
+.hero__actions .pill--light {
+  color: var(--bg);
+}
+.hero__actions .pill--outline {
+  border-color: var(--text);
+}
+.one__text p {
+  margin-top: 14px;
+  color: var(--quiet);
+}
+.one__box {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -377,7 +416,7 @@ section {
   color: var(--on-accent);
   line-height: 1.35;
 }
-.hero__box strong {
+.one__box strong {
   font: 500 28px/1.2 var(--title);
 }
 .story__title {
@@ -426,7 +465,7 @@ section {
 /* The stage stays on the screen while the story moves. The work section slides under its last screen,
    so that the box of Glint and the real card are at the same place when the story ends. */
 .story--moving {
-  height: 380svh;
+  height: 470svh;
   margin-top: calc(-1 * var(--bar));
 }
 .story--moving + .hold {
@@ -447,7 +486,29 @@ section {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  /* The camera fills the whole window, also the sides next to the column of the page. */
+  clip-path: inset(0 -50vw);
+}
+/* On both, because the browser takes a single one for the window, and that can still be scrolled. */
+html,
+body {
+  overflow-x: clip;
+}
+/* Inside the first container the whole window is light blue, so the text is dark and large. */
+.stage .one {
+  z-index: 3;
+  justify-content: center;
+  color: var(--on-accent);
+}
+.stage .one__text {
+  flex: none;
+  width: 100%;
+}
+.stage .one__text p {
+  color: inherit;
+}
+.stage .one .story__title {
+  font-size: clamp(46px, 14vw, 60px);
 }
 .stage .scene {
   position: absolute;
@@ -457,15 +518,15 @@ section {
   min-height: 0;
   padding-top: calc(var(--bar) + 32px);
 }
-.stage .hero__box {
-  flex: 1;
-  height: auto;
-  min-height: 90px;
-  max-height: 260px;
-  margin-top: 32px;
+.stage .one__box {
+  display: none;
 }
-.stage :is(.hero__box, .box) {
+.stage :is(.hero__dot, .box) {
   visibility: hidden;
+}
+/* About the shape of a box in the grid, because the camera shows the same boxes from closer. */
+.stage .three .box {
+  aspect-ratio: 1.5;
 }
 .movers {
   pointer-events: none;
@@ -476,16 +537,10 @@ section {
   left: 0;
   overflow: hidden;
   background: var(--empty);
-  box-shadow: 0 0 0 3px var(--bg); /* keeps the boxes apart while they split */
-  will-change: transform;
 }
-/* The first three stay above the boxes that come out of them, and the box that opens covers all. */
-.mover:nth-child(-n + 3) {
-  z-index: 1;
-}
-.mover:first-child,
+/* The box that opens covers all others. */
 .mover[data-open] {
-  z-index: 2;
+  z-index: 1;
 }
 .mover__lit {
   position: absolute;
@@ -504,12 +559,6 @@ section {
   font: 500 1em/1.15 var(--title);
   letter-spacing: -0.01em;
 }
-.mover__label span {
-  display: block;
-  font-size: 18px;
-  line-height: 1.35;
-}
-
 #work .project--glint > *,
 #work .project:not(.project--glint),
 #work .hackathon {
@@ -543,10 +592,6 @@ section {
   background: var(--accent);
   color: var(--on-accent);
 }
-.glint__top {
-  display: flex;
-  flex-direction: column-reverse;
-}
 .project__actions {
   display: flex;
   gap: 10px;
@@ -555,6 +600,12 @@ section {
 .pill--demo {
   flex: 1;
   padding: 0 12px;
+}
+@media (max-width: 350px) {
+  .project__actions .pill {
+    padding: 0 14px;
+    font-size: 16px;
+  }
 }
 .project__text {
   margin-top: 22px;
@@ -571,6 +622,7 @@ section {
 }
 .project__body {
   margin-top: 8px;
+  text-wrap: pretty;
   font-size: 17px;
   color: var(--quiet);
 }
@@ -897,16 +949,20 @@ section {
 }
 .contact__box > p {
   margin-top: 14px;
+  text-wrap: pretty;
 }
+.contact__box b {
+  font-weight: 600;
+}
+/* On a phone the email has a line of its own, and the two profiles share the next one. */
 .contact__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-top: 22px;
 }
-.contact__links .pill {
-  width: 100%;
-  font-size: clamp(16px, 4.7vw, 18px);
+.contact__links .pill:first-child {
+  grid-column: 1 / -1;
 }
 
 /* --- Motion ---
@@ -939,40 +995,27 @@ li.word {
   }
 }
 
-/* The first screen: the title rises, the rest follows, and the container lands. On a phone it comes from
-   below, because the text is above it. */
+/* The first screen: the title rises, and the first container lands after my name as the full stop. */
 @media (prefers-reduced-motion: no-preference) {
+  .hero__name,
   .hero__who,
-  .hero__intro,
-  .hero__actions,
-  .movers,
-  .story:not(.story--moving) .hero__box {
-    animation: arrive 0.8s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  }
-  .hero__intro {
-    animation-delay: 0.55s;
+  .hero__actions {
+    animation: arrive 0.8s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   }
   .hero__actions {
-    animation-delay: 0.65s;
+    animation-delay: 0.55s;
   }
-  .movers,
-  .story:not(.story--moving) .hero__box {
-    animation-delay: 0.75s;
-  }
-  @media (min-width: 900px) {
-    .movers,
-    .story:not(.story--moving) .hero__box {
-      animation: settle 1s 0.3s backwards;
-    }
+  .movers {
+    animation: full-stop 0.9s 0.5s backwards;
   }
 }
-@keyframes settle {
+@keyframes full-stop {
   0% {
     opacity: 0;
-    transform: translateY(-140px);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.6);
+    transform: translateY(-150px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
-  25% {
+  20% {
     opacity: 1;
   }
   52% {
@@ -980,7 +1023,7 @@ li.word {
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
   70% {
-    transform: translateY(-14px);
+    transform: translateY(-20px);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
   }
   86% {
@@ -988,7 +1031,7 @@ li.word {
     animation-timing-function: ease-out;
   }
   93% {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     animation-timing-function: ease-in;
   }
 }
@@ -1154,6 +1197,15 @@ li.word {
     text-decoration: underline;
     text-underline-offset: 5px;
   }
+  .is-inside .rail__fill {
+    stroke: var(--on-accent);
+  }
+  .is-inside .rail__track {
+    stroke: var(--mid);
+  }
+  .is-inside .rail__link {
+    color: var(--on-accent);
+  }
 
   /* --- Story --- */
 
@@ -1164,40 +1216,57 @@ li.word {
     min-height: max(620px, min(100svh, 860px));
     padding: 64px var(--gutter);
   }
-  .hero {
+  .hero__name {
+    font-size: 22px;
+  }
+  /* As wide as the page. On a low window the height decides. */
+  .hero h1 {
+    margin-top: 22px;
+    font-size: min(16.9vw, 215px, 30svh);
+    line-height: 0.92;
+    white-space: nowrap;
+  }
+  .one {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 64px;
   }
-  .hero__text {
+  .one__text {
     flex: 1;
     min-width: 0;
   }
-  .hero__who {
-    font-size: clamp(22px, 2.2vw, 28px);
-    line-height: 1.3;
-  }
-  .hero__intro {
+  .one__text p {
     max-width: 520px;
-    margin-top: 12px;
-    text-wrap: balance;
+    margin-top: 24px;
     font-size: 21px;
     line-height: 1.55;
-    color: var(--quiet);
+    text-wrap: balance;
+  }
+  .hero__who {
+    margin-top: clamp(28px, 5svh, 48px);
+    font-size: clamp(30px, 3.2vw, 41px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero__who span {
+    display: block;
   }
   .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 32px;
-    margin-top: 32px;
+    margin-top: clamp(26px, 5svh, 46px);
+    font-size: clamp(28px, 2.9vw, 37px);
+    letter-spacing: -0.035em;
   }
   .hero__actions .pill {
-    padding: 0 28px;
-    font-size: 18px;
+    height: 2.1em;
+    margin: 0 0.2em;
+    padding: 0 0.95em;
   }
-  .hero__box {
+  .hero__actions .pill:first-child {
+    margin-left: 0;
+  }
+  .one__box {
     flex: none;
     width: clamp(280px, 28.2vw, 360px);
     height: auto;
@@ -1207,25 +1276,26 @@ li.word {
     border-radius: 16px;
     font-size: 22px;
   }
-  .hero__box strong {
+  .one__box strong {
     font-size: 36px;
   }
   .story--moving {
-    height: 420svh;
+    height: 530svh;
   }
   .stage .scene {
     padding-top: 64px;
   }
-  .stage .hero {
-    flex-direction: row;
+  .stage .one .story__title {
+    font-size: clamp(80px, 9.4vw, 128px);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
   }
-  .stage .hero__box {
-    flex: none;
-    max-height: none;
-    margin: 0;
+  .stage .one__text p {
+    max-width: 620px;
+    font-size: 24px;
   }
-  .mover__label span {
-    font-size: 22px;
+  .stage .three {
+    align-items: start;
   }
   .story__title {
     font-size: clamp(54px, 5.7vw, 72px);
@@ -1287,12 +1357,6 @@ li.word {
     height: 54px;
     padding: 0 28px;
     font-size: 19px;
-  }
-  .project__actions .text-link {
-    margin-left: 12px;
-    font-size: 19px;
-    font-weight: 600;
-    text-decoration-thickness: 2px;
   }
   .project__text {
     margin-top: 32px;
@@ -1358,53 +1422,93 @@ li.word {
     margin-top: 10px;
     font-size: 18px;
   }
+  /* What it is, then one line for each thing worth knowing. The names stand in a column of their own. */
   .project--rise .points {
-    gap: 24px;
-    margin: 22px 0;
+    grid-auto-flow: row;
+    gap: 0;
+    margin: 28px 0 0;
+  }
+  .project--rise .points > div {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
   }
   .project--rise .points h4 {
-    font-size: 20px;
+    font-size: 18px;
+    letter-spacing: -0.01em;
   }
-  .project--rise .project__stack {
+  .project--rise .points p {
+    margin: 0;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .project--rise .project__actions {
     margin-top: auto;
+    padding-top: 20px;
   }
 
   .project--glint {
     grid-column: 1 / -1;
     padding: 56px;
   }
-  .glint__top {
+  /* Every row of Glint has the same two columns. The buttons stand at the bottom of the image, below the text. */
+  .glint__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: 48px;
-    align-items: center;
   }
-  .glint__top .project__text {
-    margin: 0;
+  .glint__row .project__media {
+    order: 1;
+  }
+  .glint__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .glint__intro .project__text {
+    margin: -6px 0 0;
   }
   .project--glint h3 {
     margin-top: 12px;
-    font-size: clamp(38px, 4.1vw, 52px);
+    font-size: clamp(36px, 3.5vw, 48px);
   }
   .project--glint .project__body {
-    margin-top: 20px;
+    margin-top: 18px;
     font-size: 20px;
   }
-  .project--glint .points {
-    gap: 40px;
+  .glint__row + .glint__row {
+    align-items: center;
     margin: 56px 0 48px;
   }
+  .project--glint .points {
+    grid-auto-flow: row;
+    gap: 14px;
+    margin: 0;
+  }
+  .project--glint .points > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+  .project--glint .points h4 {
+    font-size: 21px;
+  }
   .project--glint .points p {
+    margin: 0;
+    text-wrap: balance;
     color: inherit;
   }
-  .glint__bottom {
-    display: grid;
-    grid-template-columns: 420fr 628fr;
-    gap: 40px;
-    align-items: center;
+  .project--glint .points .text-link {
+    padding: 0;
+    font-weight: 600;
+    text-underline-offset: 4px;
   }
-  .glint__bottom .parts {
-    margin: 0;
+  .project--glint .parts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   /* --- Hackathon --- */
@@ -1754,17 +1858,22 @@ li.word {
     font-size: clamp(52px, 5.7vw, 72px);
   }
   .contact__box > p {
-    max-width: 560px;
+    max-width: 680px;
     margin-top: 20px;
     font-size: 20px;
   }
+  .contact__box > p + p {
+    margin-top: 4px;
+  }
   .contact__links {
-    align-items: center;
+    display: flex;
+    gap: 12px;
     margin-top: 40px;
   }
   .contact__links .pill {
-    width: auto;
+    height: 54px;
     padding: 0 28px;
+    font-size: 19px;
   }
   .contact footer {
     margin-top: 28px;
@@ -1844,5 +1953,23 @@ li.word {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+/* Between a tablet and a laptop the two columns of Glint are equal, so both buttons fit on one line. */
+@media (min-width: 900px) and (max-width: 1159px) {
+  .project--glint {
+    padding: 40px;
+  }
+  .glint__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .project__actions .pill {
+    padding: 0 20px;
+  }
+  .project .points > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }
