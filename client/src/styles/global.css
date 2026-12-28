@@ -192,9 +192,6 @@ main:focus {
 .pill--outline {
   border: 1.5px solid var(--quiet);
 }
-.pill svg {
-  transition: transform 0.15s;
-}
 @media (hover: hover) {
   .pill--light:hover {
     background: var(--accent);
@@ -217,9 +214,6 @@ main:focus {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--on-accent);
-  }
-  .pill:hover svg {
-    transform: translate(2px, -2px);
   }
 }
 
@@ -830,6 +824,16 @@ body {
   font-size: 1.0625rem;
   line-height: 1.2;
   transition: background-color 0.3s, color 0.3s;
+}
+/* At the end of the box, because every note is a Markdown file. */
+.note__type {
+  margin-left: auto;
+  padding-left: 0.25rem;
+  color: var(--quiet);
+  font-weight: 400;
+}
+.note--used .note__type {
+  color: inherit;
 }
 .note--used {
   background: var(--accent);
@@ -1760,12 +1764,11 @@ body {
   }
   .notes {
     flex: none;
-    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
     margin-top: 1.125rem;
   }
   .note {
-    align-items: flex-end;
-    height: 3.625rem;
+    height: 3.25rem;
     font-size: 1rem;
   }
   .assistant__sources {

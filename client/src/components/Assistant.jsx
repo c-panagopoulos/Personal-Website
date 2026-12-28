@@ -203,6 +203,7 @@ function Sources({ chat, notes }) {
               style={{ transitionDelay: used.has(file) ? `${[...used].indexOf(file) * 0.16}s` : undefined }}
             >
               {noteName(file)}
+              <span className="note__type">.md</span>
               {used.has(file) && <span className="sr-only">, used in this answer</span>}
             </li>
           ))}

@@ -1,4 +1,4 @@
-import { ArrowOut, PillLink, TextLink } from "./Actions.jsx";
+import { PillLink, TextLink } from "./Actions.jsx";
 import Hackathon from "./Hackathon.jsx";
 import PixelImage from "./PixelImage.jsx";
 import { LINKS } from "../lib/links.js";
@@ -30,8 +30,7 @@ function ProjectActions({ name, links, tone }) {
   return (
     <div className="project__actions">
       <PillLink href={links.demo} tone={tone} of={name} className="pill--demo">
-        Try the live demo
-        <ArrowOut />
+        Live demo
       </PillLink>
       <PillLink href={links.repo} of={name}>
         GitHub

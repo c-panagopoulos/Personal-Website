@@ -19,7 +19,7 @@ function Room({ name, via, children, boxes = 0, apps = [] }) {
     <div className="room">
       <div className={apps.length ? "room__boxes" : "room__boxes wide"} aria-hidden="true">
         {apps.map((app, i) => (
-          <span key={app} className={app === "This site" ? "room__app wide" : "room__app"} style={fall(i)}>
+          <span key={app} className="room__app" style={fall(i)}>
             {app}
           </span>
         ))}
