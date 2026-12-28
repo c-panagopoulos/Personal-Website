@@ -123,12 +123,12 @@ function Hermes() {
           It finds the passages that match a question and answers from them (RAG). The shop is fictional.
         </p>
         <p className="project__body narrow">
-          It finds the passages that match a question and answers from them. I wrote the RAG search myself.
+          It finds the passages that match a question on my own server, and answers from them (RAG).
         </p>
       </div>
       <div className="points wide">
-        <Point title="My own RAG">
-          I wrote the chunking and the search myself. Embeddings run on my server, with no outside API.
+        <Point title="Local search">
+          Chunking, embeddings and search run on my own server. Only the final answer uses an outside API.
         </Point>
         <Point title="Escalation">
           It flags a chat that needs a person, and can send the whole conversation to a webhook.
