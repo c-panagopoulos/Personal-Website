@@ -486,7 +486,13 @@ section {
   position: sticky;
   top: 0;
   height: 100svh;
-  overflow: hidden;
+  /* The camera fills the whole window, also the sides next to the column of the page. */
+  clip-path: inset(0 -50vw);
+}
+/* On both, because the browser takes a single one for the window, and that can still be scrolled. */
+html,
+body {
+  overflow-x: clip;
 }
 /* Inside the first container the whole window is light blue, so the text is dark and large. */
 .stage .one {
@@ -1278,16 +1284,6 @@ li.word {
   }
   .stage .scene {
     padding-top: 64px;
-  }
-  /* The camera also fills the side of the window that belongs to the line of sections. */
-  .stage {
-    overflow: visible;
-    clip-path: inset(0 -50vw);
-  }
-  /* On both, because the browser takes a single one for the window, and that can still be scrolled. */
-  html,
-  body {
-    overflow-x: clip;
   }
   .stage .one .story__title {
     font-size: clamp(80px, 9.4vw, 128px);
