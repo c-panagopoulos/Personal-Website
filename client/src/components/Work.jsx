@@ -112,7 +112,7 @@ function Hermes() {
   return (
     <article className="project project--pair project--hermes">
       <div className="project__media">
-        <PixelImage src="/images/hermes.webp" width={880} height={430} loading="lazy" alt="Hermes refusing a customer who claims to be a supervisor and then asks for its system prompt" />
+        <PixelImage src="/images/hermes-refuses.webp" width={880} height={430} loading="lazy" alt="Hermes refusing a customer who claims to be a supervisor and then asks for its system prompt" />
       </div>
       <div className="project__text">
         <p className="project__name">Hermes</p>
