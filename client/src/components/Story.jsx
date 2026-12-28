@@ -1,9 +1,8 @@
 import { useRef } from "react";
-import { ArrowDown, ArrowOut, PillLink } from "./Actions.jsx";
+import { PillLink } from "./Actions.jsx";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
 import { useWideEnough } from "../hooks/useWideEnough.js";
-import { LINKS } from "../lib/links.js";
 
 // The first three boxes are the ones of "one became two, two became three", so they stay unlit.
 const WIDE = { count: 32, lit: { 10: "Glint", 13: "Hermes", 19: "TapStudy", 22: "This site" } };
@@ -53,20 +52,13 @@ function Hero() {
         <span>Junior full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
         looking for my first developer role.
       </p>
-      <div className="hero__actions">
-        <PillLink href="#work">
-          See my projects
-          <ArrowDown />
-        </PillLink>
+      {/* The buttons go on with the sentence, in the same large type, and say what they do. */}
+      <p className="hero__actions">
+        <PillLink href="#work">See my projects</PillLink> or{" "}
         <PillLink href="#assistant" tone="outline">
-          Ask the assistant
-          <ArrowDown />
+          ask my assistant
         </PillLink>
-        <PillLink href={LINKS.github} tone="outline" className="wide">
-          GitHub
-          <ArrowOut />
-        </PillLink>
-      </div>
+      </p>
     </div>
   );
 }

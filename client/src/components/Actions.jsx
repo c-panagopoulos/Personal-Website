@@ -32,11 +32,3 @@ export function ArrowOut() {
     </svg>
   );
 }
-
-export function ArrowDown() {
-  return (
-    <svg className="arrow-down" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-      <path d="M10 3v14M4 11l6 6 6-6" />
-    </svg>
-  );
-}

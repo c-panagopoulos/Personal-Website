@@ -213,11 +213,13 @@ main:focus {
   .pill--outline:hover {
     border-color: var(--accent);
   }
+  .hero__actions .pill:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
   .pill:hover svg {
     transform: translate(2px, -2px);
-  }
-  .pill:hover .arrow-down {
-    transform: translateY(3px);
   }
 }
 
@@ -380,17 +382,23 @@ section {
   color: var(--accent);
 }
 .hero__actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 28px;
+  margin-top: 26px;
+  font: 500 clamp(18px, 5.4vw, 24px) / 1 var(--title);
+  letter-spacing: -0.025em;
+  color: var(--quiet);
 }
 .hero__actions .pill {
-  padding: 0;
-  font-size: clamp(15px, 4.7vw, 18px);
+  height: 2.4em;
+  margin: 0 0.15em 0.4em 0;
+  padding: 0 1em;
+  font: inherit;
+  color: var(--text);
 }
-.hero__actions svg {
-  display: none;
+.hero__actions .pill--light {
+  color: var(--bg);
+}
+.hero__actions .pill--outline {
+  border-color: var(--text);
 }
 .one__text p {
   margin-top: 14px;
@@ -1219,22 +1227,18 @@ li.word {
   .hero__who span {
     display: block;
   }
-  /* Large and as wide as the title, with the first one ahead of the other two. */
   .hero__actions {
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 14px;
-    margin-top: clamp(28px, 6svh, 56px);
+    margin-top: clamp(26px, 5svh, 46px);
+    font-size: clamp(28px, 2.9vw, 37px);
+    letter-spacing: -0.035em;
   }
   .hero__actions .pill {
-    justify-content: space-between;
-    height: clamp(64px, 9.5svh, 80px);
-    padding: 0 32px;
-    font-size: clamp(19px, 1.75vw, 22px);
+    height: 2.1em;
+    margin: 0 0.2em;
+    padding: 0 0.95em;
   }
-  .hero__actions svg {
-    display: block;
-    width: 22px;
-    height: 22px;
+  .hero__actions .pill:first-child {
+    margin-left: 0;
   }
   .one__box {
     flex: none;
