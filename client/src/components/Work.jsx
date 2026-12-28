@@ -112,7 +112,7 @@ function TapStudy() {
 function Hermes() {
   const [ref, play] = usePlay();
   return (
-    <article className="project project--rise" ref={ref} data-play={play}>
+    <article className="project project--rise project--hermes" ref={ref} data-play={play}>
       <div className="project__media">
         <img src="/images/hermes.webp" width="1190" height="581" loading="lazy" alt="The Hermes chat, asking how it can help" />
       </div>

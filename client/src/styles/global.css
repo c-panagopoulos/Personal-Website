@@ -16,7 +16,7 @@
   --title: "Space Grotesk", sans-serif;
   --body: "Mukta", sans-serif;
 
-  --bar: 64px;
+  --bar: 4rem;
 }
 
 *,
@@ -41,7 +41,7 @@ html.is-locked {
 body {
   margin: 0;
   color: var(--text);
-  font: 400 18px/1.6 var(--body);
+  font: 400 1.125rem/1.6 var(--body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -70,17 +70,17 @@ h4 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(46px, 14.4vw, 56px);
+  font-size: clamp(2.875rem, 14.4vw, 3.5rem);
   line-height: 1.03;
   letter-spacing: -0.04em;
 }
 h2 {
-  font-size: clamp(31px, 9.2vw, 36px);
+  font-size: clamp(1.9375rem, 9.2vw, 2.25rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
 h3 {
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -88,7 +88,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 0.625rem;
 }
 a {
   color: inherit;
@@ -117,7 +117,7 @@ main:focus {
   color: var(--quiet);
 }
 .eyebrow {
-  font: 600 17px/1.5 var(--body);
+  font: 600 1.0625rem/1.5 var(--body);
   letter-spacing: 0;
   color: var(--accent);
 }
@@ -134,14 +134,14 @@ main:focus {
 }
 .skip-link {
   position: fixed;
-  top: 8px;
-  left: 8px;
+  top: 0.5rem;
+  left: 0.5rem;
   z-index: 30;
-  padding: 10px 20px;
-  border-radius: 999px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 62.4375rem;
   background: var(--text);
   color: var(--bg);
-  transform: translateY(-80px);
+  transform: translateY(-5rem);
 }
 .skip-link:focus {
   transform: none;
@@ -165,12 +165,12 @@ main:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 52px;
-  padding: 0 22px;
+  gap: 0.625rem;
+  height: 3.25rem;
+  padding: 0 1.375rem;
   border: 0;
-  border-radius: 999px;
-  font-size: 18px;
+  border-radius: 62.4375rem;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -224,10 +224,10 @@ main:focus {
 }
 
 .text-link {
-  padding: 10px 0;
+  padding: 0.625rem 0;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
+  text-underline-offset: 0.375rem;
   white-space: nowrap;
 }
 .text-link:hover {
@@ -237,8 +237,8 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 24px;
-  margin-top: 22px;
+  gap: 4px 1.5rem;
+  margin-top: 1.375rem;
 }
 
 /* --- Phone navigation --- */
@@ -251,7 +251,7 @@ main:focus {
   inset: 0 0 auto;
   z-index: 20;
   height: var(--bar);
-  padding: 0 max(24px, calc((100% - 560px) / 2));
+  padding: 0 max(1.5rem, calc((100% - 35rem) / 2));
   background: var(--bg);
 }
 .topbar__button {
@@ -259,7 +259,7 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  height: 48px;
+  height: 3rem;
   padding: 0;
   border: 0;
   background: none;
@@ -295,7 +295,7 @@ main:focus {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 20px max(24px, calc((100% - 560px) / 2)) 28px;
+  padding: 1.25rem max(1.5rem, calc((100% - 35rem) / 2)) 1.75rem;
   overflow-y: auto;
   background: var(--bg);
   clip-path: inset(0);
@@ -310,31 +310,31 @@ main:focus {
 }
 .topbar__list a {
   padding: 4px 0;
-  font: 500 clamp(30px, 6.4svh, 40px) / 1.35 var(--title);
+  font: 500 clamp(1.875rem, 6.4svh, 2.5rem) / 1.35 var(--title);
   letter-spacing: -0.04em;
   text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s;
 }
 .topbar__list[data-open="false"] a {
   opacity: 0;
-  transform: translateY(-16px);
+  transform: translateY(-1rem);
 }
 .topbar__list a[aria-current] {
   color: var(--accent);
 }
 .topbar__list .topbar__email {
   margin-top: auto;
-  padding-top: 16px;
-  font: 600 18px/1.5 var(--body);
+  padding-top: 1rem;
+  font: 600 1.125rem/1.5 var(--body);
   letter-spacing: 0;
   text-decoration: underline;
-  text-underline-offset: 6px;
+  text-underline-offset: 0.375rem;
 }
 
 /* --- Page --- */
 
 main {
-  max-width: 608px;
+  max-width: 38rem;
   margin: 0 auto;
   padding-top: var(--bar);
 }
@@ -342,22 +342,22 @@ section {
   scroll-margin-top: var(--bar);
 }
 .block {
-  padding: 44px 24px;
+  padding: 2.75rem 1.5rem;
 }
 
 /* --- Story --- */
 
 .scene {
-  padding: 44px 24px 36px;
+  padding: 2.75rem 1.5rem 2.25rem;
 }
 .hero__name {
-  font: 500 clamp(16px, 4.8vw, 18px) / 1.4 var(--title);
+  font: 500 clamp(1rem, 4.8vw, 1.125rem) / 1.4 var(--title);
   letter-spacing: -0.01em;
   color: var(--quiet);
 }
 .hero h1 {
-  margin: 14px 0 0 -0.045em; /* the H has space on its left that shows at this size */
-  font-size: clamp(84px, 28vw, 132px);
+  margin: 0.875rem 0 0 -0.045em; /* the H has space on its left that shows at this size */
+  font-size: clamp(5.25rem, 28vw, 8.25rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
 }
@@ -373,8 +373,8 @@ section {
   background: var(--accent);
 }
 .hero__who {
-  margin-top: 28px;
-  font: 500 clamp(18px, 5.4vw, 24px) / 1.28 var(--title);
+  margin-top: 1.75rem;
+  font: 500 clamp(1.125rem, 5.4vw, 1.5rem) / 1.28 var(--title);
   letter-spacing: -0.025em;
   text-wrap: pretty;
 }
@@ -382,8 +382,8 @@ section {
   color: var(--accent);
 }
 .hero__actions {
-  margin-top: 26px;
-  font: 500 clamp(18px, 5.4vw, 24px) / 1 var(--title);
+  margin-top: 1.625rem;
+  font: 500 clamp(1.125rem, 5.4vw, 1.5rem) / 1 var(--title);
   letter-spacing: -0.025em;
   color: var(--quiet);
 }
@@ -401,59 +401,59 @@ section {
   border-color: var(--text);
 }
 .one__text p {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   color: var(--quiet);
 }
 .one__box {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 180px;
-  margin-top: 48px;
-  padding: 20px;
-  border-radius: 14px;
+  height: 11.25rem;
+  margin-top: 3rem;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
   background: var(--accent);
   color: var(--on-accent);
   line-height: 1.35;
 }
 .one__box strong {
-  font: 500 28px/1.2 var(--title);
+  font: 500 1.75rem/1.2 var(--title);
 }
 .story__title {
-  font-size: clamp(32px, 9.7vw, 38px);
+  font-size: clamp(2rem, 9.7vw, 2.375rem);
 }
 .three {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 24px;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
 }
 .three .box {
   height: auto;
   aspect-ratio: 1;
-  padding: 10px;
-  border-radius: 10px;
-  font-size: clamp(14px, 4.3vw, 17px);
+  padding: 0.625rem;
+  border-radius: 0.625rem;
+  font-size: clamp(0.875rem, 4.3vw, 1.0625rem);
 }
 .three p {
   grid-column: 1 / -1;
-  margin-top: 10px;
+  margin-top: 0.625rem;
   color: var(--quiet);
 }
 .boxes {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 24px;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
 }
 .box {
   display: flex;
   align-items: flex-end;
-  height: 52px;
-  padding: 7px;
-  border-radius: 8px;
+  height: 3.25rem;
+  padding: 0.4375rem;
+  border-radius: 0.5rem;
   background: var(--empty);
-  font: 500 clamp(13px, 3.85vw, 15px) / 1.1 var(--title);
+  font: 500 clamp(0.8125rem, 3.85vw, 0.9375rem) / 1.1 var(--title);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -508,7 +508,7 @@ body {
   color: inherit;
 }
 .stage .one .story__title {
-  font-size: clamp(46px, 14vw, 60px);
+  font-size: clamp(2.875rem, 14vw, 3.75rem);
 }
 .stage .scene {
   position: absolute;
@@ -516,7 +516,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding-top: calc(var(--bar) + 32px);
+  padding-top: calc(var(--bar) + 2rem);
 }
 .stage .one__box {
   display: none;
@@ -577,15 +577,15 @@ body {
 
 .projects {
   display: grid;
-  gap: 12px;
-  padding: 12px 12px 28px;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 1.75rem;
 }
 .project {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px 16px 22px;
-  border-radius: 18px;
+  padding: 1rem 1rem 1.375rem;
+  border-radius: 1.125rem;
   background: var(--surface);
 }
 .project--glint {
@@ -594,41 +594,41 @@ body {
 }
 .project__actions {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 0.625rem;
+  margin-top: 1rem;
 }
 .pill--demo {
   flex: 1;
-  padding: 0 12px;
+  padding: 0 0.75rem;
 }
 @media (max-width: 350px) {
   .project__actions .pill {
-    padding: 0 14px;
-    font-size: 16px;
+    padding: 0 0.875rem;
+    font-size: 1rem;
   }
 }
 .project__text {
-  margin-top: 22px;
+  margin-top: 1.375rem;
 }
 .project__name {
-  font: 700 22px/1.4 var(--title);
+  font: 700 1.375rem/1.4 var(--title);
   color: var(--accent);
 }
 .project h3 {
   margin-top: 4px;
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
 .project__body {
-  margin-top: 8px;
+  margin-top: 0.5rem;
   text-wrap: pretty;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--quiet);
 }
 .project__stack {
-  margin-top: 14px;
-  font-size: 16px;
+  margin-top: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--accent);
@@ -640,18 +640,18 @@ body {
 /* --- Hackathon --- */
 
 .hackathon h2 {
-  margin-top: 6px;
-  font-size: clamp(30px, 8.7vw, 34px);
+  margin-top: 0.375rem;
+  font-size: clamp(1.875rem, 8.7vw, 2.125rem);
 }
 .stats {
-  margin: 26px 0 20px;
+  margin: 1.625rem 0 1.25rem;
   color: var(--quiet);
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 .stats strong {
   display: block;
-  margin-bottom: 8px;
-  font: 500 62px/1 var(--title);
+  margin-bottom: 0.5rem;
+  font: 500 3.875rem/1 var(--title);
   letter-spacing: -0.04em;
   color: var(--text);
 }
@@ -662,30 +662,30 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 28px;
-  padding-top: 18px;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.125rem;
   border-top: 1px solid var(--line);
 }
 .ghost p {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 /* --- Assistant --- */
 
 .assistant .split p {
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 .assistant h2 {
-  font-size: clamp(32px, 9.7vw, 38px);
+  font-size: clamp(2rem, 9.7vw, 2.375rem);
 }
 .tabs {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin: 22px 0 14px;
+  margin: 1.375rem 0 0.875rem;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: var(--surface);
 }
 /* The blue behind the chosen tab slides from one to the other. */
@@ -694,7 +694,7 @@ body {
   position: absolute;
   inset: 4px auto 4px 4px;
   width: calc(50% - 4px);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: var(--accent);
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -703,9 +703,9 @@ body {
 }
 .tabs button {
   position: relative;
-  height: 46px;
+  height: 2.875rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: none;
   font-weight: 600;
   transition: color 0.2s;
@@ -728,11 +728,11 @@ body {
 @media (max-width: 899.98px) and (prefers-reduced-motion: no-preference) {
   .assistant__chat,
   .assistant__sources {
-    --from: -20px;
+    --from: -1.25rem;
     animation: panel 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .assistant__sources {
-    --from: 20px;
+    --from: 1.25rem;
   }
 }
 @keyframes panel {
@@ -742,15 +742,15 @@ body {
   }
 }
 .assistant__panels {
-  min-height: 350px;
+  min-height: 21.875rem;
 }
 .chat {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  height: 400px;
-  padding: 20px;
-  border-radius: 18px;
+  gap: 1.25rem;
+  height: 25rem;
+  padding: 1.25rem;
+  border-radius: 1.125rem;
   background: var(--surface);
 }
 .chat__thread {
@@ -761,20 +761,20 @@ body {
   scrollbar-color: var(--line) transparent;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 .chat__question {
   align-self: flex-end;
   max-width: 88%;
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
   background: var(--text);
   color: var(--bg);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
 .chat__answer {
-  max-width: 500px;
+  max-width: 31.25rem;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -783,15 +783,15 @@ body {
 }
 .chat__form {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .chat__form input {
   flex: 1;
   min-width: 0;
-  height: 52px;
-  padding: 0 20px;
+  height: 3.25rem;
+  padding: 0 1.25rem;
   border: 1px solid var(--quiet);
-  border-radius: 999px;
+  border-radius: 62.4375rem;
   background: none;
 }
 .chat__form input::placeholder {
@@ -801,17 +801,17 @@ body {
 .notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 16px 0 20px;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
 }
 .note {
   display: flex;
   align-items: center;
-  min-height: 52px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
   background: var(--surface);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.2;
   transition: background-color 0.3s, color 0.3s;
 }
@@ -821,9 +821,9 @@ body {
   font-weight: 600;
 }
 .chunk {
-  padding: 14px 0;
+  padding: 0.875rem 0;
   border-top: 1px solid var(--line);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.5;
 }
 .chunk p {
@@ -834,126 +834,142 @@ body {
 .chunk__head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 16px;
+  gap: 0.75rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--accent);
 }
 .chunk button {
-  padding: 8px 0;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--quiet);
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 0.3125rem;
+}
+
+/* On a phone the list would push the rest of the page away, so it starts short. */
+@media (max-width: 899.98px) {
+  .chunks[data-short="true"] .chunk:nth-child(n + 4) {
+    display: none;
+  }
+}
+.chunks__all {
+  width: 100%;
+  height: 3rem;
+  margin-top: 0.5rem;
+  border: 1px solid var(--quiet);
+  border-radius: 999px;
+  background: none;
+  font-weight: 600;
 }
 
 /* --- Homelab --- */
 
 .server {
-  margin: 24px -12px 0;
-  padding: 10px;
+  margin: 1.5rem -0.75rem 0;
+  padding: 0.625rem;
   border: 2px solid var(--line);
-  border-radius: 22px;
+  border-radius: 1.375rem;
 }
 .server__rooms {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .room {
   display: flex;
   flex-direction: column;
-  padding: 14px 16px;
-  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
   background: var(--surface);
 }
 .room h3 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 .room__via {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--accent);
 }
 .room__boxes {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.375rem;
   order: 1;
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 .room__boxes span {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.375rem;
   background: var(--line);
 }
 .room__boxes .room__app {
   display: flex;
   align-items: center;
-  width: 88px;
-  height: 36px;
-  padding: 0 10px;
+  width: 5.5rem;
+  height: 2.25rem;
+  padding: 0 0.625rem;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 .server__foot {
-  padding: 12px 6px 6px;
-  font-size: 17px;
+  padding: 0.75rem 0.375rem 0.375rem;
+  font-size: 1.0625rem;
   line-height: 1.45;
 }
 .check-short {
-  margin-top: 22px;
+  margin-top: 1.375rem;
 }
 
 /* --- Stack --- */
 
 .stack {
-  padding-block: 72px;
+  padding-block: 4.5rem;
 }
 .stack h2 {
-  font: 600 18px/1.45 var(--body);
+  font: 600 1.125rem/1.45 var(--body);
   letter-spacing: 0;
   color: var(--accent);
 }
 .stack__short ul {
-  margin: 14px 0 20px;
-  font: 500 clamp(38px, 11.8vw, 46px) / 1.13 var(--title);
+  margin: 0.875rem 0 1.25rem;
+  font: 500 clamp(2.375rem, 11.8vw, 2.875rem) / 1.13 var(--title);
   letter-spacing: -0.045em;
 }
 
 /* --- About --- */
 
 .about__text p {
-  margin-top: 14px;
+  margin-top: 0.875rem;
 }
 .lessons {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 .lessons strong {
-  font: 500 23px/1.45 var(--title);
+  font: 500 1.4375rem/1.45 var(--title);
   letter-spacing: -0.02em;
 }
 
 /* --- Contact --- */
 
 .contact {
-  padding: 12px 12px 28px;
+  padding: 0.75rem 0.75rem 1.75rem;
 }
 .contact__box {
-  padding: 32px 18px 22px;
-  border-radius: 18px;
+  padding: 2rem 1.125rem 1.375rem;
+  border-radius: 1.125rem;
   background: var(--accent);
   color: var(--on-accent);
 }
 .contact h2 {
-  font-size: clamp(36px, 10.7vw, 42px);
+  font-size: clamp(2.25rem, 10.7vw, 2.625rem);
 }
 .contact__box > p {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   text-wrap: pretty;
 }
 .contact__box b {
@@ -963,8 +979,8 @@ body {
 .contact__links {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 0.625rem;
+  margin-top: 1.375rem;
 }
 .contact__links .pill:first-child {
   grid-column: 1 / -1;
@@ -1017,7 +1033,7 @@ li.word {
 @keyframes full-stop {
   0% {
     opacity: 0;
-    transform: translateY(-150px);
+    transform: translateY(-9.375rem);
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
   20% {
@@ -1028,7 +1044,7 @@ li.word {
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
   70% {
-    transform: translateY(-20px);
+    transform: translateY(-1.25rem);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
   }
   86% {
@@ -1050,7 +1066,7 @@ li.word {
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(36px);
+    transform: translateY(2.25rem);
   }
 }
 
@@ -1067,7 +1083,7 @@ li.word {
 @keyframes drop {
   0% {
     opacity: 0;
-    transform: translateY(var(--from, -44px)) rotate(var(--tilt));
+    transform: translateY(var(--from, -2.75rem)) rotate(var(--tilt));
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
   15% {
@@ -1078,7 +1094,7 @@ li.word {
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
   }
   68% {
-    transform: translateY(-12px) rotate(calc(var(--tilt) / -5));
+    transform: translateY(-0.75rem) rotate(calc(var(--tilt) / -5));
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
   }
   84% {
@@ -1100,40 +1116,41 @@ li.word {
 @media (min-width: 900px) {
   :root {
     --bar: 0px;
-    --gutter: clamp(56px, 7.5vw, 96px); /* text */
-    --edge: clamp(32px, 3.2vw, 40px); /* cards */
+    --page: 1280px;
+    --gutter: clamp(3.5rem, 7.5vw, 6rem); /* text */
+    --edge: clamp(2rem, 3.2vw, 2.5rem); /* cards */
   }
 
   h1 {
-    font-size: clamp(60px, 6.9vw, 88px);
+    font-size: clamp(3.75rem, 6.9vw, 5.5rem);
     line-height: 0.98;
     letter-spacing: -0.045em;
   }
   h2 {
-    font-size: clamp(44px, 4.7vw, 60px);
+    font-size: clamp(2.75rem, 4.7vw, 3.75rem);
     line-height: 1.03;
   }
   h3 {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .eyebrow {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   main {
-    max-width: 1280px;
+    max-width: var(--page);
     padding-top: 0;
   }
   .block {
-    padding: 88px var(--gutter);
+    padding: 5.5rem var(--gutter);
   }
   .actions {
-    gap: 12px 28px;
-    margin-top: 32px;
+    gap: 0.75rem 1.75rem;
+    margin-top: 2rem;
   }
   .split {
     display: grid;
     grid-template-columns: 1.3fr 1fr;
-    gap: 72px;
+    gap: 4.5rem;
   }
   .split--end {
     align-items: end;
@@ -1218,16 +1235,16 @@ li.word {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: max(620px, min(100svh, 860px));
-    padding: 64px var(--gutter);
+    min-height: max(38.75rem, min(100svh, 53.75rem));
+    padding: 4rem var(--gutter);
   }
   .hero__name {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   /* As wide as the page. On a low window the height decides. */
   .hero h1 {
-    margin-top: 22px;
-    font-size: min(16.9vw, 215px, 30svh);
+    margin-top: 1.375rem;
+    font-size: min(16.9vw, calc(var(--page) * 0.168), 30svh);
     line-height: 0.92;
     white-space: nowrap;
   }
@@ -1235,22 +1252,22 @@ li.word {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 64px;
+    gap: 4rem;
   }
   .one__text {
     flex: 1;
     min-width: 0;
   }
   .one__text p {
-    max-width: 520px;
-    margin-top: 24px;
-    font-size: 21px;
+    max-width: 32.5rem;
+    margin-top: 1.5rem;
+    font-size: 1.3125rem;
     line-height: 1.55;
     text-wrap: balance;
   }
   .hero__who {
-    margin-top: clamp(28px, 5svh, 48px);
-    font-size: clamp(30px, 3.2vw, 41px);
+    margin-top: clamp(1.75rem, 5svh, 3rem);
+    font-size: clamp(1.875rem, 3.2vw, 2.5625rem);
     line-height: 1.2;
     letter-spacing: -0.035em;
     text-wrap: balance;
@@ -1259,8 +1276,8 @@ li.word {
     display: block;
   }
   .hero__actions {
-    margin-top: clamp(26px, 5svh, 46px);
-    font-size: clamp(28px, 2.9vw, 37px);
+    margin-top: clamp(1.625rem, 5svh, 2.875rem);
+    font-size: clamp(1.75rem, 2.9vw, 2.3125rem);
     letter-spacing: -0.035em;
   }
   .hero__actions .pill {
@@ -1273,70 +1290,70 @@ li.word {
   }
   .one__box {
     flex: none;
-    width: clamp(280px, 28.2vw, 360px);
+    width: clamp(17.5rem, 28.2vw, 22.5rem);
     height: auto;
     aspect-ratio: 1;
     margin: 0;
-    padding: 26px;
-    border-radius: 16px;
-    font-size: 22px;
+    padding: 1.625rem;
+    border-radius: 1rem;
+    font-size: 1.375rem;
   }
   .one__box strong {
-    font-size: 36px;
+    font-size: 2.25rem;
   }
   .story--moving {
     height: 530svh;
   }
   .stage .scene {
-    padding-top: 64px;
+    padding-top: 4rem;
   }
   .stage .one .story__title {
-    font-size: clamp(80px, 9.4vw, 128px);
+    font-size: clamp(5rem, 9.4vw, 8rem);
     line-height: 0.96;
     letter-spacing: -0.05em;
   }
   .stage .one__text p {
-    max-width: 620px;
-    font-size: 24px;
+    max-width: 38.75rem;
+    font-size: 1.5rem;
   }
   .stage .three {
     align-items: start;
   }
   .story__title {
-    font-size: clamp(54px, 5.7vw, 72px);
+    font-size: clamp(3.375rem, 5.7vw, 4.5rem);
     line-height: 1.02;
   }
   .three {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 216px)) minmax(240px, 330px);
-    gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 13.5rem)) minmax(15rem, 20.625rem);
+    gap: 1.5rem;
     align-items: end;
-    margin-top: 48px;
+    margin-top: 3rem;
   }
   .three .box {
     height: auto;
     aspect-ratio: 1;
-    padding: clamp(16px, 2vw, 26px);
-    border-radius: 14px;
-    font-size: clamp(20px, 2vw, 26px);
+    padding: clamp(1rem, 2vw, 1.625rem);
+    border-radius: 0.875rem;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
     letter-spacing: 0;
   }
   .three p {
     grid-column: auto;
-    margin: 0 0 0 40px;
-    font-size: 21px;
+    margin: 0 0 0 2.5rem;
+    font-size: 1.3125rem;
     line-height: 1.55;
     color: var(--quiet);
   }
   .boxes {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 40px;
+    gap: 1rem;
+    margin-top: 2.5rem;
   }
   .boxes .box {
-    height: 84px;
-    padding: 12px;
-    font-size: clamp(16px, 1.5vw, 19px);
+    height: 5.25rem;
+    padding: 0.75rem;
+    font-size: clamp(1rem, 1.5vw, 1.1875rem);
     letter-spacing: 0;
   }
 
@@ -1344,105 +1361,105 @@ li.word {
 
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    padding: 40px var(--edge) 0;
+    gap: 1.5rem;
+    padding: 2.5rem var(--edge) 0;
   }
   .project {
-    padding: 40px;
-    border-radius: 20px;
+    padding: 2.5rem;
+    border-radius: 1.25rem;
   }
   .project__actions {
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
   }
   .project__actions .pill {
     flex: none;
-    height: 54px;
-    padding: 0 28px;
-    font-size: 19px;
+    height: 3.375rem;
+    padding: 0 1.75rem;
+    font-size: 1.1875rem;
   }
   .project__text {
-    margin-top: 32px;
+    margin-top: 2rem;
   }
   .project h3 {
-    margin-top: 8px;
-    font-size: clamp(30px, 3vw, 38px);
+    margin-top: 0.5rem;
+    font-size: clamp(1.875rem, 3vw, 2.375rem);
   }
   .project__body {
-    margin-top: 14px;
-    font-size: 19px;
+    margin-top: 0.875rem;
+    font-size: 1.1875rem;
   }
   .points {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 28px;
-    margin: 36px 0;
+    gap: 1.75rem;
+    margin: 2.25rem 0;
   }
   .points h4 {
-    font-size: 23px;
+    font-size: 1.4375rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
   .points p {
-    margin-top: 6px;
-    font-size: 17px;
+    margin-top: 0.375rem;
+    font-size: 1.0625rem;
     color: var(--quiet);
   }
   .parts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 0.625rem;
     margin-top: auto;
   }
   .parts > div {
-    padding: 14px 16px;
-    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    border-radius: 0.625rem;
     background: var(--line);
     color: var(--text);
   }
   .parts dt {
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.3;
   }
   .parts dd {
     margin-top: 4px;
-    font: 500 19px/1.25 var(--title);
+    font: 500 1.1875rem/1.25 var(--title);
   }
 
   /* TapStudy and Hermes stand side by side, so they stay short: the stack is one line and not four boxes. */
   .project--rise {
-    padding: 32px;
+    padding: 2rem;
   }
   .project--rise .project__text {
-    margin-top: 24px;
+    margin-top: 1.5rem;
   }
   .project--rise h3 {
     margin-top: 4px;
-    font-size: clamp(26px, 2.3vw, 30px);
+    font-size: clamp(1.625rem, 2.3vw, 1.875rem);
   }
   .project--rise .project__body {
-    margin-top: 10px;
-    font-size: 18px;
+    margin-top: 0.625rem;
+    font-size: 1.125rem;
   }
   /* What it is, then one line for each thing worth knowing. The names stand in a column of their own. */
   .project--rise .points {
     grid-auto-flow: row;
     gap: 0;
-    margin: 28px 0 0;
+    margin: 1.75rem 0 0;
   }
   .project--rise .points > div {
     display: grid;
-    grid-template-columns: 136px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1rem;
     align-items: baseline;
-    padding: 13px 0;
+    padding: 0.8125rem 0;
     border-top: 1px solid var(--line);
   }
   .project--rise .points h4 {
-    font-size: 18px;
+    font-size: 1.125rem;
     letter-spacing: -0.01em;
   }
   .project--rise .points p {
@@ -1452,18 +1469,18 @@ li.word {
   }
   .project--rise .project__actions {
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 1.25rem;
   }
 
   .project--glint {
     grid-column: 1 / -1;
-    padding: 56px;
+    padding: 3.5rem;
   }
   /* Every row of Glint has the same two columns. The buttons stand at the bottom of the image, below the text. */
   .glint__row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 48px;
+    gap: 3rem;
   }
   .glint__row .project__media {
     order: 1;
@@ -1474,33 +1491,33 @@ li.word {
     justify-content: space-between;
   }
   .glint__intro .project__text {
-    margin: -6px 0 0;
+    margin: -0.375rem 0 0;
   }
   .project--glint h3 {
-    margin-top: 12px;
-    font-size: clamp(36px, 3.5vw, 48px);
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
   }
   .project--glint .project__body {
-    margin-top: 18px;
-    font-size: 20px;
+    margin-top: 1.125rem;
+    font-size: 1.25rem;
   }
   .glint__row + .glint__row {
     align-items: center;
-    margin: 56px 0 48px;
+    margin: 3.5rem 0 3rem;
   }
   .project--glint .points {
     grid-auto-flow: row;
-    gap: 14px;
+    gap: 0.875rem;
     margin: 0;
   }
   .project--glint .points > div {
     display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 9.375rem minmax(0, 1fr);
+    gap: 1rem;
     align-items: baseline;
   }
   .project--glint .points h4 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .project--glint .points p {
     margin: 0;
@@ -1519,38 +1536,38 @@ li.word {
   /* --- Hackathon --- */
 
   .hackathon {
-    padding-top: 120px;
+    padding-top: 7.5rem;
   }
   .hackathon h2 {
-    margin-top: 8px;
-    font-size: clamp(42px, 4.4vw, 56px);
+    margin-top: 0.5rem;
+    font-size: clamp(2.625rem, 4.4vw, 3.5rem);
   }
   .hackathon__text p {
-    margin-top: 32px;
-    font-size: 19px;
+    margin-top: 2rem;
+    font-size: 1.1875rem;
   }
   .hackathon__text p + p {
-    margin-top: 16px;
-    font-size: 18px;
+    margin-top: 1rem;
+    font-size: 1.125rem;
   }
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 48px;
-    margin: 56px 0;
+    gap: 3rem;
+    margin: 3.5rem 0;
   }
   .stats strong {
-    margin-bottom: 10px;
-    font-size: 56px;
+    margin-bottom: 0.625rem;
+    font-size: 3.5rem;
   }
   .roles {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px;
+    gap: 3rem;
   }
   .roles li {
     position: relative;
-    padding-top: 22px;
+    padding-top: 1.375rem;
   }
   .roles li::before {
     content: "";
@@ -1571,29 +1588,29 @@ li.word {
     transform: scaleX(0);
   }
   .roles p {
-    margin-top: 8px;
-    font-size: 18px;
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
     color: var(--quiet);
   }
   .ghost {
-    gap: 48px;
-    margin-top: 64px;
-    padding-top: 32px;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
   }
   .ghost p {
-    max-width: 800px;
-    margin-top: 6px;
-    font-size: 18px;
+    max-width: 50rem;
+    margin-top: 0.375rem;
+    font-size: 1.125rem;
   }
 
   /* --- Assistant --- */
 
   .assistant h2 {
-    font-size: clamp(44px, 4.7vw, 60px);
+    font-size: clamp(2.75rem, 4.7vw, 3.75rem);
   }
   .assistant .split p {
     margin: 0;
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .tabs {
     display: none;
@@ -1601,9 +1618,9 @@ li.word {
   .assistant__panels {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.73fr);
-    gap: 48px;
-    height: 560px;
-    margin-top: 44px;
+    gap: 3rem;
+    height: 35rem;
+    margin-top: 2.75rem;
   }
   .assistant__chat,
   .assistant__sources {
@@ -1615,30 +1632,30 @@ li.word {
     flex: 1;
     height: auto;
     min-height: 0;
-    padding: 32px;
-    border-radius: 20px;
+    padding: 2rem;
+    border-radius: 1.25rem;
   }
   .chat__question {
-    max-width: 420px;
+    max-width: 26.25rem;
   }
   .chat__answer {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
   .chat__form {
-    gap: 12px;
+    gap: 0.75rem;
   }
   .chat__suggestions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
   .chat__suggestions button {
-    padding: 9px 18px;
+    padding: 0.5625rem 1.125rem;
     border: 1px solid var(--quiet);
-    border-radius: 999px;
+    border-radius: 62.4375rem;
     background: none;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.4;
   }
   .chat__suggestions button:hover {
@@ -1646,28 +1663,54 @@ li.word {
     color: var(--accent);
   }
   .assistant__sources {
-    padding: 24px 0 0;
+    padding: 1.5rem 0 0;
   }
   .assistant__sources h3 {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .notes {
     flex: none;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    margin-top: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    margin-top: 1.125rem;
   }
   .note {
     align-items: flex-end;
-    height: 58px;
-    font-size: 16px;
+    height: 3.625rem;
+    font-size: 1rem;
+  }
+  .assistant__sources {
+    position: relative;
   }
   .chunks {
     min-height: 0;
-    padding-bottom: 40px;
+    padding-bottom: 2.5rem;
     overflow-y: auto;
     scrollbar-width: none;
-    /* The text fades out where there is more, in place of a scrollbar. */
-    mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
+  }
+  /* The text fades out where there is more, and a button says how much. */
+  .chunks[data-more="true"] {
+    mask-image: linear-gradient(#000 calc(100% - 7rem), transparent calc(100% - 1.5rem));
+  }
+  .chunks__more {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.625rem;
+    padding: 0 1.125rem;
+    border: 1px solid var(--quiet);
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+  .chunks__more:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
   .chunks::-webkit-scrollbar {
     display: none;
@@ -1676,66 +1719,66 @@ li.word {
   /* --- Homelab --- */
 
   .server {
-    margin: 48px 0 0;
-    padding: 24px;
-    border-radius: 24px;
+    margin: 3rem 0 0;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
   }
   .server__rooms {
     grid-template-columns: 1.25fr 1fr 1.25fr;
-    gap: 20px;
+    gap: 1.25rem;
   }
   .room {
-    padding: 24px;
-    border-radius: 14px;
+    padding: 1.5rem;
+    border-radius: 0.875rem;
   }
   .room__boxes {
-    --from: -150px;
+    --from: -9.375rem;
     order: 0;
     align-content: flex-start;
-    gap: 8px;
-    min-height: 96px;
-    margin: 0 0 20px;
+    gap: 0.5rem;
+    min-height: 6rem;
+    margin: 0 0 1.25rem;
   }
   .room__boxes .room__app {
-    width: 104px;
-    height: 44px;
+    width: 6.5rem;
+    height: 2.75rem;
   }
   .room h3 {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .room__via {
     margin-top: 4px;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   .room .quiet {
-    margin-top: 8px;
-    font-size: 17px;
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
   }
   .server__foot {
     display: flex;
     justify-content: space-between;
-    gap: 32px;
-    margin-top: 20px;
+    gap: 2rem;
+    margin-top: 1.25rem;
     padding: 0 4px;
   }
   .check {
-    margin-top: 64px;
+    margin-top: 4rem;
   }
   .check h3 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .check ol {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 24px;
-    font-size: 17px;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
     color: var(--quiet);
   }
   .check strong {
     display: block;
-    margin-bottom: 6px;
-    font: 500 22px/1.2 var(--title);
+    margin-bottom: 0.375rem;
+    font: 500 1.375rem/1.2 var(--title);
     letter-spacing: -0.02em;
     color: var(--text);
   }
@@ -1743,51 +1786,51 @@ li.word {
   /* --- Stack --- */
 
   .stack {
-    padding: 88px var(--edge);
+    padding: 5.5rem var(--edge);
   }
   .stack h2 {
     padding: 0 calc(var(--gutter) - var(--edge));
-    font: 500 clamp(44px, 4.7vw, 60px) / 1.03 var(--title);
+    font: 500 clamp(2.75rem, 4.7vw, 3.75rem) / 1.03 var(--title);
     letter-spacing: -0.04em;
     color: inherit;
   }
   .layers {
     display: grid;
-    gap: 6px;
-    margin-top: 44px;
+    gap: 0.375rem;
+    margin-top: 2.75rem;
   }
   .layer {
     display: grid;
-    grid-template-columns: 130px minmax(0, 1fr) minmax(0, 320px);
-    gap: 40px;
+    grid-template-columns: 8.125rem minmax(0, 1fr) minmax(0, 20rem);
+    gap: 2.5rem;
     align-items: center;
-    padding: 26px calc(var(--gutter) - var(--edge));
-    border-radius: 6px;
+    padding: 1.625rem calc(var(--gutter) - var(--edge));
+    border-radius: 0.375rem;
     background: var(--surface);
     line-height: 1.5;
   }
   .layer h3 {
-    font: 600 18px/1.4 var(--body);
+    font: 600 1.125rem/1.4 var(--body);
     letter-spacing: 0;
     color: var(--accent);
   }
   .layer ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 28px;
-    font: 500 34px/1.15 var(--title);
+    gap: 4px 1.75rem;
+    font: 500 2.125rem/1.15 var(--title);
     letter-spacing: -0.03em;
   }
   .layer__also {
-    margin-top: 6px;
+    margin-top: 0.375rem;
     color: var(--quiet);
   }
   .layer:first-child {
-    border-radius: 20px 20px 6px 6px;
+    border-radius: 1.25rem 1.25rem 0.375rem 0.375rem;
   }
   .layer:last-child {
-    padding-block: 36px;
-    border-radius: 6px 6px 20px 20px;
+    padding-block: 2.25rem;
+    border-radius: 0.375rem 0.375rem 1.25rem 1.25rem;
     background: var(--accent);
     color: var(--on-accent);
   }
@@ -1805,7 +1848,7 @@ li.word {
   @keyframes land {
     0% {
       opacity: 0;
-      transform: translateY(-90px);
+      transform: translateY(-5.625rem);
       animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
     }
     60% {
@@ -1814,7 +1857,7 @@ li.word {
       animation-timing-function: ease-out;
     }
     78% {
-      transform: translateY(-5px);
+      transform: translateY(-0.3125rem);
       animation-timing-function: ease-in;
     }
   }
@@ -1824,33 +1867,33 @@ li.word {
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
-    gap: 72px;
+    gap: 4.5rem;
   }
   .about h2 {
-    font-size: clamp(46px, 5vw, 64px);
+    font-size: clamp(2.875rem, 5vw, 4rem);
   }
   .about__text p {
-    margin-top: 20px;
-    font-size: 20px;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
   }
   .lessons {
     margin: 0;
   }
   .lessons ul {
     display: grid;
-    gap: 12px;
-    margin-top: 16px;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
   .lessons li {
-    padding: 26px 30px;
-    border-radius: 14px;
+    padding: 1.625rem 1.875rem;
+    border-radius: 0.875rem;
     background: var(--surface);
     color: var(--quiet);
   }
   .lessons strong {
     display: block;
     margin-bottom: 4px;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.2;
     color: var(--text);
   }
@@ -1858,37 +1901,37 @@ li.word {
   /* --- Contact --- */
 
   .contact {
-    padding: 40px var(--edge);
+    padding: 2.5rem var(--edge);
   }
   .contact__box {
-    padding: 64px 56px;
-    border-radius: 20px;
+    padding: 4rem 3.5rem;
+    border-radius: 1.25rem;
   }
   .contact h2 {
-    font-size: clamp(52px, 5.7vw, 72px);
+    font-size: clamp(3.25rem, 5.7vw, 4.5rem);
   }
   .contact__box > p {
-    max-width: 680px;
-    margin-top: 20px;
-    font-size: 20px;
+    max-width: 42.5rem;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
   }
   .contact__box > p + p {
     margin-top: 4px;
   }
   .contact__links {
     display: flex;
-    gap: 12px;
-    margin-top: 40px;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
   }
   .contact__links .pill {
-    height: 54px;
-    padding: 0 28px;
-    font-size: 19px;
+    height: 3.375rem;
+    padding: 0 1.75rem;
+    font-size: 1.1875rem;
   }
   .contact footer {
-    margin-top: 28px;
-    padding: 0 56px;
-    font-size: 16px;
+    margin-top: 1.75rem;
+    padding: 0 3.5rem;
+    font-size: 1rem;
     color: var(--quiet);
   }
 }
@@ -1900,15 +1943,15 @@ li.word {
   .slot {
     position: absolute;
     top: 50%;
-    right: 56px;
+    right: 3.5rem;
     display: grid;
-    grid-template-columns: repeat(3, 52px);
-    grid-auto-rows: 52px;
-    gap: 10px;
+    grid-template-columns: repeat(3, 3.25rem);
+    grid-auto-rows: 3.25rem;
+    gap: 0.625rem;
     transform: translateY(-50%);
   }
   .slot span {
-    border-radius: 10px;
+    border-radius: 0.625rem;
     background: var(--line);
   }
   .slot .slot__free {
@@ -1917,16 +1960,57 @@ li.word {
   }
   /* Half a box and half a gap: the two boxes of the last column touch before they part. */
   .slot[data-play="wait"] :nth-child(3) {
-    transform: translateY(31px);
+    transform: translateY(1.9375rem);
   }
   .slot[data-play="wait"] :nth-child(9) {
-    transform: translateY(-31px);
+    transform: translateY(-1.9375rem);
   }
   .slot[data-play="wait"] .slot__free {
     opacity: 0;
   }
   .slot[data-play="go"] span {
     transition: transform 0.8s 0.7s cubic-bezier(0.3, 1.3, 0.5, 1), opacity 0.4s 1.2s;
+  }
+}
+
+/* A large screen gets a wider page, and everything on it grows too, but less than the page. So the sides
+   do not stay empty and the lines of text do not get too long. Sizes are in rem to follow the root size. */
+@media (min-width: 1440px) {
+  html {
+    font-size: min(100% + (100vw - 1440px) * 0.005, 150%);
+  }
+  :root {
+    --page: min(320px + 66.667vw, 2200px);
+  }
+}
+
+/* The wider cards would get taller than the window, so their images give way. */
+@media (min-width: 1600px) {
+  .glint__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The view of the glasses is text up to its edges, so it gets smaller and is never cut. */
+  .glint__row + .glint__row {
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 2.25rem 0;
+  }
+  .glint__row + .glint__row img {
+    width: auto;
+    height: 15rem;
+  }
+  .project--glint {
+    padding: 3rem;
+  }
+  .project--rise .project__media img {
+    aspect-ratio: 2.3;
+    object-fit: cover;
+    object-position: top;
+  }
+  .project--hermes .project__media img {
+    object-position: center;
+  }
+  .project--rise .points > div {
+    padding: 0.625rem 0;
   }
 }
 
@@ -1969,14 +2053,14 @@ li.word {
 /* Between a tablet and a laptop the two columns of Glint are equal, so both buttons fit on one line. */
 @media (min-width: 900px) and (max-width: 1159px) {
   .project--glint {
-    padding: 40px;
+    padding: 2.5rem;
   }
   .glint__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
+    gap: 2.5rem;
   }
   .project__actions .pill {
-    padding: 0 20px;
+    padding: 0 1.25rem;
   }
   .project .points > div {
     grid-template-columns: 1fr;

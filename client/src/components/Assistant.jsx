@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Title from "./Title.jsx";
 import { useChat } from "../hooks/useChat.js";
 import { fetchIndexInfo } from "../lib/api.js";
@@ -121,6 +122,72 @@ function Chunk({ chunk }) {
   );
 }
 
+const SHORT = 3; // passages on a phone before "Show all", the same as in global.css
+
+/** On a wide screen the list scrolls, and a button says how many are below. On a phone it opens with a button. */
+function Passages({ chunks }) {
+  const list = useRef(null);
+  const [below, setBelow] = useState(0);
+  const [all, setAll] = useState(false);
+
+  const count = useCallback(() => {
+    const end = list.current.getBoundingClientRect().bottom;
+    const hidden = [...list.current.children].filter((el) => el.getBoundingClientRect().bottom > end + 1);
+    setBelow(hidden.length);
+  }, []);
+
+  useEffect(() => {
+    count();
+    // "Read it all" makes a passage longer.
+    const observer = new ResizeObserver(count);
+    [list.current, ...list.current.children].forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [chunks, count]);
+
+  function scrollOn() {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.current.scrollBy({ top: list.current.clientHeight * 0.7, behavior: calm ? "auto" : "smooth" });
+  }
+
+  function toggle(event) {
+    const button = event.currentTarget;
+    flushSync(() => setAll(!all));
+    // The page gets shorter above the finger, so it follows the button.
+    if (all) button.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+
+  return (
+    <>
+      <ul
+        className="chunks"
+        ref={list}
+        tabIndex={0}
+        aria-label="Passages used in this answer"
+        data-more={below > 0}
+        data-short={!all}
+        onScroll={count}
+      >
+        {chunks.map((chunk, i) => (
+          <Chunk key={i} chunk={chunk} />
+        ))}
+      </ul>
+      {below > 0 && (
+        <button type="button" className="chunks__more wide" onClick={scrollOn}>
+          {below} more
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 2v10M3 8l4 4 4-4" />
+          </svg>
+        </button>
+      )}
+      {chunks.length > SHORT && (
+        <button type="button" className="chunks__all narrow" aria-expanded={all} onClick={toggle}>
+          {all ? "Show fewer" : `Show all ${chunks.length}`}
+        </button>
+      )}
+    </>
+  );
+}
+
 function Sources({ chat, notes }) {
   const used = new Set(chat.sources.map((chunk) => chunk.source));
   const all = [...new Set([...notes, ...used])].sort((a, b) => place(a) - place(b));
@@ -143,11 +210,7 @@ function Sources({ chat, notes }) {
         </ul>
       )}
       {used.size ? (
-        <ul className="chunks" tabIndex={0} aria-label="Passages used in this answer">
-          {chat.sources.map((chunk, i) => (
-            <Chunk key={`${chat.history.length}-${i}`} chunk={chunk} />
-          ))}
-        </ul>
+        <Passages key={chat.history.length} chunks={chat.sources} />
       ) : (
         <p className="quiet">
           {chat.done && !chat.error
