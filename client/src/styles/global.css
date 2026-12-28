@@ -192,28 +192,19 @@ main:focus {
 .pill--outline {
   border: 1.5px solid var(--quiet);
 }
+/* A button keeps its own color under the mouse, so it never looks like the one next to it. */
 @media (hover: hover) {
   .pill--light:hover {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  :is(.project--glint, .contact__box) .pill--light:hover {
-    background: var(--on-accent);
-    color: var(--text);
+    background: color-mix(in srgb, var(--text) 84%, var(--bg));
   }
   .pill--blue:hover {
-    background: var(--mid);
+    background: color-mix(in srgb, var(--accent) 84%, var(--bg));
   }
   .pill--dark:hover {
-    background: var(--line);
+    background: color-mix(in srgb, var(--on-accent) 84%, var(--text));
   }
   .pill--outline:hover {
-    border-color: var(--accent);
-  }
-  .hero__actions .pill:hover {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    background: color-mix(in srgb, var(--text) 12%, transparent);
   }
 }
 
