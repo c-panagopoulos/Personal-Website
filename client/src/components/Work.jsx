@@ -92,7 +92,7 @@ function TapStudy() {
         <h3>A study tracker you start by tapping your phone.</h3>
         <p className="project__body wide">One tap on the NFC tag on my desk starts a session, and the next tap ends it.</p>
         <p className="project__body narrow">
-          A local model explains my stats, and describes the chart for screen readers. Code does the maths.
+          A local model explains my stats, and describes the chart for screen readers.
         </p>
       </div>
       <div className="points wide">
@@ -133,7 +133,7 @@ function Hermes() {
         <Point title="Escalation">
           It flags a chat that needs a person, and can send the whole conversation to a webhook.
         </Point>
-        <Point title="Admin panel">Document uploads and chat statistics, behind a login, so not open in the demo.</Point>
+        <Point title="Admin panel">It tracks containment and handle time, like the call centres I worked in. Behind a login.</Point>
         <Point title="Stack">React, Express, pgvector, Groq</Point>
       </div>
       <p className="project__stack narrow">React, Express, pgvector, Groq</p>

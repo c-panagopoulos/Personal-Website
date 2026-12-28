@@ -200,7 +200,7 @@ main:focus {
     background: var(--accent);
     color: var(--on-accent);
   }
-  .project--glint .pill--light:hover {
+  :is(.project--glint, .contact__box) .pill--light:hover {
     background: var(--on-accent);
     color: var(--text);
   }
@@ -518,6 +518,10 @@ section {
 .stage :is(.hero__dot, .box) {
   visibility: hidden;
 }
+/* About the shape of a box in the grid, because the camera shows the same boxes from closer. */
+.stage .three .box {
+  aspect-ratio: 1.5;
+}
 .movers {
   pointer-events: none;
 }
@@ -590,6 +594,12 @@ section {
 .pill--demo {
   flex: 1;
   padding: 0 12px;
+}
+@media (max-width: 350px) {
+  .project__actions .pill {
+    padding: 0 14px;
+    font-size: 16px;
+  }
 }
 .project__text {
   margin-top: 22px;
@@ -933,16 +943,20 @@ section {
 }
 .contact__box > p {
   margin-top: 14px;
+  text-wrap: pretty;
 }
+.contact__box b {
+  font-weight: 600;
+}
+/* On a phone the email has a line of its own, and the two profiles share the next one. */
 .contact__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   margin-top: 22px;
 }
-.contact__links .pill {
-  width: 100%;
-  font-size: clamp(16px, 4.7vw, 18px);
+.contact__links .pill:first-child {
+  grid-column: 1 / -1;
 }
 
 /* --- Motion ---
@@ -1848,17 +1862,22 @@ li.word {
     font-size: clamp(52px, 5.7vw, 72px);
   }
   .contact__box > p {
-    max-width: 560px;
+    max-width: 680px;
     margin-top: 20px;
     font-size: 20px;
   }
+  .contact__box > p + p {
+    margin-top: 4px;
+  }
   .contact__links {
-    align-items: center;
+    display: flex;
+    gap: 12px;
     margin-top: 40px;
   }
   .contact__links .pill {
-    width: auto;
+    height: 54px;
     padding: 0 28px;
+    font-size: 19px;
   }
   .contact footer {
     margin-top: 28px;
