@@ -90,18 +90,20 @@ function TapStudy() {
       <div className="project__text">
         <p className="project__name">TapStudy</p>
         <h3>A study tracker you start by tapping your phone.</h3>
-        <p className="project__body wide">
-          An NFC tag on my desk starts and stops each session, and the dashboard shows how I’m doing.
+        <p className="project__body wide">One tap on the NFC tag on my desk starts a session, and the next tap ends it.</p>
+        <p className="project__body narrow">
+          A local model explains my stats, and describes the chart for screen readers. Code does the maths.
         </p>
-        <p className="project__body narrow">A local LLM turns my study stats into insights. Code does the maths.</p>
       </div>
       <div className="points wide">
-        <Point title="Local AI insights">
-          A local LLM writes them. Code does the maths, and drops answers that fail its checks.
+        <Point title="AI insights">Code calculates the numbers, and a local model only puts them into words.</Point>
+        <Point title="Chart in words">
+          The same model describes the chart for screen readers. If it fails, code does it.
         </Point>
-        <Point title="Readable by all">Screen readers get a written description of the chart.</Point>
+        <Point title="Live demo">A read-only copy with sample data. The real server stays private.</Point>
+        <Point title="Stack">React, Express, PostgreSQL, Ollama</Point>
       </div>
-      <p className="project__stack">React, Express, PostgreSQL, Ollama</p>
+      <p className="project__stack narrow">React, Express, PostgreSQL, Ollama</p>
       <ProjectActions name="TapStudy" links={LINKS.tapstudy} tone="blue" />
     </article>
   );
@@ -116,19 +118,25 @@ function Hermes() {
       </div>
       <div className="project__text">
         <p className="project__name">Hermes</p>
-        <h3>A support chatbot that only answers what it can cite.</h3>
+        <h3>A support chatbot that answers from a shop’s documents.</h3>
         <p className="project__body wide">
-          It uses RAG: it finds the right passages in a shop’s documents and answers from those.
+          It finds the passages that match a question and answers from them (RAG). The shop is fictional.
         </p>
-        <p className="project__body narrow">RAG over a shop’s documents, with an admin panel to upload them.</p>
+        <p className="project__body narrow">
+          It finds the passages that match a question and answers from them (RAG), in English and Greek.
+        </p>
       </div>
       <div className="points wide">
-        <Point title="Admin panel">
-          Upload a PDF or text file and the bot can answer from it.
+        <Point title="Two languages">
+          A question in Greek also finds a passage written in English, and the other way round.
         </Point>
-        <Point title="Knows its limits">Resists prompt injection, and hands complaints over to a human.</Point>
+        <Point title="Escalation">
+          It flags a chat that needs a person, and can send the whole conversation to a webhook.
+        </Point>
+        <Point title="Admin panel">Document uploads and chat statistics, behind a login, so not open in the demo.</Point>
+        <Point title="Stack">React, Express, pgvector, Groq</Point>
       </div>
-      <p className="project__stack">React, Express, pgvector, Groq</p>
+      <p className="project__stack narrow">React, Express, pgvector, Groq</p>
       <ProjectActions name="Hermes" links={LINKS.hermes} tone="blue" />
     </article>
   );

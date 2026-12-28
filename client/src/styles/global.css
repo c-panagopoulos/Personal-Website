@@ -606,6 +606,7 @@ section {
 }
 .project__body {
   margin-top: 8px;
+  text-wrap: pretty;
   font-size: 17px;
   color: var(--quiet);
 }
@@ -1411,18 +1412,32 @@ li.word {
     margin-top: 10px;
     font-size: 18px;
   }
+  /* What it is, then one line for each thing worth knowing. The names stand in a column of their own. */
   .project--rise .points {
-    gap: 24px;
-    margin: 22px 0;
+    grid-auto-flow: row;
+    gap: 0;
+    margin: 28px 0 0;
+  }
+  .project--rise .points > div {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
   }
   .project--rise .points h4 {
-    font-size: 20px;
+    font-size: 18px;
+    letter-spacing: -0.01em;
   }
-  .project--rise .project__stack {
-    margin-top: auto;
+  .project--rise .points p {
+    margin: 0;
+    line-height: 1.45;
+    text-wrap: pretty;
   }
   .project--rise .project__actions {
-    margin-top: 24px;
+    margin-top: auto;
+    padding-top: 20px;
   }
 
   .project--glint {
@@ -1938,7 +1953,7 @@ li.word {
   .project__actions .pill {
     padding: 0 20px;
   }
-  .project--glint .points > div {
+  .project .points > div {
     grid-template-columns: 1fr;
     gap: 2px;
   }
