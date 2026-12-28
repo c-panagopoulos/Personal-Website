@@ -488,6 +488,22 @@ section {
   height: 100svh;
   overflow: hidden;
 }
+/* Inside the first container the whole window is light blue, so the text is dark and large. */
+.stage .one {
+  z-index: 3;
+  justify-content: center;
+  color: var(--on-accent);
+}
+.stage .one__text {
+  flex: none;
+  width: 100%;
+}
+.stage .one__text p {
+  color: inherit;
+}
+.stage .one .story__title {
+  font-size: clamp(46px, 14vw, 60px);
+}
 .stage .scene {
   position: absolute;
   inset: 0;
@@ -497,13 +513,9 @@ section {
   padding-top: calc(var(--bar) + 32px);
 }
 .stage .one__box {
-  flex: 1;
-  height: auto;
-  min-height: 90px;
-  max-height: 260px;
-  margin-top: 32px;
+  display: none;
 }
-.stage :is(.hero__dot, .one__box, .box) {
+.stage :is(.hero__dot, .box) {
   visibility: hidden;
 }
 .movers {
@@ -515,16 +527,10 @@ section {
   left: 0;
   overflow: hidden;
   background: var(--empty);
-  box-shadow: 0 0 0 3px var(--bg); /* keeps the boxes apart while they split */
-  will-change: transform;
 }
-/* The first three stay above the boxes that come out of them, and the box that opens covers all. */
-.mover:nth-child(-n + 3) {
-  z-index: 1;
-}
-.mover:first-child,
+/* The box that opens covers all others. */
 .mover[data-open] {
-  z-index: 2;
+  z-index: 1;
 }
 .mover__lit {
   position: absolute;
@@ -543,12 +549,6 @@ section {
   font: 500 1em/1.15 var(--title);
   letter-spacing: -0.01em;
 }
-.mover__label span {
-  display: block;
-  font-size: 18px;
-  line-height: 1.35;
-}
-
 #work .project--glint > *,
 #work .project:not(.project--glint),
 #work .hackathon {
@@ -581,10 +581,6 @@ section {
 .project--glint {
   background: var(--accent);
   color: var(--on-accent);
-}
-.glint__top {
-  display: flex;
-  flex-direction: column-reverse;
 }
 .project__actions {
   display: flex;
@@ -1180,6 +1176,15 @@ li.word {
     text-decoration: underline;
     text-underline-offset: 5px;
   }
+  .is-inside .rail__fill {
+    stroke: var(--on-accent);
+  }
+  .is-inside .rail__track {
+    stroke: var(--mid);
+  }
+  .is-inside .rail__link {
+    color: var(--on-accent);
+  }
 
   /* --- Story --- */
 
@@ -1259,16 +1264,27 @@ li.word {
   .stage .scene {
     padding-top: 64px;
   }
-  .stage .one {
-    flex-direction: row;
+  /* The camera also fills the side of the window that belongs to the line of sections. */
+  .stage {
+    overflow: visible;
+    clip-path: inset(0 -50vw);
   }
-  .stage .one__box {
-    flex: none;
-    max-height: none;
-    margin: 0;
+  /* On both, because the browser takes a single one for the window, and that can still be scrolled. */
+  html,
+  body {
+    overflow-x: clip;
   }
-  .mover__label span {
-    font-size: 22px;
+  .stage .one .story__title {
+    font-size: clamp(80px, 9.4vw, 128px);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+  }
+  .stage .one__text p {
+    max-width: 620px;
+    font-size: 24px;
+  }
+  .stage .three {
+    align-items: start;
   }
   .story__title {
     font-size: clamp(54px, 5.7vw, 72px);
@@ -1330,12 +1346,6 @@ li.word {
     height: 54px;
     padding: 0 28px;
     font-size: 19px;
-  }
-  .project__actions .text-link {
-    margin-left: 12px;
-    font-size: 19px;
-    font-weight: 600;
-    text-decoration-thickness: 2px;
   }
   .project__text {
     margin-top: 32px;
@@ -1411,43 +1421,69 @@ li.word {
   .project--rise .project__stack {
     margin-top: auto;
   }
+  .project--rise .project__actions {
+    margin-top: 24px;
+  }
 
   .project--glint {
     grid-column: 1 / -1;
     padding: 56px;
   }
-  .glint__top {
+  /* Every row of Glint has the same two columns. The buttons stand at the bottom of the image, below the text. */
+  .glint__row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     gap: 48px;
-    align-items: center;
   }
-  .glint__top .project__text {
-    margin: 0;
+  .glint__row .project__media {
+    order: 1;
+  }
+  .glint__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .glint__intro .project__text {
+    margin: -6px 0 0;
   }
   .project--glint h3 {
     margin-top: 12px;
-    font-size: clamp(38px, 4.1vw, 52px);
+    font-size: clamp(36px, 3.5vw, 48px);
   }
   .project--glint .project__body {
-    margin-top: 20px;
+    margin-top: 18px;
     font-size: 20px;
   }
-  .project--glint .points {
-    gap: 40px;
+  .glint__row + .glint__row {
+    align-items: center;
     margin: 56px 0 48px;
   }
+  .project--glint .points {
+    grid-auto-flow: row;
+    gap: 14px;
+    margin: 0;
+  }
+  .project--glint .points > div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+  }
+  .project--glint .points h4 {
+    font-size: 21px;
+  }
   .project--glint .points p {
+    margin: 0;
+    text-wrap: balance;
     color: inherit;
   }
-  .glint__bottom {
-    display: grid;
-    grid-template-columns: 420fr 628fr;
-    gap: 40px;
-    align-items: center;
+  .project--glint .points .text-link {
+    padding: 0;
+    font-weight: 600;
+    text-underline-offset: 4px;
   }
-  .glint__bottom .parts {
-    margin: 0;
+  .project--glint .parts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   /* --- Hackathon --- */
@@ -1887,5 +1923,23 @@ li.word {
   *::before,
   *::after {
     transition: none !important;
+  }
+}
+
+/* Between a tablet and a laptop the two columns of Glint are equal, so both buttons fit on one line. */
+@media (min-width: 900px) and (max-width: 1159px) {
+  .project--glint {
+    padding: 40px;
+  }
+  .glint__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .project__actions .pill {
+    padding: 0 20px;
+  }
+  .project--glint .points > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }

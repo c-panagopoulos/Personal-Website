@@ -30,7 +30,6 @@ function Movers({ count, lit }) {
             <div className="mover__lit">
               <div className="mover__label">
                 <strong>{i === 0 ? "Nextcloud" : lit[i]}</strong>
-                {i === 0 && <span>The first container I hosted</span>}
               </div>
             </div>
           )}
