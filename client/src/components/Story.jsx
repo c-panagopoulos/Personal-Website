@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { PillLink } from "./Actions.jsx";
+import HeroGrid from "./HeroGrid.jsx";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
 import { useStorySwipe } from "../hooks/useStorySwipe.js";
@@ -119,13 +120,14 @@ function Many({ boxes }) {
  * The scenes lie on top of each other on a stage that stays still while the page scrolls.
  * Without room or with reduced motion, the same scenes stand one below the other.
  */
-function MovingStory({ boxes }) {
+function MovingStory({ boxes, wide }) {
   const story = useRef(null);
   useStoryMotion(story);
   useStorySwipe(story);
   return (
     <section id="start" className="story story--moving" ref={story}>
       <div className="stage">
+        {wide && <HeroGrid />}
         <Hero />
         <One />
         <Three />
@@ -140,7 +142,7 @@ export default function Story() {
   const { wide, canMove } = useWideEnough();
   const boxes = wide ? WIDE : NARROW;
   // The key builds the stage again when the number of boxes changes.
-  if (canMove) return <MovingStory key={boxes.count} boxes={boxes} />;
+  if (canMove) return <MovingStory key={boxes.count} boxes={boxes} wide={wide} />;
   return (
     <section id="start" className="story">
       <Hero />
