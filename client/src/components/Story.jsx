@@ -44,7 +44,9 @@ function Movers({ count, lit }) {
 function Hero() {
   return (
     <div className="scene hero">
-      <p className="hero__name">Charalampos (Haris) Panagopoulos</p>
+      <p className="hero__name">
+        Charalampos (Haris) <span>Panagopoulos</span>
+      </p>
       <Title as="h1" end={<span className="hero__dot" aria-hidden="true" />}>
         Hi, I’m Haris
       </Title>
@@ -52,11 +54,14 @@ function Hero() {
         <span>Junior full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
         looking for my first developer role.
       </p>
-      {/* The buttons go on with the sentence, in the same large type, and say what they do. */}
+      {/* On a wide screen the buttons go on with the sentence, in the same large type. On a phone they
+          stand side by side at the bottom, near the thumb. */}
       <p className="hero__actions">
-        <PillLink href="#work">See my projects</PillLink> or{" "}
+        <PillLink href="#work">See my projects</PillLink>
+        <span className="wide"> or </span>
         <PillLink href="#assistant" tone="outline">
-          ask my assistant
+          <span className="wide">ask my assistant</span>
+          <span className="narrow">Ask my assistant</span>
         </PillLink>
       </p>
     </div>

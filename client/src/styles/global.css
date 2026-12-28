@@ -351,18 +351,18 @@ section {
   padding: 2.75rem 1.5rem 2.25rem;
 }
 .hero__name {
-  font: 500 clamp(1rem, 4.8vw, 1.125rem) / 1.4 var(--title);
+  font: 500 clamp(1rem, 4.8vw, 1.125rem) / 1.3 var(--title);
   letter-spacing: -0.01em;
   color: var(--quiet);
 }
-.hero h1 {
-  margin: 0.875rem 0 0 -0.045em; /* the H has space on its left that shows at this size */
-  font-size: clamp(5.25rem, 28vw, 8.25rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+.hero__name span {
+  display: block;
 }
-.word-end {
-  white-space: nowrap;
+.hero h1 {
+  margin: 0.75rem 0 0 -0.045em; /* the H has space on its left that shows at this size */
+  font-size: clamp(4.5rem, 25vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
 }
 .hero__dot {
   display: inline-block;
@@ -382,15 +382,20 @@ section {
   color: var(--accent);
 }
 .hero__actions {
-  margin-top: 1.625rem;
-  font: 500 clamp(1.125rem, 5.4vw, 1.5rem) / 1 var(--title);
-  letter-spacing: -0.025em;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 2.25rem;
+  font: 500 clamp(0.9375rem, 4.3vw, 1.125rem) / 1 var(--title);
+  letter-spacing: -0.02em;
   color: var(--quiet);
 }
+.stage .hero__actions {
+  margin-top: auto;
+}
 .hero__actions .pill {
-  height: 2.4em;
-  margin: 0 0.15em 0.4em 0;
-  padding: 0 1em;
+  height: 3.25rem;
+  padding: 0;
   font: inherit;
   color: var(--text);
 }
@@ -1240,6 +1245,10 @@ li.word {
   }
   .hero__name {
     font-size: 1.375rem;
+    line-height: 1.4;
+  }
+  .hero__name span {
+    display: inline;
   }
   /* As wide as the page. On a low window the height decides. */
   .hero h1 {
@@ -1275,7 +1284,9 @@ li.word {
   .hero__who span {
     display: block;
   }
+  .stage .hero__actions,
   .hero__actions {
+    display: block;
     margin-top: clamp(1.625rem, 5svh, 2.875rem);
     font-size: clamp(1.75rem, 2.9vw, 2.3125rem);
     letter-spacing: -0.035em;
