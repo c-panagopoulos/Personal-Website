@@ -884,6 +884,13 @@ body {
   border: 2px solid var(--line);
   border-radius: 1.375rem;
 }
+/* The frame is the machine, and this is its name. Everything inside runs on it. */
+.server__head {
+  padding: 0.375rem 0.375rem 0.75rem;
+}
+.server__head h3 {
+  font-size: 1.5rem;
+}
 .server__rooms {
   display: grid;
   gap: 0.5rem;
@@ -895,13 +902,28 @@ body {
   border-radius: 0.75rem;
   background: var(--surface);
 }
-.room h3 {
+.room h4 {
+  letter-spacing: -0.02em;
   font-size: 1.25rem;
 }
-.room__via {
+.room__access {
+  margin-top: 0.25rem;
   font-size: 1rem;
-  line-height: 1.4;
+  line-height: 1.5;
+}
+.room__access > div {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+}
+.room__access dt {
+  color: var(--quiet);
+}
+.room__access dd {
+  margin: 0;
   color: var(--accent);
+}
+.room__access > :first-child dd {
+  font-weight: 600;
 }
 .room__boxes {
   position: relative; /* the physics engine measures from here */
@@ -1872,6 +1894,18 @@ body {
     padding: 1.5rem;
     border-radius: 1.5rem;
   }
+  .server__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2rem;
+    padding: 0 4px;
+    margin-bottom: 1.25rem;
+    font-size: 1.0625rem;
+  }
+  .server__head h3 {
+    font-size: 1.875rem;
+  }
   .server__rooms {
     grid-template-columns: 1.25fr 1fr 1.25fr;
     gap: 1.25rem;
@@ -1892,21 +1926,18 @@ body {
     width: 6.5rem;
     height: 2.75rem;
   }
-  .room h3 {
+  .room h4 {
     font-size: 1.5rem;
   }
-  .room__via {
-    margin-top: 4px;
-    font-size: 1.0625rem;
-  }
-  .room .quiet {
+  .room__access {
     margin-top: 0.5rem;
     font-size: 1.0625rem;
   }
+  .room .quiet {
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+  }
   .server__foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
     margin-top: 1.25rem;
     padding: 0 4px;
   }
@@ -2198,5 +2229,13 @@ body {
   .project .points > div {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+
+/* On a tablet the rooms are too narrow for two columns, so it reads as a sentence. */
+@media (min-width: 900px) and (max-width: 1159px) {
+  .room__access > div {
+    display: flex;
+    gap: 0.3em;
   }
 }

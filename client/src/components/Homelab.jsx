@@ -14,7 +14,7 @@ const CHECK = [
 /** Every box falls a little differently, but the same way on every visit. */
 const fall = (i) => ({ "--delay": `${((i * 37) % 60) / 100}s`, "--tilt": `${((i * 53) % 40) - 20}deg` });
 
-function Room({ name, via, children, boxes = 0, apps = [] }) {
+function Room({ name, who, via, children, boxes = 0, apps = [] }) {
   return (
     <div className="room">
       <div className={apps.length ? "room__boxes" : "room__boxes wide"} aria-hidden="true">
@@ -27,8 +27,17 @@ function Room({ name, via, children, boxes = 0, apps = [] }) {
           <span key={i} style={fall(i)} />
         ))}
       </div>
-      <h3>{name}</h3>
-      <p className="room__via">{via}</p>
+      <h4>{name}</h4>
+      <dl className="room__access">
+        <div>
+          <dt>Accessible to</dt>
+          <dd>{who}</dd>
+        </div>
+        <div>
+          <dt>Through</dt>
+          <dd>{via}</dd>
+        </div>
+      </dl>
       <p className="quiet wide">{children}</p>
     </div>
   );
@@ -48,14 +57,18 @@ export default function Homelab() {
       </div>
 
       <div className="server" ref={server} data-play={play} data-gravity={gravity}>
+        <div className="server__head">
+          <h3>My home server</h3>
+          <span className="quiet wide">Debian 13, Incus, Docker</span>
+        </div>
         <div className="server__rooms">
-          <Room name="Public projects" via="Visitors, through Cloudflare Tunnel" apps={["Glint", "Hermes", "TapStudy", "This site"]}>
+          <Room name="Public projects" who="Visitors" via="Cloudflare Tunnel" apps={["Glint", "Hermes", "TapStudy", "This site"]}>
             Their own container and network, with no port open on my router.
           </Room>
-          <Room name="Development" via="Me, through a VS Code tunnel" boxes={2}>
+          <Room name="Development" who="Only me" via="VS Code tunnel" boxes={2}>
             Kept apart, so a bad package cannot reach my files.
           </Room>
-          <Room name="Personal services" via="Me, through Tailscale" boxes={12}>
+          <Room name="Personal services" who="Only me" via="Tailscale" boxes={12}>
             Files, passwords, automations and the local model.
           </Room>
         </div>
@@ -64,7 +77,6 @@ export default function Homelab() {
             If a public project is hacked, the attacker reaches nothing else.
             {gravity === "on" && <span className="server__dare"> Try to throw a box out.</span>}
           </span>
-          <span className="wide">Debian 13, Incus, Docker</span>
         </div>
       </div>
 
