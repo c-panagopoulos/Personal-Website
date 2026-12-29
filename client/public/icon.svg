@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Nine containers. The ones that run spell an H, for Haris. Every edge is on a pixel at 16 and 32. -->
+  <rect width="32" height="32" rx="6" fill="#17191d"/>
+  <g fill="#9cd5ff">
+    <rect x="2" y="2" width="8" height="8" rx="1.6"/>
+    <rect x="22" y="2" width="8" height="8" rx="1.6"/>
+    <rect x="2" y="12" width="8" height="8" rx="1.6"/>
+    <rect x="12" y="12" width="8" height="8" rx="1.6"/>
+    <rect x="22" y="12" width="8" height="8" rx="1.6"/>
+    <rect x="2" y="22" width="8" height="8" rx="1.6"/>
+    <rect x="22" y="22" width="8" height="8" rx="1.6"/>
+  </g>
+  <g fill="#22303b">
+    <rect x="12" y="2" width="8" height="8" rx="1.6"/>
+    <rect x="12" y="22" width="8" height="8" rx="1.6"/>
+  </g>
+</svg>
