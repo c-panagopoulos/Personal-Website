@@ -45,7 +45,7 @@ function Glint() {
       <div className="glint__row">
         <div className="project__media">
           <picture>
-            <source media="(max-width: 899px)" srcSet="/images/glint-glasses.webp" width="972" height="522" />
+            <source media="(max-width: 899px)" srcSet="/images/glint-emails.webp" width="972" height="522" />
             <img src="/images/glint-world.webp" width="1200" height="675" alt="The words Welcome to the world, over a pair of round glasses" />
           </picture>
         </div>
@@ -60,7 +60,7 @@ function Glint() {
         </div>
       </div>
       <div className="glint__row wide">
-        <img src="/images/glint-glasses.webp" width="972" height="522" loading="lazy" alt="The email list as the glasses show it" />
+        <img src="/images/glint-emails.webp" width="972" height="522" loading="lazy" alt="The email list as the glasses show it" />
         <div className="points">
           <Point title="Private">The model runs on my server, and email bodies are never stored.</Point>
           <Point title="Hard to trick">Four layers against prompt injection, tested with ten attacks.</Point>

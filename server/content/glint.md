@@ -32,4 +32,4 @@ On the glasses a swipe chooses an email, a tap opens it, and another tap adds th
 
 ## Where Glint runs
 
-My own Glint and the public demo are in separate Incus containers on my homelab. Only my devices can open my own Glint, through Tailscale. The public demo is only static files behind Cloudflare. Each push to main publishes the demo by itself, and the previous version comes back if the new one does not open. The reasons for each important choice are in 37 decision records in the repository.
+My own Glint and the public demo are in separate Incus containers on my homelab. Only my devices can open my own Glint, through Tailscale. The public demo is only static files behind Cloudflare. Each push to main publishes the demo by itself, and the previous version comes back if the new one does not open. The reasons for each important choice are in 38 decision records in the repository.
