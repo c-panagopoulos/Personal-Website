@@ -27,11 +27,9 @@ function Roles() {
 export default function Hackathon() {
   return (
     <div className="block hackathon">
+      <p className="eyebrow">HackerRank Orchestrate, December 2026</p>
       <div className="split">
-        <div>
-          <p className="eyebrow">HackerRank Orchestrate, December 2026</p>
-          <h2>An agent that decides where the next ad dollar goes.</h2>
-        </div>
+        <h2>An agent that decides where the next ad dollar goes.</h2>
         <div className="hackathon__text wide">
           <p>
             500 client requests, each with a budget, spend caps and a limit to protect. Money the evidence does not
