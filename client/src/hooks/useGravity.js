@@ -7,8 +7,9 @@ const WALL = 400; // thick, so a fast box cannot jump through
 /**
  * Gives the boxes of one room real weight. They fall in, and the mouse can pick them up and throw
  * them, but never out of the room. The idea comes from Gravity of fancycomponents.dev.
+ * `onBlocked` runs when the mouse pulls the box with data-bad against a wall.
  */
-function startRoom(Matter, room) {
+function startRoom(Matter, room, onBlocked) {
   const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = Matter;
   const items = [...room.children].map((el, i) => ({ el, i }));
   const engine = Engine.create({ enableSleeping: true });
@@ -105,7 +106,16 @@ function startRoom(Matter, room) {
     run();
   }
   function onMove(event) {
-    if (held) held.pointA = pointIn(event);
+    if (!held) return;
+    held.pointA = pointIn(event);
+    const { left, right, top, bottom } = room.parentElement.getBoundingClientRect();
+    const outside = event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+    const bad = items.some(({ el, body }) => body === held.bodyB && "bad" in el.dataset);
+    if (!bad || outside === "blocked" in room.parentElement.dataset) return;
+    if (outside) {
+      room.parentElement.dataset.blocked = "";
+      onBlocked();
+    } else delete room.parentElement.dataset.blocked;
   }
   function onUp() {
     if (!held) return;
@@ -113,6 +123,7 @@ function startRoom(Matter, room) {
     Composite.remove(engine.world, held);
     held = null;
     delete room.dataset.held;
+    delete room.parentElement.dataset.blocked;
     const speed = Math.hypot(bodyB.velocity.x, bodyB.velocity.y);
     if (speed > 22) Body.setVelocity(bodyB, { x: (bodyB.velocity.x / speed) * 22, y: (bodyB.velocity.y / speed) * 22 });
   }
@@ -147,8 +158,9 @@ function startRoom(Matter, room) {
 /**
  * Real gravity for every ".room__boxes" inside `ref`, once `play` says "go". Returns "wait", "on", or
  * undefined where the boxes fall with plain CSS: on touch, where a drag has to scroll the page.
+ * `onBlocked` must stay the same function.
  */
-export function useGravity(ref, play) {
+export function useGravity(ref, play, onBlocked) {
   const [state, setState] = useState(() => (window.matchMedia(CAN_PLAY).matches ? "wait" : undefined));
 
   useEffect(() => {
@@ -159,7 +171,7 @@ export function useGravity(ref, play) {
     import("matter-js")
       .then(({ default: Matter }) => {
         if (gone) return;
-        stops = [...ref.current.querySelectorAll(".room__boxes")].map((room) => startRoom(Matter, room));
+        stops = [...ref.current.querySelectorAll(".room__boxes")].map((room) => startRoom(Matter, room, onBlocked));
         setState("on");
       })
       .catch(() => !gone && setState(undefined));
@@ -169,7 +181,7 @@ export function useGravity(ref, play) {
     };
     // "on" is only for the styles, and must not start the rooms again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ref, play, state === undefined]);
+  }, [ref, play, onBlocked, state === undefined]);
 
   return state;
 }

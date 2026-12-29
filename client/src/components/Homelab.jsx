@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from "react";
 import { PillLink, TextLink } from "./Actions.jsx";
 import { useGravity } from "../hooks/useGravity.js";
 import { usePlay } from "../hooks/usePlay.js";
@@ -11,10 +12,12 @@ const CHECK = [
   ["Upgrade", "Backup first. If it fails, the old version and data come back."],
 ];
 
+const INFECTED_AFTER = 2300; // ms, when every box has landed and lies still
+
 /** Every box falls a little differently, but the same way on every visit. */
 const fall = (i) => ({ "--delay": `${((i * 37) % 60) / 100}s`, "--tilt": `${((i * 53) % 40) - 20}deg` });
 
-function Room({ name, who, via, children, boxes = 0, apps = [] }) {
+function Room({ name, who, via, children, boxes = 0, apps = [], infected }) {
   return (
     <div className="room">
       <div className={apps.length ? "room__boxes" : "room__boxes wide"} aria-hidden="true">
@@ -23,6 +26,11 @@ function Room({ name, who, via, children, boxes = 0, apps = [] }) {
             {app}
           </span>
         ))}
+        {infected !== undefined && (
+          <span className="room__package" style={fall(3)} data-bad={infected ? "" : undefined}>
+            {infected ? "Bad package" : "npm install"}
+          </span>
+        )}
         {Array.from({ length: boxes }, (_, i) => (
           <span key={i} style={fall(i)} />
         ))}
@@ -38,14 +46,26 @@ function Room({ name, who, via, children, boxes = 0, apps = [] }) {
           <dd>{via}</dd>
         </div>
       </dl>
-      <p className="quiet wide">{children}</p>
+      <p className="quiet wide" data-hidden={infected === false ? "" : undefined}>
+        {children}
+      </p>
     </div>
   );
 }
 
 export default function Homelab() {
   const [server, play] = usePlay();
-  const gravity = useGravity(server, play);
+  const [infected, setInfected] = useState(play === undefined);
+  const [blocked, setBlocked] = useState(false);
+  const gravity = useGravity(server, play, useCallback(() => setBlocked(true), []));
+
+  // A package in the development container turns out to be bad, and the visitor can try to spread it.
+  useEffect(() => {
+    if (play !== "go") return;
+    const timer = setTimeout(() => setInfected(true), INFECTED_AFTER);
+    return () => clearTimeout(timer);
+  }, [play]);
+
   return (
     <section id="homelab" className="block homelab">
       <div className="split split--end">
@@ -65,7 +85,7 @@ export default function Homelab() {
           <Room name="Public projects" who="Visitors" via="Cloudflare Tunnel" apps={["Glint", "Hermes", "TapStudy", "This site"]}>
             Their own container and network, with no port open on my router.
           </Room>
-          <Room name="Development" who="Only me" via="VS Code tunnel" boxes={2}>
+          <Room name="Development" who="Only me" via="VS Code tunnel" infected={infected} boxes={1}>
             Kept apart, so a bad package cannot reach my files.
           </Room>
           <Room name="Personal services" who="Only me" via="Tailscale" boxes={12}>
@@ -73,10 +93,12 @@ export default function Homelab() {
           </Room>
         </div>
         <div className="server__foot quiet">
-          <span>
-            If a public project is hacked, the attacker reaches nothing else.
-            {gravity === "on" && <span className="server__dare"> Try to throw a box out.</span>}
-          </span>
+          <span>If a public project is hacked, the attacker reaches nothing else.</span>
+          {gravity === "on" && (
+            <span className="server__dare" role="status" data-hidden={infected ? undefined : ""}>
+              {blocked ? "Blocked. It can’t reach my files from there." : "Try to drag the bad package out."}
+            </span>
+          )}
         </div>
       </div>
 
