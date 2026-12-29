@@ -144,7 +144,7 @@ function Hermes() {
 
 export default function Work() {
   return (
-    <section id="work" aria-label="Work">
+    <section id="work" aria-label="Projects">
       <div className="projects">
         <Glint />
         <TapStudy />

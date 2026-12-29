@@ -1,10 +1,10 @@
 export const SECTIONS = [
-  { id: "start", name: "Start" },
-  { id: "work", name: "Work" },
+  { id: "start", name: "Who I am" },
+  { id: "work", name: "Projects" },
   { id: "assistant", name: "Assistant" },
   { id: "homelab", name: "Homelab" },
   { id: "stack", name: "Stack" },
-  { id: "about", name: "About" },
+  { id: "about", name: "Background" },
   { id: "contact", name: "Contact" },
 ];
 
