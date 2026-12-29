@@ -6,6 +6,9 @@ const NEAR = 2; // px, because scroll positions are rounded
 
 // Quick at the start, so the picture answers the finger at once, and soft at the end.
 const ease = (t) => 1 - (1 - t) ** 2.4;
+// Into the first project the end is shorter, because the card fills only when the page arrives.
+const easeIn = (t) => 1 - (1 - t) ** 1.6;
+const ALMOST = 0.15; // of the last step. From here on the card is in place, and the next swipe is for the page.
 
 /**
  * On a touch screen one swipe plays the story up to its next scene, so it never stops halfway.
@@ -43,12 +46,13 @@ export function useStorySwipe(ref) {
       goal = index;
       const from = window.scrollY;
       const way = stops[index] - from;
+      const soft = index === stops.length - 1 && way > 0 ? easeIn : ease;
       const time = Math.min(1300, 500 + Math.abs(way) * 0.8);
       let begin = 0;
       frame = requestAnimationFrame(function step(now) {
         begin ||= now;
         const t = Math.min(1, (now - begin) / time);
-        window.scrollTo({ top: from + way * ease(t), behavior: "instant" });
+        window.scrollTo({ top: from + way * soft(t), behavior: "instant" });
         if (t < 1) frame = requestAnimationFrame(step);
         else stop();
       });
@@ -84,6 +88,12 @@ export function useStorySwipe(ref) {
       start = null;
       if (Math.abs(dx) > Math.abs(dy)) return;
       measure();
+      const last = stops.at(-1);
+      if (dy > 0 && goal === stops.length - 1 && last - window.scrollY < (last - stops.at(-2)) * ALMOST) {
+        stop();
+        window.scrollTo({ top: last, behavior: "instant" });
+        return;
+      }
       const next = nextStop(dy > 0);
       if (next < 0) return;
       ours = true;

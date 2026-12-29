@@ -473,6 +473,12 @@ section {
   display: block;
   height: 50svh;
 }
+/* A swipe already stops at the card, and more would feel as if the page were stuck. */
+@media (hover: none) and (pointer: coarse) {
+  .story--moving + .hold::after {
+    height: 0;
+  }
+}
 .stage {
   position: sticky;
   top: 0;
@@ -1185,7 +1191,7 @@ body {
   opacity: 0;
 }
 .live[data-play="go"] .live__message {
-  animation: message 0.5s calc(0.2s + var(--order) * 0.55s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: message 0.4s calc(0.1s + var(--order) * 0.32s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes message {
   from {
@@ -1194,13 +1200,14 @@ body {
   }
 }
 
-/* The tech stack falls into place, from the server at the bottom to the top. It comes from behind the
-   upper edge, so it never crosses the title. */
-.layers[data-play] {
-  clip-path: inset(0);
+/* The tech stack falls into place from top to bottom, the way people scroll. Every layer comes from behind
+   the upper edge of its own place, so it never crosses the one above. */
+.layers[data-play] > .layers__place {
+  --from: -100%;
+  overflow: hidden;
 }
 .stack__short ul[data-play] {
-  clip-path: inset(-0.04em -1em -0.25em);
+  --from: -0.6em;
 }
 [data-play="wait"] > .layers__place > .layer,
 .stack__short [data-play="wait"] li {
@@ -1208,12 +1215,12 @@ body {
 }
 [data-play="go"] > .layers__place > .layer,
 .stack__short [data-play="go"] li {
-  animation: land 0.62s calc(var(--order) * 0.15s) backwards;
+  animation: land 0.55s calc(var(--order) * 0.11s) backwards;
 }
 @keyframes land {
   0% {
     opacity: 0;
-    transform: translateY(-11rem);
+    transform: translateY(var(--from));
     animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
   }
   25% {

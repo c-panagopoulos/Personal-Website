@@ -31,13 +31,13 @@ const LAYERS = [
 const NAMES = ["TypeScript", "React", "Node.js", "PostgreSQL"];
 
 /**
- * A literal stack. The server at the bottom carries the rest, so it lands first and the others fall
- * on top of it, each in its empty place. A phone shows only the main names, and they fall the same way.
+ * A literal stack. The server at the bottom carries the rest. The layers fall into their empty places
+ * from top to bottom, so nobody who scrolls fast has to go back. A phone shows only the main names.
  */
 export default function Stack() {
-  const [bottom, play] = usePlay("4%");
-  const [lowest, playNames] = usePlay();
-  const fall = (i, all) => ({ "--order": all.length - 1 - i });
+  const [layers, play] = usePlay();
+  const [names, playNames] = usePlay();
+  const fall = (i) => ({ "--order": i });
 
   return (
     <section id="stack" className="block stack">
@@ -45,8 +45,8 @@ export default function Stack() {
       <h2 className="narrow">What I build with</h2>
       <div className="layers wide" data-play={play}>
         {LAYERS.map((layer, i) => (
-          <div key={layer.name} className="layers__place" ref={i === LAYERS.length - 1 ? bottom : null}>
-            <div className="layer" style={fall(i, LAYERS)}>
+          <div key={layer.name} className="layers__place" ref={i === 0 ? layers : null}>
+            <div className="layer" style={fall(i)}>
               <h3>{layer.name}</h3>
               <div>
                 <ul>
@@ -64,7 +64,7 @@ export default function Stack() {
       <div className="stack__short narrow">
         <ul data-play={playNames}>
           {NAMES.map((name, i) => (
-            <li key={name} style={fall(i, NAMES)} ref={i === NAMES.length - 1 ? lowest : null}>
+            <li key={name} style={fall(i)} ref={i === 0 ? names : null}>
               {name}
             </li>
           ))}
