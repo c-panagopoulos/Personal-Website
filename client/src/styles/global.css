@@ -1101,17 +1101,82 @@ body {
   }
 }
 
-/* The images of TapStudy and Hermes start as large squares. */
-.pixels {
+/* The images of TapStudy and Hermes do what the projects do: the bars grow, and the messages come one by one. */
+.live {
   position: relative;
 }
-.pixels canvas {
+.live svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 0.625rem;
-  image-rendering: pixelated;
+}
+.live__cover {
+  fill: #151a26;
+  transform-box: fill-box;
+  transform-origin: top;
+}
+.live[data-play="go"] .live__cover {
+  animation: uncover 0.7s calc(0.2s + var(--order) * 0.05s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes uncover {
+  to {
+    transform: scaleY(0);
+  }
+}
+.live__empty {
+  fill: #11151b;
+}
+.live[data-play="wait"] .live__message {
+  opacity: 0;
+}
+.live[data-play="go"] .live__message {
+  animation: message 0.5s calc(0.2s + var(--order) * 0.55s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes message {
+  from {
+    opacity: 0;
+    transform: translate(var(--from), 14px);
+  }
+}
+
+/* The tech stack falls into place, from the server at the bottom to the top. It comes from behind the
+   upper edge, so it never crosses the title. */
+.layers[data-play] {
+  clip-path: inset(0);
+}
+.stack__short ul[data-play] {
+  clip-path: inset(-0.04em -1em -0.25em);
+}
+[data-play="wait"] > .layers__place > .layer,
+.stack__short [data-play="wait"] li {
+  opacity: 0;
+}
+[data-play="go"] > .layers__place > .layer,
+.stack__short [data-play="go"] li {
+  animation: land 0.62s calc(var(--order) * 0.15s) backwards;
+}
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translateY(-11rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  66% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  80% {
+    transform: translateY(-0.4rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 /* A highlighter goes over the result. The marked copy has dark letters, and shows from left to right. */
@@ -1883,13 +1948,18 @@ body {
     gap: 0.375rem;
     margin-top: 2.75rem;
   }
+  /* The empty place of a layer, for as long as the layer has not landed. */
+  .layers__place {
+    border-radius: 0.375rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
   .layer {
     display: grid;
     grid-template-columns: 8.125rem minmax(0, 1fr) minmax(0, 20rem);
     gap: 2.5rem;
     align-items: center;
     padding: 1.625rem calc(var(--gutter) - var(--edge));
-    border-radius: 0.375rem;
+    border-radius: inherit;
     background: var(--surface);
     line-height: 1.5;
   }
@@ -1909,16 +1979,18 @@ body {
     margin-top: 0.375rem;
     color: var(--quiet);
   }
-  .layer:first-child {
+  .layers__place:first-child {
     border-radius: 1.25rem 1.25rem 0.375rem 0.375rem;
   }
-  .layer:last-child {
-    padding-block: 2.25rem;
+  .layers__place:last-child {
     border-radius: 0.375rem 0.375rem 1.25rem 1.25rem;
+  }
+  .layers__place:last-child .layer {
+    padding-block: 2.25rem;
     background: var(--accent);
     color: var(--on-accent);
   }
-  .layer:last-child :is(h3, .layer__also) {
+  .layers__place:last-child :is(h3, .layer__also) {
     color: inherit;
   }
 
@@ -2061,13 +2133,13 @@ body {
   .project--glint {
     padding: 3rem;
   }
-  .project--pair .project__media :is(img, canvas) {
+  .project--pair .project__media :is(img, svg) {
     aspect-ratio: 2.3;
     object-fit: cover;
     object-position: top;
   }
   /* The end of the conversation says the most. */
-  .project--hermes .project__media :is(img, canvas) {
+  .project--hermes .project__media :is(img, svg) {
     object-position: bottom;
   }
   .project--pair .points > div {

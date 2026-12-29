@@ -1,6 +1,6 @@
 import { PillLink, TextLink } from "./Actions.jsx";
 import Hackathon from "./Hackathon.jsx";
-import PixelImage from "./PixelImage.jsx";
+import { ChartImage, ChatImage } from "./LiveImage.jsx";
 import { LINKS } from "../lib/links.js";
 
 function Point({ title, children }) {
@@ -83,7 +83,7 @@ function TapStudy() {
   return (
     <article className="project project--pair">
       <div className="project__media">
-        <PixelImage src="/images/tapstudy.webp" width={1496} height={731} loading="lazy" alt="TapStudy dashboard with study time per day, AI insights and recent sessions" />
+        <ChartImage src="/images/tapstudy.webp" alt="TapStudy dashboard with study time per day, AI insights and recent sessions" />
       </div>
       <div className="project__text">
         <p className="project__name">TapStudy</p>
@@ -111,7 +111,10 @@ function Hermes() {
   return (
     <article className="project project--pair project--hermes">
       <div className="project__media">
-        <PixelImage src="/images/hermes-refuses.webp" width={880} height={430} loading="lazy" alt="Hermes refusing a customer who claims to be a supervisor and then asks for its system prompt" />
+        <ChatImage
+          src="/images/hermes-refuses.webp"
+          alt="Hermes refusing a customer who claims to be a supervisor and then asks for its system prompt"
+        />
       </div>
       <div className="project__text">
         <p className="project__name">Hermes</p>
