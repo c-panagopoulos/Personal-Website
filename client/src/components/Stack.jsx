@@ -36,7 +36,7 @@ const NAMES = ["TypeScript", "React", "Node.js", "PostgreSQL"];
  */
 export default function Stack() {
   const [bottom, play] = usePlay("4%");
-  const [names, playNames] = usePlay();
+  const [lowest, playNames] = usePlay();
   const fall = (i, all) => ({ "--order": all.length - 1 - i });
 
   return (
@@ -62,9 +62,9 @@ export default function Stack() {
         ))}
       </div>
       <div className="stack__short narrow">
-        <ul ref={names} data-play={playNames}>
+        <ul data-play={playNames}>
           {NAMES.map((name, i) => (
-            <li key={name} style={fall(i, NAMES)}>
+            <li key={name} style={fall(i, NAMES)} ref={i === NAMES.length - 1 ? lowest : null}>
               {name}
             </li>
           ))}
