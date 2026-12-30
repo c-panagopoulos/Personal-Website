@@ -1,6 +1,24 @@
 /* The phone layout comes first. The wide layout starts at 900px, in the second half of this file.
    Two rules hold everywhere: a square is information, and a round shape is clickable. */
 
+/* Mukta has no Greek letters, and people ask the assistant in Greek too. The ones of Source Sans 3 have
+   about the same height. The browser loads them only when there is Greek on the page. */
+@font-face {
+  font-family: "Mukta Greek";
+  src: url("../fonts/source-sans-3-greek.woff2") format("woff2");
+  font-weight: 400;
+  font-variation-settings: "wght" 440; /* as dark as Mukta next to it */
+  font-display: swap;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+  font-family: "Mukta Greek";
+  src: url("../fonts/source-sans-3-greek.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+
 :root {
   --bg: #17191d;
   --surface: #25282e;
@@ -15,7 +33,7 @@
   --result: #ffd76a; /* only for results, such as Top 12% */
 
   --title: "Space Grotesk", sans-serif;
-  --body: "Mukta", sans-serif;
+  --body: "Mukta", "Mukta Greek", sans-serif;
 
   --bar: 4rem;
 }
