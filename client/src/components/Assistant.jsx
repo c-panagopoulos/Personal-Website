@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useChat } from "../hooks/useChat.js";
+import { useTyping } from "../hooks/useTyping.js";
 import { fetchIndexInfo } from "../lib/api.js";
 import { handleAnchorClick } from "../lib/scroll.js";
 
@@ -21,13 +22,27 @@ const place = (file) => (ORDER.includes(file) ? ORDER.indexOf(file) : ORDER.leng
 
 const QUESTIONS = ["What kind of role is Charalampos looking for?", "How does Hermes use RAG?", "What runs on the homelab?"];
 
-function Turn({ turn }) {
+/** Writes the answer letter by letter. `onGrow` runs after every step. */
+function Answer({ text, active, onGrow }) {
+  const shown = useTyping(text, active);
+  useLayoutEffect(onGrow, [shown, onGrow]);
+  // The rest of the word is there but invisible, so a word never starts on one line and jumps to the next.
+  const rest = /^\S*/.exec(text.slice(shown))[0];
+  return (
+    <p className="chat__answer">
+      {text.slice(0, shown)}
+      {rest && <span className="chat__rest">{rest}</span>}
+    </p>
+  );
+}
+
+function Turn({ turn, active, onGrow }) {
   const waiting = turn.isRetrieving ? "Looking through the notes…" : turn.isThinking ? "Writing the answer…" : null;
   return (
     <>
       <p className="chat__question">{turn.question}</p>
       {waiting && <p className="chat__waiting">{waiting}</p>}
-      {turn.hasText && <p className="chat__answer">{turn.text}</p>}
+      {turn.hasText && <Answer text={turn.text} active={active} onGrow={onGrow} />}
       {turn.error && (
         <p className="chat__answer">
           {turn.error.message}
@@ -52,10 +67,19 @@ function Chat({ chat }) {
   const thread = useRef(null);
   const last = chat.history.at(-1);
 
+  // The thread follows the answer, unless the visitor scrolled up to read something.
+  const follow = useRef(true);
+  const keepUp = useCallback(() => {
+    if (follow.current) thread.current.scrollTop = thread.current.scrollHeight;
+  }, []);
+  function onScroll(event) {
+    const { scrollHeight, scrollTop, clientHeight } = event.currentTarget;
+    follow.current = scrollHeight - scrollTop - clientHeight < 24;
+  }
   useEffect(() => {
-    const el = thread.current;
-    el.scrollTop = el.scrollHeight;
-  }, [chat.history]);
+    follow.current = true;
+  }, [chat.history.length]);
+  useEffect(keepUp, [chat.history, keepUp]);
 
   function send(event) {
     event.preventDefault();
@@ -67,9 +91,9 @@ function Chat({ chat }) {
   return (
     <>
       <div className="chat">
-        <div className="chat__thread" ref={thread} tabIndex={chat.open ? 0 : -1} aria-label="Conversation" role="group">
+        <div className="chat__thread" ref={thread} onScroll={onScroll} tabIndex={chat.open ? 0 : -1} aria-label="Conversation" role="group">
           {chat.open ? (
-            chat.history.map((turn, i) => <Turn key={i} turn={turn} />)
+            chat.history.map((turn, i) => <Turn key={i} turn={turn} active={i === chat.history.length - 1} onGrow={keepUp} />)
           ) : (
             <p className="chat__answer">Ask me about a project, the homelab, or the kind of job I’m looking for.</p>
           )}

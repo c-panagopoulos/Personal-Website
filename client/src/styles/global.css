@@ -804,6 +804,9 @@ body {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+.chat__rest {
+  visibility: hidden;
+}
 .chat__waiting {
   color: var(--quiet);
 }
