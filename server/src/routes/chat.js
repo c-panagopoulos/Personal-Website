@@ -1,7 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { retrieve, listSources, MIN_SCORE, TOP_K } from "../rag/retrieve.js";
-import { chatStream } from "../llm.js";
+import { chatStream, toEnglishQuery } from "../llm.js";
 
 const router = Router();
 
@@ -14,7 +14,7 @@ const NOT_INDEXED_REPLY = {
 // The notes are in English, so a small model easily slips into English. Next to the question, this keeps it in line.
 const LANGUAGE_RULE = {
   en: "Answer in the language of the question.",
-  el: "The question is in Greek, so write the whole answer in Greek. Only names and technical terms stay in English.",
+  el: "The question is in Greek. Write the whole answer in correct, natural Greek, the way a Greek developer explains something to a visitor in simple words, with no sentence in English. Use one to three short sentences. Say it in your own words instead of translating the notes word for word, and check that articles, genders and endings agree. Keep names and technical terms in English (server, backend, chatbot, project, container, port, router, firewall, unprivileged, remote, hybrid) and never invent Greek words for them. You are Charalampos (in Greek: Χαράλαμπος Παναγόπουλος) and speak about yourself in first person. Hermes and the other projects are things you built, not you.",
 };
 const languageOf = (question) => (/\p{Script=Greek}{2}/u.test(question) ? "el" : "en");
 
@@ -109,7 +109,8 @@ router.post("/chat", chatLimiter, async (req, res) => {
   });
 
   try {
-    const chunks = await retrieve(question);
+    const query = language === "el" ? await toEnglishQuery(question, priorTurns.at(-1)?.question) : question;
+    const chunks = await retrieve(query);
     sseWrite(res, "sources", {
       threshold: MIN_SCORE,
       chunks: chunks.map(({ source, score, snippet, content }) => ({ source, score, snippet, content })),
@@ -139,7 +140,7 @@ router.post("/chat", chatLimiter, async (req, res) => {
         return;
       }
       sseWrite(res, "token", token);
-    });
+    }, language);
 
     if (leaked) {
       sseWrite(res, "error", { type: "declined", message: NOT_INDEXED_REPLY[language] });

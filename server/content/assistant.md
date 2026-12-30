@@ -26,6 +26,9 @@ Retrieval: when you ask a question, the question itself gets embedded the same w
 every stored chunk using cosine similarity. The top matches above a minimum similarity score are pulled
 back — if nothing scores high enough, none are returned, rather than forcing in a weak, irrelevant match.
 
+Greek questions: my notes and the embedding model are in English, so a question in Greek is first translated to English
+by a small hosted model, only for the search. A bigger model then writes the answer in Greek.
+
 Generation: those matched chunks are injected into the system prompt as context, along with an instruction
 to answer only from that context and say plainly when something isn't indexed rather than guessing. The
 last few turns of the current conversation are included too, so a follow-up question can lean on what was

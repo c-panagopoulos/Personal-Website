@@ -32,6 +32,7 @@ embedded locally and retrieved by cosine similarity. If the notes don't cover a 
 - **Multi-turn memory**: follow-up questions ("what about for this site?") are resolved against the last few exchanges
 - **Prompt-injection protection**: a strict system prompt, plus a check that catches a system-prompt leak while the answer is streaming and replaces it with a generic error
 - **Two LLM providers**: Groq first, Gemini automatically if Groq's daily quota runs out, and the page shows which one answered
+- **Answers in Greek too**: a Greek question is translated to English for the search, because the notes are in English, and a bigger model writes the answer in Greek
 - **Streamed token by token** over SSE
 - **Separate mobile layout** for the assistant (chat and sources as tabs), not only smaller breakpoints
 

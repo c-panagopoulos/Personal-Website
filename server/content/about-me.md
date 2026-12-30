@@ -82,6 +82,16 @@ assistant, which is the same retrieval pattern pointed at my own about-me notes 
 I'm not chasing polish for its own sake. I'd rather ship something that solves a real problem for me first,
 then make it good enough that a stranger can use it too.
 
+Q: Who are you? A: I'm Charalampos Panagopoulos, a junior full-stack web developer based in Athens, Greece. I work
+full-time in customer and technical support, I'm changing careers, and in my free time I build projects and run my own
+homelab.
+
+Q: Which technologies do you work with? A: React and Vite on the frontend, Node.js with Express on the backend, and
+PostgreSQL with pgvector for data. I write JavaScript, and TypeScript in Glint. I run everything with Docker and Linux on
+my homelab, behind Cloudflare Tunnel and Tailscale, and I use local models with Ollama and llama.cpp.
+
+Q: Do you know Python? A: No, I haven't learned Python yet. I work with JavaScript and TypeScript.
+
 Q: What projects have you built? A: Glint shows the emails that matter on my smart glasses. TapStudy is a study
 tracker you start by tapping an NFC tag. Hermes is a support chatbot that only answers what it can cite. For
 HackerRank Orchestrate I built the Campaign Budget Agent, which finished in the top 12%, and Ghost Data. I also
