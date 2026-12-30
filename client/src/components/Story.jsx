@@ -52,7 +52,7 @@ function Hero() {
         Hi, I’m Haris
       </Title>
       <p className="hero__who">
-        <span>Junior full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
+        <span>Full-stack web developer in Athens.</span> I build web apps, run them on my own server, and I’m
         looking for my first developer role.
       </p>
       {/* On a wide screen the buttons go on with the sentence, in the same large type. On a phone they
