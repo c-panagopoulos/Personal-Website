@@ -2028,9 +2028,38 @@ body {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.75rem;
-    margin-top: 1.5rem;
+    margin-top: 2.25rem;
     font-size: 1.0625rem;
     color: var(--quiet);
+  }
+  .check svg {
+    display: block;
+    height: 5rem;
+    margin-bottom: 1.125rem;
+    overflow: visible;
+  }
+  .check .is-found {
+    fill: var(--line);
+  }
+  .check .is-out {
+    fill: var(--empty);
+    opacity: 0.6;
+  }
+  .check .is-it {
+    fill: var(--accent);
+  }
+  .check .is-edge,
+  .check .is-words {
+    fill: none;
+    stroke: var(--mid);
+    stroke-width: 1.5;
+  }
+  .check .is-words {
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .check .is-button {
+    fill: var(--text);
   }
   .check strong {
     display: block;

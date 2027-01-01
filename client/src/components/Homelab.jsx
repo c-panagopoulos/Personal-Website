@@ -12,6 +12,39 @@ const CHECK = [
   ["Upgrade", "Backup first. If it fails, the old version and data come back."],
 ];
 
+/** One square of the drawing: its column and row on the grid of four by three, and how it looks. */
+const Square = ({ x, y, look }) => <rect className={look} x={x * 18} y={y * 18} width="14" height="14" rx="3" />;
+const GRID = Array.from({ length: 12 }, (_, i) => [i % 4, Math.floor(i / 4)]);
+
+/**
+ * One finding on its way through the morning, with the squares of the containers above. Many are found, the
+ * rules keep one, the model puts it in words, I approve it on my phone, and the new
+ * version goes next to the old one, which is kept.
+ */
+const DRAWINGS = {
+  Find: GRID.map(([x, y]) => <Square key={`${x}${y}`} x={x} y={y} look="is-found" />),
+  Decide: GRID.map(([x, y]) => <Square key={`${x}${y}`} x={x} y={y} look={x === 2 && y === 1 ? "is-it" : "is-out"} />),
+  Explain: (
+    <>
+      <Square x={0} y={1} look="is-it" />
+      <path className="is-words" d="M26 9h56M26 25h66M26 41h38" />
+    </>
+  ),
+  Approve: (
+    <>
+      <rect className="is-edge" x="1" y="-1" width="32" height="52" rx="6" />
+      <rect className="is-it" x="10" y="9" width="14" height="14" rx="3" />
+      <rect className="is-button" x="7" y="33" width="20" height="9" rx="4.5" />
+    </>
+  ),
+  Upgrade: (
+    <>
+      <rect className="is-edge" x="1" y="9" width="32" height="32" rx="6" />
+      <rect className="is-it" x="42" y="8" width="34" height="34" rx="7" />
+    </>
+  ),
+};
+
 const INFECTED_AFTER = 2300; // ms, when every box has landed and lies still
 
 /** Every box falls a little differently, but the same way on every visit. */
@@ -107,6 +140,9 @@ export default function Homelab() {
         <ol>
           {CHECK.map(([name, text]) => (
             <li key={name}>
+              <svg viewBox="0 -2 96 54" aria-hidden="true">
+                {DRAWINGS[name]}
+              </svg>
               <strong>{name}</strong>
               {text}
             </li>
