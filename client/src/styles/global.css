@@ -546,16 +546,6 @@ body {
 .movers {
   pointer-events: none;
 }
-/* Behind the first screen, as wide as the window. */
-.hero-grid {
-  position: absolute;
-  top: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  height: 100%;
-  color: var(--accent);
-  pointer-events: none;
-}
 .mover {
   position: absolute;
   top: 0;

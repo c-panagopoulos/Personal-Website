@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { PillLink } from "./Actions.jsx";
-import HeroGrid from "./HeroGrid.jsx";
+import { useFullStop } from "../hooks/useFullStop.js";
 import Title from "./Title.jsx";
 import { useStoryMotion } from "../hooks/useStoryMotion.js";
 import { useStorySwipe } from "../hooks/useStorySwipe.js";
@@ -124,10 +124,10 @@ function MovingStory({ boxes, wide }) {
   const story = useRef(null);
   useStoryMotion(story);
   useStorySwipe(story);
+  useFullStop(story, wide);
   return (
     <section id="start" className="story story--moving" ref={story}>
       <div className="stage">
-        {wide && <HeroGrid />}
         <Hero />
         <One />
         <Three />
