@@ -133,6 +133,13 @@ function MovingStory({ boxes, wide }) {
         <Three />
         <Many boxes={boxes} />
         <Movers {...boxes} />
+        {wide && (
+          <>
+            <div className="full-stop full-stop--turn" aria-hidden="true" />
+            <div className="full-stop full-stop--ink" aria-hidden="true" />
+            <div className="full-stop full-stop--tint" aria-hidden="true" />
+          </>
+        )}
       </div>
     </section>
   );

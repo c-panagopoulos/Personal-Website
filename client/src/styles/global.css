@@ -553,6 +553,26 @@ body {
   overflow: hidden;
   background: var(--empty);
 }
+/* The full stop while it follows the mouse. White turns the letters under it dark and stays white
+   between them. Light blue letters would turn brown, so the second layer makes every letter black, and
+   the third makes the white light blue. */
+.full-stop {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+.full-stop--turn {
+  background: #fff;
+  mix-blend-mode: difference;
+}
+.full-stop--ink {
+  background: #a0a0a0;
+  mix-blend-mode: color-burn;
+}
+.full-stop--tint {
+  background: var(--accent);
+  mix-blend-mode: multiply;
+}
 /* The box that opens covers all others. */
 .mover[data-open] {
   z-index: 1;
