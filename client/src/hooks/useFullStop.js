@@ -3,8 +3,13 @@ import { useEffect } from "react";
 // Beside the mouse the box is small. On text it opens around the tip of the mouse, and the letters
 // under it turn dark. px: how large it is, and how far from the tip its middle stays.
 const FREE = { size: 14, beside: 20 };
-const ON_TEXT = { size: 46, beside: 0 };
-const ON_NAME = { size: 96, beside: 0 };
+const ON_TEXT = [
+  [".hero h1", { size: 96, beside: 0 }],
+  [".hero__who", { size: 46, beside: 0 }],
+  [".hero__name", { size: 30, beside: 0 }],
+  // The word between the buttons. The box stays on the word, so it does not lie over the buttons.
+  [".hero__actions > span", { size: 46, beside: 0, stays: true }],
+];
 const STILL = 1400; // ms without a move, after which it goes home
 const PULL = 130; // how strongly it is pulled to where it has to be
 const DRAG = 17; // how fast it comes to rest
@@ -25,6 +30,7 @@ export function useFullStop(storyRef, on) {
     const box = storyRef.current.querySelector(".mover");
     const layers = storyRef.current.querySelectorAll(".full-stop");
     const home = storyRef.current.querySelector(".hero__dot");
+    const texts = ON_TEXT.map(([selector, mode]) => ({ element: storyRef.current.querySelector(selector), mode }));
     const mouse = { x: 0, y: 0, at: -Infinity, free: false, mode: FREE };
     const at = { x: 0, y: 0, size: 1 }; // how far from home, and how large
     const speed = { x: 0, y: 0, size: 0 };
@@ -70,22 +76,31 @@ export function useFullStop(storyRef, on) {
       frame = requestAnimationFrame(draw);
     }
 
-    /** The title and the sentence are as wide as the column, so the lines of the text itself count. */
-    function modeAt({ target, clientX: x, clientY: y }) {
-      const text = target.closest?.(".hero h1, .hero__who");
-      if (!text) return FREE;
-      const range = document.createRange();
-      range.selectNodeContents(text);
-      const on = [...range.getClientRects()].some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
-      if (!on) return FREE;
-      return text.matches("h1") ? ON_NAME : ON_TEXT;
+    /**
+     * The blocks of text are as wide as the column, so only the lines themselves count. The font
+     * makes the lines of the title taller than its block, up to my full name, so they end with the block.
+     */
+    function findText({ clientX: x, clientY: y }) {
+      return texts.find(({ element }) => {
+        const block = element.getBoundingClientRect();
+        if (y < block.top || y > block.bottom) return false;
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()].some((r) => x > r.left && x < r.right && y > r.top && y < r.bottom);
+      });
     }
 
     function onMove(event) {
       if (event.pointerType !== "mouse" || window.scrollY > 4) return;
       Object.assign(mouse, { x: event.clientX, y: event.clientY, at: performance.now() });
       mouse.free = !event.target.closest?.("a, button");
-      mouse.mode = modeAt(event);
+      const text = findText(event);
+      mouse.mode = text?.mode ?? FREE;
+      if (mouse.mode.stays) {
+        const word = text.element.getBoundingClientRect();
+        mouse.x = word.left + word.width / 2;
+        mouse.y = word.top + word.height / 2;
+      }
       if (frame || !mouse.free) return;
       last = mouse.at;
       frame = requestAnimationFrame(draw);
