@@ -376,6 +376,23 @@ section {
   border-radius: 0.03em;
   background: var(--accent);
 }
+/* The same full stop on the title of every section. */
+.stop {
+  margin-left: 0.07em;
+  letter-spacing: -0.4em; /* the real dot takes no room, and is not seen */
+  color: transparent;
+}
+.stop::after {
+  content: "";
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 0.03em;
+  background: var(--accent);
+}
+.contact .stop::after {
+  background: var(--on-accent);
+}
 .hero__who {
   margin-top: 1.75rem;
   font: 500 clamp(1.125rem, 5.4vw, 1.5rem) / 1.28 var(--title);
@@ -1263,6 +1280,43 @@ body {
   }
   80% {
     transform: translateY(-0.4rem);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* A container falls in from the section above, and is the full stop when it lands. */
+[data-play="wait"] > .stop::after {
+  opacity: 0;
+}
+[data-play="go"] > .stop::after {
+  animation: settle 1.05s 0.15s backwards;
+}
+@media (min-width: 900px) {
+  .stop {
+    --height: -15rem;
+  }
+}
+.contact .stop {
+  --height: -6rem; /* it stays on the light blue box */
+}
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--height, -9rem)) rotate(-200deg) scale(4);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6);
+  }
+  14% {
+    opacity: 1;
+  }
+  62% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  78% {
+    transform: translateY(-0.28em) rotate(24deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
   }
   100% {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { PillLink, TextLink } from "./Actions.jsx";
+import Stop from "./Stop.jsx";
 import { useGravity } from "../hooks/useGravity.js";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
@@ -102,7 +103,9 @@ export default function Homelab() {
   return (
     <section id="homelab" className="block homelab">
       <div className="split split--end">
-        <h2>One small server that runs my projects.</h2>
+        <h2>
+          One small server that runs my <Stop>projects</Stop>
+        </h2>
         <p className="quiet wide">
           A Dell OptiPlex Micro with 16 GB of memory, behind a UPS. My previous mini PC froze six times and left nothing
           in the logs, so I moved everything here.

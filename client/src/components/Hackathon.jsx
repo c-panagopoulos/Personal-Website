@@ -1,5 +1,6 @@
 import { PillLink, TextLink } from "./Actions.jsx";
 import Rank from "./Rank.jsx";
+import Stop from "./Stop.jsx";
 import { usePlay } from "../hooks/usePlay.js";
 import { LINKS } from "../lib/links.js";
 
@@ -29,7 +30,9 @@ export default function Hackathon() {
     <div className="block hackathon">
       <p className="eyebrow">HackerRank Orchestrate, December 2026</p>
       <div className="split">
-        <h2>An agent that decides where the next ad dollar goes.</h2>
+        <h2>
+          An agent that decides where the next ad dollar <Stop>goes</Stop>
+        </h2>
         <div className="hackathon__text wide">
           <p>
             500 client requests, each with a budget, spend caps and a limit to protect. Money the evidence does not

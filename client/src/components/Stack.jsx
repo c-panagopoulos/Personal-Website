@@ -1,3 +1,4 @@
+import Stop from "./Stop.jsx";
 import { usePlay } from "../hooks/usePlay.js";
 
 const LAYERS = [
@@ -41,7 +42,9 @@ export default function Stack() {
 
   return (
     <section id="stack" className="block stack">
-      <h2 className="wide">What I build with.</h2>
+      <h2 className="wide">
+        What I build <Stop>with</Stop>
+      </h2>
       <h2 className="narrow">What I build with</h2>
       <div className="layers wide" data-play={play}>
         {LAYERS.map((layer, i) => (
