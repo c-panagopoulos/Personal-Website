@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 const CAN_PLAY = "(min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const STEP = 1000 / 60;
+const LEAN = 0.38; // radians, about 22 degrees: more than that and the name on the box is hard to read
+const UPRIGHT = 1.5e-5; // how strongly a box that leans turns back
 const WALL = 400; // thick, so a fast box cannot jump through
 
 /**
@@ -58,10 +60,22 @@ function startRoom(Matter, room, onBlocked) {
     }
   }
 
+  /** One step of the physics. A box with a name can lean, but never turns over, so it can always be read. */
+  function step() {
+    const named = items.filter(({ el, body }) => el.textContent && !body.isSleeping);
+    for (const { body } of named) if (Math.abs(body.angle) > 0.05) body.torque -= body.angle * body.inertia * UPRIGHT;
+    Engine.update(engine, STEP);
+    for (const { body } of named) {
+      if (Math.abs(body.angle) <= LEAN) continue;
+      Body.setAngle(body, Math.sign(body.angle) * LEAN);
+      Body.setAngularVelocity(body, 0);
+    }
+  }
+
   function tick(now) {
     const steps = Math.min(3, Math.max(1, Math.round((now - last) / STEP)));
     last = now;
-    for (let i = 0; i < steps; i++) Engine.update(engine, STEP);
+    for (let i = 0; i < steps; i++) step();
     if (!closed && items.every(({ body }) => body.bounds.min.y > 0)) {
       closed = true;
       Composite.add(engine.world, wall(size / 2, -WALL / 2, size + 2 * WALL, WALL));
