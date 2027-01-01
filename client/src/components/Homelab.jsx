@@ -46,6 +46,9 @@ const DRAWINGS = {
   ),
 };
 
+// How wide each drawing is, so that it stands in the middle above its text.
+const WIDTHS = { Find: 68, Decide: 68, Explain: 94, Approve: 34, Upgrade: 77 };
+
 const INFECTED_AFTER = 2300; // ms, when every box has landed and lies still
 
 /** Every box falls a little differently, but the same way on every visit. */
@@ -139,11 +142,15 @@ export default function Homelab() {
       </div>
 
       <div className="check wide">
-        <h3>Every morning it checks itself. Code decides, the model explains, I approve.</h3>
+        <h3>
+          Every morning my server checks itself.
+          <br />
+          Code decides, the model explains, I approve.
+        </h3>
         <ol>
           {CHECK.map(([name, text]) => (
             <li key={name}>
-              <svg viewBox="0 -2 96 54" aria-hidden="true">
+              <svg viewBox={`0 -2 ${WIDTHS[name]} 54`} aria-hidden="true">
                 {DRAWINGS[name]}
               </svg>
               <strong>{name}</strong>
@@ -153,7 +160,7 @@ export default function Homelab() {
         </ol>
       </div>
       <p className="check-short narrow">
-        Every morning it checks itself. Code decides, a local model explains, and I approve the fix from my phone.
+        Every morning my server checks itself. Code decides, a local model explains, and I approve the fix from my phone.
       </p>
 
       <div className="actions">

@@ -2081,12 +2081,14 @@ body {
     gap: 1.75rem;
     margin-top: 2.25rem;
     font-size: 1.0625rem;
+    text-align: center;
+    text-wrap: balance;
     color: var(--quiet);
   }
   .check svg {
     display: block;
     height: 5rem;
-    margin-bottom: 1.125rem;
+    margin: 0 auto 1.125rem;
     overflow: visible;
   }
   .check .is-found {
