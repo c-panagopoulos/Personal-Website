@@ -1299,9 +1299,6 @@ body {
     --height: -15rem;
   }
 }
-.contact .stop {
-  --height: -6rem; /* it stays on the light blue box */
-}
 @keyframes settle {
   0% {
     opacity: 0;

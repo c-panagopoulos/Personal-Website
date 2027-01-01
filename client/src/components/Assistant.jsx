@@ -1,4 +1,4 @@
-import Stop from "./Stop.jsx";
+import { FallingStop } from "./Stop.jsx";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useChat } from "../hooks/useChat.js";
@@ -323,7 +323,7 @@ export default function Assistant() {
         <h2>
           Skip the READMEs.
           <br />
-          Just <Stop>ask</Stop>
+          Just <FallingStop>ask</FallingStop>
         </h2>
         <p className="quiet wide">
           This assistant has read them all. It answers only from what they say, and shows you where it found it.

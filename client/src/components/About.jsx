@@ -1,4 +1,4 @@
-import Stop from "./Stop.jsx";
+import { FallingStop } from "./Stop.jsx";
 
 const LESSONS = [
   ["Listen first", "Until I understand what someone actually needs."],
@@ -11,7 +11,7 @@ export default function About() {
     <section id="about" className="block about">
       <div className="about__text">
         <h2>
-          I’m looking for my first developer <Stop>role</Stop>
+          I’m looking for my first developer <FallingStop>role</FallingStop>
         </h2>
         <p className="quiet wide">
           I work full-time in customer and technical support, and in my free time I build projects like these.
